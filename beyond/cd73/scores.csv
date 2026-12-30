@@ -1,0 +1,20 @@
+Protein,Method,State request,Candidate,Astra selected,ESMFold2 seed,TM to open 7QGA A,TM to closed 4H2I A,TM-align d0 (angstrom)
+CD73,ESMFold2 shared starting prediction,,,,0,0.62032,0.92078,3.5
+CD73,ESMFold2 alone,,1,,1,0.62052,0.92746,3.5
+CD73,ESMFold2 alone,,2,,2,0.62270,0.89976,3.5
+CD73,ESMFold2 alone,,3,,3,0.62502,0.92980,3.5
+CD73,ESMFold2 alone,,4,,4,0.86596,0.61633,3.5
+CD73,ESMFold2 alone,,5,,5,0.62424,0.90932,3.5
+CD73,ESMFold2 alone,,6,,6,0.62125,0.93277,3.5
+CD73,Astra alone,open,1,False,,0.18404,0.18139,3.5
+CD73,Astra alone,open,2,True,,0.18431,0.18082,3.5
+CD73,Astra alone,open,3,False,,0.16346,0.17781,3.5
+CD73,Astra alone,closed,1,True,,0.18088,0.19975,3.5
+CD73,Astra alone,closed,2,False,,0.19151,0.18529,3.5
+CD73,Astra alone,closed,3,False,,0.18216,0.19806,3.5
+CD73,Astra + ESMFold2 with LSP,open,1,False,0,0.87229,0.61558,3.5
+CD73,Astra + ESMFold2 with LSP,open,2,False,0,0.70101,0.62312,3.5
+CD73,Astra + ESMFold2 with LSP,open,3,True,0,0.88236,0.61674,3.5
+CD73,Astra + ESMFold2 with LSP,closed,1,False,0,0.62379,0.92057,3.5
+CD73,Astra + ESMFold2 with LSP,closed,2,True,0,0.62371,0.91082,3.5
+CD73,Astra + ESMFold2 with LSP,closed,3,False,0,0.62423,0.91833,3.5

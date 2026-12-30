@@ -1,0 +1,115 @@
+/* Stages share the color, symbols and type of the main model diagram. */
+.latent-program {
+  container-type:inline-size;
+  border-block:1px solid var(--rule);
+  margin:22px 0 0;
+  scroll-margin-top:68px;
+}
+figure + .latent-program {margin-top:-8px}
+#summary .latent-program:last-child,#robot-data .latent-program:last-child,
+#chess .latent-program,.inside .latent-program:last-child {border-bottom:0}
+.latent-program + .extra {margin-top:0;border-top:0}
+.latent-program > summary {
+  display:flex; justify-content:space-between; align-items:center; gap:10px; cursor:pointer;
+  list-style:none; padding:13px 0; line-height:1.25;
+}
+.latent-program > summary::-webkit-details-marker {display:none}
+.lp-title {display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 13px}
+.lp-title strong {font:600 1.16rem/1.28 var(--display); letter-spacing:-.02em}
+.lp-label {font:400 .93rem/1.35 var(--sans); color:var(--ink-2)}
+.lp-toggle {
+  display:inline-flex; flex:none; gap:6px; align-items:center; color:var(--accent);
+  font:600 .88rem/1.3 var(--sans); padding:7px 12px;
+  border:1px solid; border-radius:24px;
+}
+.lp-toggle span:nth-child(2),.latent-program[open] .lp-toggle span:first-child {display:none}
+.latent-program[open] .lp-toggle span:nth-child(2) {display:inline}
+.latent-program[open] .lp-toggle svg {transform:rotate(180deg)}
+.latent-program summary:is(:hover,:focus-visible) .lp-toggle {background:color-mix(in srgb,var(--accent) 9%,var(--bg))}
+.latent-program :focus-visible {outline:2px solid var(--accent); outline-offset:2px}
+.lp-choices {display:flex; flex-wrap:wrap; align-items:center; gap:5px 16px; margin:1px 0 15px}
+.lp-choices button {
+  margin:0; border:none; background:none; color:var(--ink-2); font:500 .92rem/1.45 var(--sans); cursor:pointer; padding:7px 0;
+}
+.lp-choices button[aria-pressed=true] {color:var(--accent);box-shadow:inset 0 -2px currentColor}
+.lp-choices button:hover {color:var(--accent)}
+.lp-head {display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 0 4px}
+.lp-model,.lp-tip {font:400 .83rem/1.4 var(--sans); color:var(--ink-2)}
+.lp-model {font-weight:550}
+.lp-intro {font:400 1rem/1.54 var(--sans); color:var(--ink); max-width:78ch; text-wrap:pretty}
+.skill-diagram {padding:0 4px}
+.skill-diagram .lp-tip {display:block; margin:7px 0 0}
+.lp-flow {
+  --art:clamp(68px,11.5cqw,108px);
+  display:flex; align-items:stretch; max-width:830px; margin:0 auto;
+}
+.lp-node {
+  background:transparent; color:var(--ink); position:relative; cursor:pointer; flex:1 1 0;
+  display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0;
+  padding:13px 2px 14px; border:0;
+  font:500 clamp(.91rem,1.9cqw,1.08rem)/1.25 var(--display); letter-spacing:-.012em;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.lp-node > span {text-wrap:balance}
+.lp-node[aria-pressed=true] {color:var(--accent)}
+.lp-node[aria-pressed=true]::before {
+  position:absolute; bottom:-1px; height:2px; left:8%; right:8%; background:currentColor; content:"";
+}
+.lp-node:not(:last-child)::after {
+  content:""; position:absolute; top:calc(13px + var(--art) * .364); left:100%; transform:translate(-50%,-50%);
+  width:clamp(14px,calc(90% - var(--art)),61px); height:12px; background:var(--ink-2);
+  clip-path:polygon(0 43%,calc(100% - 9px) 43%,calc(100% - 9px) 10%,100% 50%,calc(100% - 9px) 90%,calc(100% - 9px) 57%,0 57%);
+}
+.lp-art {width:var(--art); aspect-ratio:110/80; display:block; fill:none; stroke:currentColor; stroke-width:1.95; stroke-linejoin:round}
+.lp-art rect:not([fill]) {fill:var(--bg)}
+.lp-art text {fill:currentColor; stroke:none; text-anchor:middle; font:italic 40px Georgia,serif}
+.lp-art text[font-size] {font-size:30px}
+.lp-art .net-shade {fill:currentColor;opacity:.28}
+.lp-copy {display:grid; border-top:1px solid var(--rule); padding:14px 0 18px}
+.lp-copy p {
+  grid-area:1/1; align-self:start; max-width:77ch; margin:0 auto; text-wrap:pretty;
+  color:var(--ink-2); font:400 clamp(.95rem,1.78cqw,1.04rem)/1.5 var(--sans);
+}
+.lp-copy p[aria-hidden=true] {visibility:hidden}
+#skill-library h4 {margin:2px 4px 11px; font:600 1.03rem/1.3 var(--display); letter-spacing:-.01em}
+.skill-examples {display:grid; grid-template-columns:repeat(3,1fr); gap:13px; padding:0 4px 25px}
+.skill-examples a {
+  display:flex; gap:10px; align-items:center; text-decoration:none;
+  font:500 .93rem/1.3 var(--sans); color:var(--ink); text-wrap:pretty;
+}
+.skill-examples img {width:26%; max-width:78px; aspect-ratio:1.46; object-fit:cover; border-radius:5px}
+.skill-examples span span {color:var(--accent)}
+.skill-examples a:is(:hover,:focus-visible) {color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {
+  .lp-node {transition:color .17s ease}
+  .lp-toggle svg {transition:transform .18s ease}
+  .lp-node[aria-pressed=true] .lp-trace {stroke-dasharray:180;animation:lp-draw .65s ease-out}
+  .lp-copy p[aria-hidden=false] {animation:lp-fade .18s ease-out}
+  @keyframes lp-draw {from {stroke-dashoffset:180} to {stroke-dashoffset:0}}
+  @keyframes lp-fade {from {opacity:.5} to {opacity:1}}
+}
+@container (max-width:710px) {
+  .lp-flow {--art:clamp(48px,16.5cqw,85px)}
+  .lp-title {flex-direction:column; gap:2px}
+  .lp-node {font-size:clamp(.8rem,3.35cqw,.96rem)}
+  .skill-diagram {padding:0}
+  .skill-examples {padding-inline:0; gap:14px}
+  .skill-examples a {align-items:flex-start; flex-direction:column; font:500 .85rem/1.35 var(--sans); gap:7px}
+  .skill-examples img {width:100%; max-width:none; aspect-ratio:16/9}
+  #skill-library h4 {margin-left:0}
+  .lp-toggle {padding:7px 10px; font-size:.81rem}
+  .lp-choices {gap:3px 12px}
+  .lp-choices button {font-size:.85rem}
+  .lp-copy p,.lp-intro {font-size:.95rem}
+}
+@container (max-width:450px) {
+  .lp-toggle,.net-toggle {padding:7px;font-size:.8rem}
+  .lp-title strong {font-size:1.06rem}
+  .lp-label,.lp-model,.lp-tip {font-size:.8rem}
+  .skill-examples {gap:10px}
+  .skill-examples a {font-size:.79rem}
+  .lp-node {padding-inline:1px}
+  .lp-node > span {max-width:100%; overflow-wrap:anywhere}
+  .lp-node:not(:last-child)::after {height:9px}
+  .lp-flow:has(> :nth-child(4)) {--art:16cqw}
+}

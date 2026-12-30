@@ -1,0 +1,1586 @@
+window.LspGuides.mount=function(scope,embedded,pack){
+'use strict';
+const movie=embedded.file, data=pack.data, extra=pack.extra;
+scope.innerHTML="<style>*{box-sizing:border-box}\n\nh1,h2,h3,p,figure,pre{margin:0}\nbutton,input,select{font:inherit;letter-spacing:inherit;color:inherit;accent-color:var(--fire)}\na{color:inherit;text-decoration-color:var(--muted);text-underline-offset:.17em}\nbutton,select,summary,a,input[type=range]{cursor:pointer}\nbutton{border:0;background:none;padding:0;touch-action:manipulation}\nbutton:disabled{cursor:default}\n:focus-visible{outline:2px solid var(--fire);outline-offset:3px}\n[hidden]{display:none!important}\n.wrap{width:min(1280px,92%);margin:0 auto}\nheader{border-bottom:var(--fine)}\n.mast,.brand,.meta,.foot,.controls,.sides,.framecap{display:flex;align-items:center}\n.mast,.meta,.sides,.framecap{justify-content:space-between}\n.mast{height:71px}\n.brand{font-weight:635;font-size:18px;letter-spacing:-.043em;gap:12px}\n.brand svg{color:var(--accent)}\n#theme{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}\n#theme:hover,.back:hover:enabled{background:var(--sunk)}\n#theme svg{width:21px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}\n.layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(28px,4.3cqw,66px);padding:39px 0 24px}\naside{padding-right:22px;border-right:var(--fine)}\nh1{font-size:26px;font-weight:640;letter-spacing:-.055em;margin-bottom:20px}\n#families{display:grid;gap:7px}\n#families a{display:flex;gap:11px;align-items:center;border-radius:7px;text-decoration:none;padding:14px 11px;margin-left:-10px}\n#families a:hover{background:var(--sunk)}\n#families a[aria-current]{background:var(--soft);color:var(--accent)}\n#families strong{display:block;font-size:14px;font-weight:635;line-height:1.35}\n#families small{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}\n#families svg{width:36px;flex-shrink:0}\n#picker{display:none}\nmain{min-width:0}\n.meta{font-size:14px;font-weight:560;gap:12px;line-height:1.45}\n#model{font-size:13px;font-weight:500;color:var(--muted)}\n#family{color:var(--accent)}\nh2{font-size:clamp(27px,2.63cqw,37px);font-weight:630;letter-spacing:-.055em;line-height:1.17;margin:9px 0 25px;text-wrap:balance}\n#steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:var(--fine);margin-bottom:29px}\n#steps button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:15px 0 13px;color:var(--ink2);min-width:0}\n#steps button:hover{background:var(--sunk)}\n#steps button+button:before{position:absolute;content:'';width:clamp(18px,3cqw,44px);height:12px;top:calc(15px + var(--art)*.36);left:0%;transform:translate(-50%,-50%);background:currentColor;clip-path:polygon(0 43%,93% 43%,calc(100% - 7px) 0,calc(100% - 5px) 0,100% 50%,calc(100% - 5px) 100%,calc(100% - 7px) 100%,93% 57%,0 57%);opacity:.5}\n#steps button[aria-current]{color:var(--accent)}\n#steps button[aria-current]:after{content:'';height:2px;position:absolute;bottom:-1px;left:8%;right:8%;background:var(--fire)}\n#steps b{font-size:14px;line-height:1.24;font-weight:610;text-wrap:balance}\n#steps small{font-size:12px;line-height:1.3;order:3;color:var(--muted)}\n#steps button[aria-current] small{color:inherit}\n.lp-art{width:var(--art);aspect-ratio:110/80;display:block;fill:none;stroke:currentColor;stroke-width:1.95;stroke-linejoin:round;margin-bottom:3px}\n.lp-art rect:not([fill]){fill:var(--bg)}\n.lp-art text{fill:currentColor;stroke:none;text-anchor:middle;font:italic 40px Georgia,serif}\n.lp-art text[font-size]{font-size:30px}\n.lp-art .net-shade{fill:currentColor;opacity:.28}\n.work{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(285px,1fr);gap:clamp(22px,2.6cqw,40px);align-items:start}\n#media{align-self:start;min-width:0}\n.player{position:relative;overflow:hidden;width:100%;background:var(--stage);border-radius:8px;isolation:isolate}\n.player video,.player .marks{position:absolute;display:block;max-width:none;border:0}\n.player video{pointer-events:none}\n.marks{inset:0;width:100%;height:100%;pointer-events:none}\n.player button{position:absolute;inset:0;width:100%;height:100%}\n.controls{gap:10px;padding:7px 0 0;font-size:12px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}\n.controls button{display:grid;place-items:center;min-width:31px;height:32px;border-radius:50%}\n.controls button:hover{color:var(--accent)}\n.controls svg{width:17px;fill:currentColor}\n.controls input{flex:1;min-width:0}\ninput[type=range]{display:block;appearance:none;background:transparent;margin:0;height:29px;width:100%;--fill:0%}\ninput[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--fire) var(--fill),var(--rule) var(--fill));border-radius:3px}\ninput[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--fire);margin-top:-4.5px}\ninput[type=range]::-moz-range-track{height:4px;background:var(--rule)}\ninput[type=range]::-moz-range-progress{height:4px;background:var(--fire)}\ninput[type=range]::-moz-range-thumb{width:13px;height:13px;background:var(--fire);border:0;border-radius:50%}\n.framecap{font-size:12.5px;color:var(--muted);line-height:1.42;gap:10px;margin-top:6px}\n.framecap b{color:var(--ink2);font-weight:590}\n.framecap span:last-child{text-align:right}\n.copy{min-width:0}\n.kicker{font-variant-numeric:tabular-nums;font-size:13px;color:var(--accent);font-weight:580}\nh3{font-size:clamp(21px,1.78cqw,26px);line-height:1.16;letter-spacing:-.047em;font-weight:630;text-wrap:balance;margin:7px 0 12px}\n.copy p{font-size:clamp(15px,1.23cqw,17px);line-height:1.52;color:var(--ink2);text-wrap:pretty}\n.copy strong{color:var(--ink);font-weight:625}\n#explore:not(:empty){margin-top:19px}\n#notes:not(:empty){margin-top:16px;font-size:13px}\nsummary{list-style:none;color:var(--ink2);font-weight:565;display:inline-flex;align-items:center;gap:6px;padding:4px 0}\nsummary::-webkit-details-marker{display:none}\nsummary:before{content:'+';font-weight:400;width:1em;color:var(--accent);text-align:center;font-size:17px}\ndetails[open] summary:before{content:'−'}\npre{background:var(--sunk);border-radius:5px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,'SFMono-Regular',Consolas,monospace;margin:7px 0}\n#notes p,#explore .hint{font-size:13px;line-height:1.5;color:var(--muted);margin-top:7px}\n.foot{margin-top:28px;border-top:var(--fine);padding-top:17px;gap:12px}\n.foot button{font-weight:560;font-size:14px;padding:11px 16px;border-radius:7px}\n.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}\n.back:disabled{opacity:.3}\n.forward{background:var(--ink);color:var(--bg);margin-left:auto}\n.forward:hover{opacity:.85}\n#source{font-size:12px;color:var(--muted);line-height:1.55;margin-top:21px;max-width:84ch}\n.sides{font-size:13px;color:var(--ink2);gap:10px;font-weight:540}\n.sides output,.sides strong{font-weight:625;color:var(--accent);font-variant-numeric:tabular-nums}\n.graph{width:100%;display:block;overflow:visible;font-family:Inter,sans-serif;letter-spacing:-.01em}\n.graph text{font-size:12px;font-weight:530;fill:var(--ink2)}\n.graph text.hot{fill:var(--accent);font-weight:635}\n.legend{font-size:12px;color:var(--muted);font-weight:505;line-height:1.45}\n.choice{display:flex;border-radius:6px;padding:3px;gap:3px;background:var(--sunk);margin:9px 0;flex-wrap:wrap}\n.choice button{flex:1 1 auto;font-size:13px;line-height:1.25;font-weight:550;color:var(--ink2);min-height:34px;border-radius:4px;padding:7px 5px}\n.choice button[aria-pressed=true]{color:var(--accent);background:var(--bg);box-shadow:0 1px 3px #0001}\n.choice button:hover{color:var(--accent)}\n.note{margin:15px 0 0;font-size:14px;padding:0 0 0 13px;line-height:1.52;border-left:2px solid var(--fire);color:var(--ink2)}\n#explore .graph{max-width:374px;margin:9px auto}\n#explore .go{padding:9px 12px;font-size:13.5px;font-weight:580;border-radius:6px;background:var(--soft);color:var(--accent)}\n#explore .go:hover{text-decoration:underline;text-underline-offset:4px}\n#explore .labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:0}\n.work[data-narrow=true]{grid-template-columns:minmax(0,1.2fr) minmax(285px,1fr)}\n@media(prefers-reduced-motion:no-preference){\n .copy p,.copy #explore{animation:arrive .28s ease .24s both}\n .copy #explore{animation-delay:.42s}\n @keyframes arrive{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}\n}\n@container(max-width:1120px){\n .layout{grid-template-columns:196px minmax(0,1fr);gap:25px}\n #families svg{width:30px}#families a{padding-right:2px;gap:8px}\n #families strong{font-size:13px}aside{padding-right:12px}\n .wrap{width:94%}\n .work,.work[data-narrow=true]{grid-template-columns:minmax(0,1.27fr) minmax(265px,1fr)}\n}\n@container(max-width:940px){\n .layout{display:block;max-width:850px;padding-top:17px}.wrap{width:91%}\n aside{border:0;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:0 0 17px;border-bottom:var(--fine);margin-bottom:20px}\n .mast{height:56px}\n h1{font-size:21px;margin:0}\n #families{display:none}\n #picker{display:block;font-size:14px;background:var(--sunk);border:1px solid var(--rule);padding:8px;border-radius:6px;max-width:65%}\n #steps{margin-bottom:20px}#steps b{font-size:13px}\n}\n@container(max-width:705px){\n #lesson{--art:48px}.work,.work[data-narrow=true]{grid-template-columns:minmax(0,1fr);gap:19px}\n .wrap{width:min(92%,555px)}.brand{font-size:16px;gap:8px}\n #theme{width:33px}\n h2{font-size:clamp(23px,5.6cqw,29px);margin:6px 0 15px}\n #steps{margin-bottom:16px}#steps b{font-size:11.5px;max-width:96%;min-height:2.4em;line-height:1.2;display:grid;place-content:center}\n #steps button{padding:10px 0 9px;gap:3px}#steps small{display:none}\n #steps button+button:before{top:calc(10px + var(--art)*.36);width:14px;height:10px}\n .lp-art{margin-bottom:2px}\n .framecap{font-size:12px;margin-top:2px}.controls{gap:6px}\n .meta,#model{font-size:12px}#model{text-align:right}\n aside{margin-bottom:15px;padding-bottom:12px}h1{font-size:18px}#picker{font-size:13px;padding:7px}\n #instruction h3{margin:4px 0 7px;font-size:22px}.copy p{font-size:15.5px}\n #explore:not(:empty){margin-top:14px}.foot{margin-top:21px;gap:9px}.foot button{font-size:13px;padding:11px 12px}.back span{display:none}\n #source{font-size:11.5px}.controls button{min-width:28px}\n}\n@container(max-width:390px){#lesson{--art:41px}#steps b{font-size:10.5px}.brand{font-size:15px}#steps button+button:before{width:12px}}\n@container(min-width:941px) and (max-height:920px){\n .mast{height:54px}.layout{padding-top:24px}\n h2{font-size:clamp(25px,2.3cqw,34px);margin:7px 0 18px}\n #lesson{--art:55px}\n #steps button{padding:10px 0;gap:4px}\n #steps button+button:before{top:calc(10px + var(--art)*.36)}\n #steps{margin-bottom:22px}\n .foot{margin-top:18px;padding:11px 0;background:var(--bg)}\n .copy h3{font-size:22px}.copy p{font-size:15.5px}\n #explore:not(:empty){margin-top:14px}\n #notes:not(:empty){margin-top:9px}\n #explore .graph{max-width:316px}\n}\n@container(max-width:705px){\n #steps b{max-width:90%}\n .foot{padding:10px 0;background:var(--bg)}\n}\nhtml{scroll-padding-bottom:74px}\n.depthCanvas{inset:0;display:block;position:absolute;width:100%;height:100%;cursor:crosshair}\n.depthStatus{position:absolute;top:10px;left:10px;background:#0b101bd9;border-radius:5px;padding:4px 9px;color:#fff;font-size:12px;font-weight:525;letter-spacing:0;pointer-events:none}\n.layerPanel{margin-top:12px}\n.featureOptions{margin-top:12px;font-size:13px}\n.featureOptions .layers,.featureOptions .legend{margin-top:8px}\n.layers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}\n.layers button{font-size:12px;font-weight:565;color:var(--ink2);padding-bottom:2px;line-height:1.35}\n.layers canvas{display:block;width:100%;aspect-ratio:16/9;margin-bottom:6px;border-radius:4px;outline-offset:2px}\n.layers button[aria-pressed=true] canvas{outline:2px solid var(--fire)}\n.layers button[aria-pressed=true],.stripNote button{color:var(--accent)}\n.layers button:hover canvas{outline:1.5px solid var(--fire)}\n.stripNote{margin-top:7px;display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;color:var(--muted)}\n.stripNote button{font-size:12px;font-weight:600;padding:5px 0}\n.stripNote button:disabled{color:var(--muted);opacity:.7}\n.stripNote button:enabled:hover{text-decoration:underline}\n.angleRow{margin-bottom:18px}\n.mapScale{flex:1 1 180px;min-width:0;max-width:100%;font-size:12px;line-height:1.35;color:var(--ink2);font-variant-numeric:tabular-nums}\n.mapScale i{display:block;height:8px;border-radius:3px;margin-bottom:4px;box-shadow:inset 0 0 0 1px #74757938}\n.mapScale div{display:flex;justify-content:space-between;gap:4px}\n.mapScale span:first-child{text-align:left}\n.mapScale span:last-child{text-align:right}\n.mapScale span:nth-child(2):not(:last-child){text-align:center}\n.featureKey{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;margin:10px 0;flex-wrap:wrap}\n.featureKey .colorChips{margin:0}\n.colorChips{display:flex;align-items:center;gap:4px 15px;flex-wrap:wrap;font-size:12px;line-height:1.45;color:var(--ink2);margin:2px 0 10px}\n.colorChips span{display:flex;align-items:center;gap:6px}\n.colorChips i{height:12px;width:14px;border-radius:2px;box-shadow:inset 0 0 0 1px #797a7d60}\n.featureKey .mapScale+.colorChips i{height:17px;width:21px}\n#explore #reading{margin:7px 0 12px;font-size:13px}\n.mapScale.audioRamp{margin-top:10px}\n.mapScale.policyRamp{margin:7px 0 10px}\n.mapScale.policyRamp small{display:block;font-size:11.5px;color:var(--muted)}\n@container(max-width:550px){\n .mapScale,.colorChips{font-size:11.5px}\n .featureKey{column-gap:10px}\n .featureKey .mapScale+.colorChips i{width:17px;height:14px}\n .featureKey .mapScale{flex-basis:165px}\n .colorChips{column-gap:11px}\n}\n@container(max-width:705px){\n .depthStatus{font-size:10.5px;top:6px;left:6px}\n .layers{gap:7px}.layers button{font-size:11px}.stripNote,.stripNote button{font-size:11.5px}\n}\n.labels{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:12px;color:var(--muted);letter-spacing:0}\n.gainPlane,.fillProbe{position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:crosshair}\n.fillProbe{pointer-events:none}\n.fillLine{position:absolute;inset:0 auto 0 50%;width:2px;background:#fff;box-shadow:0 0 4px #1115;z-index:2;pointer-events:none}\n#compare84{display:block;margin-top:12px}\n#probeControl{margin-top:10px}\n.phaseBtns,.swapStrip{display:flex;gap:5px;margin-top:11px;align-items:stretch;flex-wrap:wrap}\n.phaseBtns button,.swapStrip button{border:var(--fine);padding:7px 5px;line-height:1.25;font-size:12px;font-weight:555;flex:1 1 auto;border-radius:5px}\n.phaseBtns button:hover,.phaseBtns button[aria-pressed=true],.swapStrip button[aria-pressed=true],.swapStrip button:hover{color:var(--accent);border-color:var(--accent);background:var(--soft)}\n.mapInfo{margin-top:20px}\n.tokenExplorer{display:flex;gap:15px;align-items:center;justify-content:center;margin:14px 0}\n#tokenMap{width:min(62%,206px);aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);gap:2px}\n#tokenMap button{border-radius:1.5px}\n#tokenMap button:hover,#tokenMap button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;z-index:1}\n.tokenKey{flex:1;font-size:13px;text-align:center}\n.tokenKey b{font-size:26px;letter-spacing:-.05em;display:block;margin-top:8px}\n.soundGrid{margin:13px 0}\n.latentTrack{margin-top:7px;position:relative}\n.latentTrack canvas{width:100%;height:87px;image-rendering:pixelated;display:block;border-radius:4px}\n.onset{position:absolute;top:0;bottom:0;width:2px;background:#fff;z-index:2;box-shadow:0 0 2px #0007}\n.noteRange{position:absolute;top:-3px;bottom:-3px;border:1px solid var(--muted)}\n.noteRange.selected{border:2px solid var(--fire);background:#ffbc4218;box-shadow:0 0 0 1px var(--bg);z-index:1}\n.strikeInfo{margin:18px 0 13px}\n.macros{display:grid;grid-template-columns:repeat(2,1fr);margin-top:16px;gap:10px}\n.macros.withDiff{grid-template-columns:repeat(3,1fr);gap:6px}\n.macros div{font-size:12px;color:var(--ink2);font-weight:570}\n.macros canvas{display:block;width:100%;border-radius:4px;background:var(--stage);margin-bottom:4px}\n.lensBox{position:absolute;z-index:2;border:1.5px solid #ffbc54;box-shadow:0 0 0 1.3px #20150d85;cursor:move;touch-action:none}\n.lensBox:before{position:absolute;content:'';width:9px;height:9px;background:#ffd58a;outline:1px solid #20150d55;bottom:-5px;right:-5px;border-radius:50%}\n.withDiff canvas{image-rendering:auto}\n.lensHelp{font-size:12px;line-height:1.45;color:var(--muted);margin-top:8px}\n#layerTip{min-height:3.1em}\n.cupTracker,.spanSelector{margin-top:15px}\n.cupPositions{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 14%;gap:4px}\n.cupPositions span{text-align:center;background:var(--sunk);padding:6px 2px;border-radius:4px;font-size:13px;font-weight:600}\n.cupPositions span.carrying{background:var(--soft);color:var(--accent)}\n.cupPositions i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--fire);margin-left:6px}\n.stripFocus>svg{margin-top:8px}\n@container(max-width:585px){.macros div,.labels{font-size:11.5px}.phaseBtns button,.swapStrip button{font-size:11px}.withDiff div{font-size:11px}.angleRow .labels{font-size:11px}}\n\n.fillDrag{position:absolute;inset:0;touch-action:none;cursor:ew-resize;z-index:4}\n.fillLine:after{content:'↔';display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:white;color:#111;font-size:17px;font-weight:630}\n.orbitPlan{display:flex;flex-direction:column-reverse;gap:2px;margin-bottom:12px}\n#explore .orbitPlan .graph{margin:3px 0 6px;max-width:312px}\n#media .labels{font-size:12px}\n@container(max-width:550px){.layers button{min-height:58px}.layers canvas{margin-bottom:6px}#media .labels{font-size:11.5px}}\n#explore .reviewLabel{margin-top:18px}\n#notes{container-type:inline-size}\n#notes pre{font-size:clamp(11.75px,4cqi,13px);letter-spacing:-.02em;line-height:1.64;padding:12px 10px;tab-size:4}\n.listingLine .comment{color:var(--muted);font-style:italic}\n.listingLine .keyword{color:var(--accent);font-weight:600}\n.listingLine .number{color:#175977}\n:host([data-theme=dark]) .listingLine .number{color:#86c7e5}\n.listingLine.selected{background:var(--soft);box-shadow:3px 0 var(--soft),-3px 0 var(--soft),-5px 0 var(--fire)}\n\n@container(min-width:706px) and (min-height:700px){\n .work:has(details[open]) #media{position:sticky;top:16px}\n}\n/* Matched patches on the previous chess render */\n.patchNote{margin:10px 0 15px;line-height:1.42;font-size:15px;color:var(--ink);font-weight:510;min-height:2.84em;text-wrap:pretty}\n.knightChoices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:0;background:transparent;margin-bottom:14px}\n.knightChoices button{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:7px;padding:0 0 8px;overflow:hidden;font-size:13px}\n.knightChoices button[aria-pressed=true]{border-color:var(--fire);background:var(--soft);box-shadow:0 0 0 1px var(--fire)}\n.knightChoices canvas{display:block;width:100%;aspect-ratio:160/112;max-height:113px;object-fit:contain;background:#131316;margin-bottom:7px}\n.strength{height:8px;border-radius:4px;overflow:hidden;background:var(--rule);margin:7px 0}\n.strength i{display:block;height:100%;background:var(--fire)}\n.gainPlane:focus-visible{outline-offset:-3px}\n#lesson[data-skill=attention] .mapInfo{margin:0}\n#lesson[data-skill=attention] .legend{margin-bottom:7px}\n#lesson[data-skill=attention] .choice{margin-top:0}\n@container(max-width:705px){\n .copy{display:contents}\n #instruction{grid-row:1}\n .work,.work[data-narrow=true]{gap:13px}\n #explore:not(:empty),#notes:not(:empty){margin-top:0}\n #explore:empty,#notes:empty{display:none}\n}\n#source:empty{display:none}\n.cradlePlot{margin-top:15px}\n.cradleMap{display:block;width:100%;height:auto;background:#10161f;border-radius:7px;margin:6px 0 8px}\n.cradleMap[tabindex]{cursor:crosshair;touch-action:pan-y}\n.cradleMeter{display:grid;gap:7px;margin:16px 0}\n.cradleOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.cradleTag{position:absolute;left:1.5%;top:2%;padding:3px 7px;background:#080a10d9;color:#fff;border-radius:4px;font:520 clamp(10px,1.05cqw,13px)/1.25 Inter,sans-serif;pointer-events:none}\n.cradleTag.lower{top:52%}\n#lesson[data-skill=denoising] #explore .go{margin-top:12px}\n#lesson[data-skill=denoising] .framecap{gap:5px}\n#lesson[data-skill=denoising] #explore .choice{display:grid;grid-template-columns:repeat(2,1fr)}\n#lesson[data-skill=denoising] #explore .choice:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}\n#lesson[data-skill=denoising] #explore .choice:has(> :nth-child(5))>button:first-child{grid-column:1/-1}\n@container(max-width:430px){\n #lesson[data-skill=denoising] .framecap{font-size:11px}\n #lesson[data-skill=denoising] .cradleTag{font-size:10px;padding:2px 5px}\n}\n\n#lesson[data-skill=refining] .work[data-narrow=true]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}\n#lesson[data-skill=refining] .work[data-narrow=true] figure{margin:auto;max-width:385px}\n.paintTag{position:absolute;top:8px;left:8px;color:white;background:#12100fbf;padding:4px 8px;border-radius:5px;font-weight:550;font-size:12px;pointer-events:none}\n.paintTag:last-child{left:calc(50% + 8px)}\n.fitPanel{margin:16px 0 8px}\n.fitPanel output,.gapWidth{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:590}\n.gapWidth{font-size:15px;margin-top:17px}\n.zStudy{margin-top:10px;font-size:13px;border-block:var(--fine);padding:7px 0}\n.zReadout{display:grid;grid-template-columns:40% 1fr;gap:12px;align-items:center;margin:8px 0}\n.zReadout canvas{display:block;width:100%;border-radius:5px}\n.zReadout output{display:block;margin:4px 0 2px;font-variant-numeric:tabular-nums;color:var(--accent)}\n@container(max-width:705px){\n #lesson[data-skill=refining] .work[data-narrow=true]{grid-template-columns:minmax(0,1fr)}\n #lesson[data-skill=refining] .work[data-narrow=true] figure{max-width:312px}\n}\n:host{display:block;container-type:inline-size;--ink2:var(--ink-2);--muted:#686a70;--fire:#c95708;--soft:#f8eadd;--art:54px;--fine:1px solid var(--rule);font:16px/1.52 var(--sans);color:var(--ink);letter-spacing:-.019em;text-align:left}\n:host([data-theme=dark]){--muted:#aaa9a6;--fire:#ffb045;--soft:#30241b}\n#lesson{padding:8px 4px 23px;--art:54px}\n.meta{font-size:12.5px}\n#model{font-size:12.5px}\n#steps{scroll-margin-top:64px}\n#question{font:630 clamp(21px,3.1cqw,28px)/1.21 var(--display);letter-spacing:-.038em;margin:7px 0 18px}\n#instruction h3{font:620 clamp(19px,2.7cqw,23px)/1.2 var(--display);letter-spacing:-.03em}\n.copy p{font-size:clamp(14.5px,1.78cqw,16px);line-height:1.48}\n#steps button{padding:10px 0}\n#steps button+button:before{top:calc(10px + var(--art)*.36)}\n#steps{margin-bottom:21px}\n#source{margin-top:8px;max-width:none}\n.foot{margin-top:18px}\n@container(max-width:705px){\n #lesson{--art:44px;padding:4px 0 21px}\n #question{margin:6px 0 13px;font-size:21px}\n #steps{margin-bottom:15px}\n #steps b{font-size:clamp(10px,3.25cqw,12px)}\n #model,.meta{font-size:11.5px}\n #instruction h3{font-size:19px}\n #steps button+button:before{width:11px}\n .work,.work[data-narrow=true]{gap:12px}\n}\n@container(max-width:345px){\n #lesson{--art:38px}\n .framecap,.controls,.labels{font-size:11px}\n .foot button{padding:10px 8px;font-size:12px}\n .choice button{font-size:12px}\n .phaseBtns button{font-size:11px}\n}\n\n/* Lead with the current input or edit. Keep inspection controls optional. */\n#instruction h3 {margin-top:0;margin-bottom:8px}\n#explore .hint:empty {display:none}\n#explore .note:first-child {margin-top:0}\n#explore .featureOptions {margin-top:14px;font-size:13px}\n.featureOptions > summary {min-height:34px}\n.featureOptions .orbitPlan {margin-top:14px}\n.featureOptions .graph {max-width:270px}\n#lesson[data-skill=memory] #media #chart {max-width:430px;margin:auto}\n#lesson[data-skill=memory] #media #chart svg {margin-bottom:10px}\n#lesson[data-skill=memory] .choice:first-child {margin-top:0}\n#lesson[data-skill=memory] .spanSelector .lensHelp {font-size:14px;color:var(--ink2)}\n.pairedSound .latentTrack canvas {height:61px}\n.pairedSound .soundGrid:first-child {margin-top:0}\n.pairedSound + .strikeInfo {margin:9px 0}\n#explore .pairedSound + .strikeInfo ~ .hint {margin-top:4px}\n#instruction, .copy p, .copy #explore {animation:none}\n@container(max-width:705px){\n #lesson[data-skill=memory] .work:has(#media #chart) #explore {grid-row:2}\n #lesson[data-skill=memory] .work:has(#media #chart) #notes {grid-row:4}\n #lesson[data-skill=memory] #media #chart {max-width:360px}\n .featureOptions > summary, #notes summary {min-height:39px}\n .pairedSound .latentTrack canvas {height:52px}\n}\n</style><div id=\"lesson\" role=\"group\" aria-labelledby=\"question\">\n<div class=\"meta\"><span id=\"family\"></span><span id=\"model\"></span></div>\n<h2 role=\"heading\" aria-level=\"4\" id=\"question\"></h2>\n<nav id=\"steps\" aria-label=\"Walkthrough steps\"></nav>\n<div class=\"work\">\n<div id=\"media\"></div>\n<section class=\"copy\">\n<div id=\"instruction\" aria-live=\"polite\" aria-atomic=\"true\"></div>\n<div id=\"explore\"></div>\n<div id=\"notes\"></div>\n</section>\n</div>\n<div class=\"foot\">\n<button id=\"back\" class=\"back\">← <span>Back</span></button>\n<span class=\"count\" id=\"count\"></span>\n<button id=\"next\" class=\"forward\"></button>\n</div>\n<div id=\"source\"></div>\n</div>";
+const symbols={"encoder":"<path d=\"M22 5L88 24V56L22 75Z\"/><text x=\"50\" y=\"54\">E</text>","decoder":"<path d=\"M22 24L88 5V75L22 56Z\"/><text x=\"60\" y=\"54\">D</text>","dit":"\n        <rect x=\"12\" y=\"5\" width=\"96\" height=\"59\"/><rect x=\"7\" y=\"10\" width=\"96\" height=\"59\"/><rect x=\"2\" y=\"15\" width=\"96\" height=\"59\"/>\n        <path stroke-width=\"1.1\" stroke-opacity=\".72\" fill=\"none\" d=\"M13 28H88M13 44H88M13 60H88M13 28L44 44 13 60 44 28 13 44 44 60ZM44 28V60\"/>\n        <g fill=\"currentColor\" stroke=\"none\"><path d=\"M9 24h8v8H9zM9 40h8v8H9zM9 56h8v8H9zM84 24h8v8H84zM84 40h8v8H84zM84 56h8v8H84z\"/>\n          <circle cx=\"64\" cy=\"28\" r=\"2.5\"/><circle cx=\"64\" cy=\"44\" r=\"2.5\"/><circle cx=\"64\" cy=\"60\" r=\"2.5\"/></g>\n        <rect x=\"40\" y=\"24\" width=\"8\" height=\"8\"/><rect x=\"40\" y=\"40\" width=\"8\" height=\"8\"/><rect x=\"40\" y=\"56\" width=\"8\" height=\"8\"/>\n      "}; const modelSymbol=id=>symbols[id];
+  const repeat = (count, draw) => Array.from({length:count}, (_,i)=>draw(i)).join('');
+  const dot = (x,y,r=4) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="currentColor" stroke="none"/>';
+  const tile = (x,y,w,h,alpha=1) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="currentColor" stroke="none" opacity="'+alpha+'"/>';
+  const latent = '<rect x="9" y="12" width="92" height="56" rx="1"/><path opacity=".32" stroke-width="1" d="M20.5 12v56M32 12v56M43.5 12v56M55 12v56M66.5 12v56M78 12v56M89.5 12v56M9 23.2h92M9 34.4h92M9 45.6h92M9 56.8h92"/>';
+  const patch = tile(32,23,23,22.5,.32)+tile(43.5,45.5,23,11,.55);
+  const notes = '<path d="M7 17H103M7 40H103M7 63H103" opacity=".24"/>';
+  const signals = [4,9,18,12,6,10,22,30,13,6,3,7,13,7,16,26,19,9,4,7,12,6,3];
+  const signal = repeat(signals.length,i=>tile(10+i*4,40-signals[i],2.4,2*signals[i]));
+  const cells = repeat(5,i=>'<rect x="'+(8+i*20)+'" y="9" width="14" height="12" rx="2"/>');
+  const grid = "\n          <rect x=\"19\" y=\"9\" width=\"78\" height=\"54\"/>\n          <rect x=\"14\" y=\"14\" width=\"78\" height=\"54\"/>\n          <rect x=\"9\" y=\"19\" width=\"78\" height=\"54\"/>\n          <path class=\"net-shade\" d=\"M9 19h78v54H9z\"/>\n          <path fill=\"none\" stroke-width=\"7.5\" stroke-opacity=\".36\" d=\"M10 23.5h17m9 0h17m8 0h25M18 32.5h26m17 0h9M10 41.5h8m9 0h26m17 0h8M18 50.5h17m26 0h25M10 59.5h26m8 0h18m8 0h8M10 68.5h8m17 0h9m9 0h17\"/>\n          <path fill=\"none\" stroke=\"var(--bg)\" stroke-width=\".9\" d=\"M17.7 20v52m8.6 0V20m8.7 0v52m8.7 0V20m8.6 0v52m8.7 0V20m8.7 0v52m8.6 0V20M10 28h76m0 9H10m0 9h76m0 9H10m0 9h76\"/>\n        ";
+  const art = {
+    encoder:modelSymbol('encoder'), decoder:modelSymbol('decoder'), dit:modelSymbol('dit'), grid,
+    mask:latent+patch+'<path d="M32 23H55V45H66.5V57H43.5V45H32Z" stroke-dasharray="3 3" stroke-width="2.3"/>',
+    noise:latent+patch+repeat(25,i=>dot(34+((i*7)%19),25+(i*5%18),1.3))+repeat(9,i=>dot(45+(i*5%20),47+(i*3%8),1.2))+
+      '<text x="78" y="43" font-size="30">ε</text>',
+    track:'<path d="M7 63Q51 8 102 24" stroke-dasharray="4 5"/><g opacity=".48"><rect x="8" y="44" width="21" height="21"/><rect x="37" y="21" width="21" height="21"/></g><rect x="72" y="9" width="26" height="26"/>'+dot(18.5,54)+dot(47.5,31.5)+dot(85,22,6),
+    path:'<path d="M9 9V68H103" opacity=".4"/><path d="M15 59 Q47 -24 97 59" stroke-dasharray="4 4" opacity=".55"/><path class="lp-trace" d="M15 59Q62 -6 97 36M85 35L98 37L94 24"/>'+dot(15,59)+dot(47,25)+dot(76,21),
+    shift:latent+tile(20.5,34,23,23,.19)+tile(66.5,23,23,23,.54)+
+      '<path stroke-dasharray="3 3" d="M21 34h22v23H21Z"/><path class="lp-trace" d="M32 45Q38 15 73 31M63 32L73 31L68 22" stroke-width="2.3"/>',
+    blend:'<rect x="5" y="17" width="100" height="46"/>'+repeat(9,i=>tile(8+i*11,20,7,40,[.15,.21,.25,.5,.8,.65,.23,.15,.12][i]))+
+      '<path d="M39 10V70M72 10V70" stroke-dasharray="4 3"/>',
+    tokens:cells+tile(48,9,14,12,.65)+
+      '<path opacity=".5" d="M15 21L25 53M35 21L46 53M75 21L64 53M95 21L84 53M15 21L84 53M95 21L25 53"/><path stroke-width="2.6" d="M55 21L44 53M55 21L65 53"/><g transform="translate(0 44)">'+cells+'</g>',
+    attention:repeat(40,i=>tile(12+11*(i%8),10+12*Math.floor(i/8),9.4,10.4,i%8===4&&i<25?.95:[.32,.07,.17,.1,.36,.14,.08][i*3%7]))+
+      '<rect fill="none" x="54.5" y="8" width="14" height="38" rx="1"/>',
+    error:'<path opacity=".4" d="M9 8V67H102"/><path stroke-dasharray="4 4" d="M12 55Q28 10 48 25T98 14"/><path d="M12 56C28 14 32 62 58 49S86 35 98 16"/><path class="lp-trace" d="M49 27V51M44 32L49 26L54 32M44 46L49 52L54 46"/>'+dot(49,27,2.6)+dot(49,51,2.6),
+    adjust:'<g transform="translate(9 0) scale(.82)">'+grid+'</g><path d="M95 18Q108 41 93 60Q75 81 27 69L16 65M21 75L14 64L26 60" class="lp-trace"/>',
+    frames:'<rect x="23" y="8" width="79" height="50"/><rect x="16" y="15" width="79" height="50" fill="var(--bg)"/><rect x="9" y="22" width="79" height="50" fill="var(--bg)"/><path d="M10 60L31 40L53 61L68 46L87 64V71H10Z" fill="currentColor" fill-opacity=".18"/>'+dot(65,34,6),
+    window:repeat(8,i=>tile(8+i*12,21,10,38,i>1&&i<5?.58:.15))+'<path d="M32 12H66V68H32Z"/><path d="M8 65H25M73 65H102" opacity=".4"/>',
+    context:'<rect x="7" y="11" width="65" height="31" rx="2"/><rect x="39" y="38" width="65" height="31" rx="2"/>'+repeat(6,i=>tile(10+10.3*i,14,8,25,i>2?.68:.14)+tile(42+10.3*i,41,8,25,i<3?.68:.14)),
+    state:'<path d="M25 11H98V62M17 18H91V69"/><rect x="10" y="25" width="74" height="50"/>'+
+      repeat(15,i=>tile(14+i%5*13.7,29+Math.floor(i/5)*14.5,11,12,[.13,.78,.13,.13,.56,.27,.13,.13,.5,.13,.13,.42,.13,.13,.73][i])),
+    swap:'<g opacity=".48"><path d="M17 20V60M55 20V60M93 20V60" stroke-dasharray="3 4"/></g><path class="lp-trace" d="M17 20C17 37 55 38 55 60M55 20C55 40 17 39 17 60M93 20V60"/>'+
+      dot(17,14,7)+dot(55,66,7)+'<circle cx="55" cy="14" r="6"/><circle cx="93" cy="14" r="6"/><circle cx="17" cy="66" r="6"/><circle cx="93" cy="66" r="6"/>',
+    joints:'<path d="M7 69H43M15 68V59H35V68M24 58L44 22L81 32L88 45M78 51L96 42M78 51L85 64M96 42L103 54" stroke-width="3"/><path d="M20 28Q35 5 65 15" stroke-dasharray="4 4"/><g fill="var(--bg)"><circle cx="24" cy="58" r="6"/><circle cx="44" cy="22" r="7"/><circle cx="81" cy="32" r="5"/></g>',
+    wave:signal,
+    audio:tile(28,12,33,56,.15)+'<path d="M28 10V70M61 10V70" stroke-dasharray="4 4"/>'+signal,
+    cache:'<rect x="8" y="9" width="41" height="62" rx="1"/><rect x="61" y="9" width="41" height="62" rx="1"/>'+
+      repeat(5,i=>tile(12,14+i*11,33,8,i===1?.85:.2)+tile(65,14+i*11,33,8,i===1?.85:.2)),
+    actions:notes+'<path class="lp-trace" d="M7 25C27 25 26 7 48 7S88 26 103 16M7 41C30 44 47 49 67 36S89 39 103 45M7 67C28 70 44 50 56 55S75 66 103 58"/>'
+  };
+
+
+// Each sequence isolates one skill. The last step can compare archived passes.
+const lessons={
+ transport:{
+  example:'Orbit a dunk', model:'Cosmos3', title:'Can we move the camera without changing the dunk?',
+  source:'',
+  steps:[
+   ['frames','Source video','Orbit 20° to the right and back','The crowd should shift behind the player as the camera moves. The ball should reach the rim at the same instant.'],
+   ['encoder','VAE encoder','Separate the scene into layers','Astra groups encoder features by depth so the player and the stands can move by different amounts.',
+    `# Inside the VAE encoder
+F = encoder.conv_in(video)
+mask = align(masks[t], F[t])
+
+# Estimated depths in meters
+plane[player] = at_depth(6)
+plane[arena] = at_depth(12)
+plane[board] = glass_plane
+plane[brace] = support_plane
+plane[rim] = hoop_plane
+plane[ball] = plane[player]`,
+    'Select a layer to see its plane. The backboard and its support move on separate planes. The preview shows two of 160 encoder channels recomputed from the saved clip.'],
+   ['shift','Move features','Turn the view around the player','As you change the angle, the seats shift behind the player. The stripes mark gaps in the projected encoder features.',
+    `view = orbit(pivot[t], angle)
+rim_xy = lookup(view, plane[rim])
+moved = empty_like(F[t])
+for part in back_to_front:
+    xy = lookup(view, plane[part])
+    if part == ball:
+        xy = mix(xy, rim_xy, w[t])
+    a = sample(mask[part], xy)
+    src = sample(F[t], xy)
+    moved = blend(moved, src, a)
+gaps = uncovered(moved)
+fill_from_frames(moved, gaps)`,
+    'The ball follows the player until it reaches the rim. As w[t] rises to 1, it follows the hoop. The preview stops before the program fills gaps using other frames and generated arena features.'],
+   ['decoder','VAE decoder','Watch the backboard turn','The new view reveals seats behind the player and through the glass. Compare those areas with the gaps in the projected features.'],
+   ['review','Compare','Did the jump stay in sync?','The close-ups show the same instant in the source and the selected attempt.']
+  ]},
+ refining:{
+  example:'Separate the paints',model:'MiniMax-H3',title:'Can we separate the paints without changing the brush’s path?',
+  source:'',
+  steps:[
+   ['frames','Input video','From red to orange','The painter finishes the red band. Watch the left side of the palette as the brush returns.'],
+   ['encoder','VAE encoder','Place the red paint','Astra tracks the palette and projects a generated dab of red paint into the encoder features at the marked spot. The brush should still pick up orange.',
+    `red = generated_dab()
+for t in frames:
+    pose = track_palette(t)
+    site = pose.map(red_position)
+    dab = align(red, site)
+    color = correct_orange(t)
+    features[t] += project(
+        dab, shadow, color
+    )
+z = finish_encoding(features)`,
+    'The encoder receives the original frames. Its first convolution projects the red paint, shadow and color correction into features before temporal compression. The ring marks the intended position.'],
+   ['adjust','Latent update','Keep the brush intact','Astra adjusts the latents to separate the colors, then checks the decoded frames for damage to the bristles. The decoder stays fixed.',
+    `for stage in [paint, brush]:
+    delta = zeros_like(z)
+    for i in stage.steps:
+        shot = decoder(z + delta)
+        loss = detail_error(shot)
+        loss += motion_error(shot)
+        loss += edge_error(shot)
+        loss += paint_error(shot)
+        loss += penalty(delta)
+        keep_best(z + delta, loss)
+        delta = adam_step(delta, loss)
+    z = best_latents()`,
+    'Two fits through the frozen VAE decoder. The second gives extra weight to the bristles where they cross the orange paint. Each trace shows that fit’s weighted loss.'],
+   ['decoder','VAE decoder','Watch the tip of the brush','The brush picks up orange. A strip of wood stays visible between the two colors as the brush lifts away.'],
+   ['review','Compare','Does the gap stay open?','Choose a time to compare the same frame before and after the edit. Look for a strip of wood between red and orange.']
+  ]},
+ planning:{
+  example:'Starship flight',model:'MiniMax-H3',title:'What if Starship’s thrust tilted 20° to the right?',
+  source:'',
+  steps:[
+   ['frames','Source video','Watch the gap to the tower','Keep the booster’s starting position and velocity. Change only the direction of thrust.'],
+   ['track','Estimate forces','Tilt the thrust, keep gravity fixed','Astra subtracts gravity from the measured acceleration, rotates the thrust component by 20°, then adds gravity back.',
+    `dt = 1 / 24
+# Separate thrust from gravity.
+v = velocity(track, dt)
+a = acceleration(v, dt)
+for t in frames:
+    thrust = a[t] - gravity
+    tilt = turn_right(thrust, 20°)
+    new_a[t] = tilt + gravity`,
+    'Thrust here means the acceleration due to the engines. Only that component turns.'],
+   ['path','Plan the path','Move the booster along the new path','The orange outline shows the predicted position at each frame. Astra moves the booster’s features there in the VAE encoder.',
+    `p, v = initial_state(track)
+for t in frames:
+    target = camera.project(p)
+    grid = hull_grid(t, target)
+    hull = sample(features, grid)
+    place_hull(t, hull, target)
+
+    # Advance one frame.
+    a = new_a[t]
+    p += v*dt + .5*a*dt**2
+    v += a*dt`,
+    'The fixed camera projects each planned position into the video. The program uses these targets to move the hull’s encoder features. The exhaust is generated separately.'],
+   ['decoder','VAE decoder','Watch the booster drift right','The decoder turns the shifted features and the regenerated exhaust plume into the new flight.'],
+   ['review','Compare','Does the booster follow the plan?','Compare the booster’s position with the dashed path during the descent.']
+  ]},
+ denoising:{
+  example:'Newton’s cradle',model:'MiniMax-H3',title:'How should Newton’s cradle move after impact?',
+  source:'',
+  steps:[
+   ['frames','Input video','Two balls swing in from the left','The clip stops here. Two balls should swing out on the right. Their reflections should move with them while the stand stays still.'],
+   ['mask','Moving mask','Follow the swing','Astra makes a rough draft of the swing, then marks the moving parts in orange. The mask follows the balls, wires, reflections and tool.',
+    `for t in latent_times:
+    mask[t] = zeros(30, 52)
+    for f in frames_in(t):
+        x = ball_positions(f)
+        region = maximum(
+            balls(x),
+            .92 * reflections(x),
+            .54 * wires(x),
+            tool(f))
+        mask[t] = maximum(
+            mask[t], region)`,
+    'A latent slice covers one or four frames. The mask keeps the largest weight each cell receives across those frames. The outlines follow the planned positions.'],
+   ['noise','Denoise','Keep the stand steady','At each of 26 denoising steps, the mask sets how much of the model’s update to keep. Compare a ball with the stand.',
+    `noise = randn_like(draft)
+z = mix(draft, noise, .609375)
+for s, next_s in schedule:
+    new = denoise(z, s)
+    new = align(new, draft)
+    anchor = mix(
+        draft, noise, next_s)
+    z = mix(anchor, new, mask)
+
+out = mix(draft, z, strength)`,
+    'The anchor is the draft at the next noise level. The program also corrects drift in the overall layout and reduces the final blend near the posts. The percentages show the mask inside the loop.'],
+   ['decoder','VAE decoder','Watch the first impact','Check the swing and its reflection at quarter speed. The mask shows where the sampler could change the draft.'],
+   ['review','Compare','What did denoising change?','The draft already has the swing. Look for changes in the highlights on the steel and the reflections below.']
+  ]},
+ attention:{
+  example:'Track the knights',model:'MiniMax-H3',title:'Can we fix the timing without changing the chess moves?',
+  source:{2:'The overlay follows each knight’s planned path at the nearest latent timestep.'},
+  steps:[
+   ['frames','Earlier render','Black reaches too soon','Watch the far hand. Black should wait until White’s knight lands on f3 before reaching for the next piece.'],
+   ['noise','Local noise','Give the hands room to move','To delay Black’s reach, Astra adds noise around the hands so the sampler can redraw them. Less noise on the board protects the other pieces.',
+    `old = load_latents(attempt=8)
+g = noise_map(turns, regions)
+z = (1 - g)*old + g*noise
+for s, next_s in schedule:
+    z[:30] = opening[:30]
+    time = 1 - g*s
+    v = DiT(z, time, conditioning)
+    z += g*(s - next_s)*v
+    z[:30] = opening[:30]`,
+    'The noise fraction sets the initial mix and scales the local timestep and update. The sampler resets the first 30 slices to the clean opening. Each remaining slice has 21 × 17 patches. A low setting preserves more of the previous sample.'],
+   ['dit','DiT attention','Keep track of each knight','As a hand covers a knight, Astra steers attention from patches along its path to the earlier view boxed below.',
+    `# Inside the diffusion transformer
+for knight in knights:
+    for key in prior_keys(knight):
+        xy = path(key, t)
+        d = grid - xy
+        w = gaussian(d, key.width)
+        bias = w * strength(t)
+        logits[patches, key] += bias
+
+weights = softmax(logits)
+output = weights @ values`,
+    'Each moving patch queries video tokens from earlier in the opening. The inset marks one such key in frame 0. The overlay shows the bias for that key. The program reweights and renormalizes attention in odd-numbered DiT blocks 3 through 39 while the sampler’s noise level exceeds 0.48.'],
+   ['decoder','VAE decoder','White moves first','Black now reaches for the knight as White finishes the move.'],
+   ['review','Compare','Did Black wait long enough?','The far hand moves later in attempt 9. The hands still overlap briefly as White pulls away.']
+  ]},
+ reuse:{
+  example:'Guitar to piano',model:'MiniMax-H3',title:'Can we replace each guitar strum with a piano chord?',
+  source:{1:'Latent maps average the stereo channels and use the piano sample’s scale.',2:'Latent maps average the stereo channels and use the piano sample’s scale.',4:'Each waveform is normalized separately.'},
+  steps:[
+   ['wave','Original audio','Keep the guitarist’s timing','Listen for three strums. Each piano chord should start as the hand crosses the strings.'],
+   ['audio','Piano sample','Generate one clean chord','Astra saves the audio latents of one generated G major chord. The white line marks its onset. The clip still plays the guitar.',
+    `take = sample_piano(G3, B3, D4)
+# Dampen the stray C sharp.
+target = filter_partials(take)
+z = audio_encoder(target)
+for i in range(28):
+    sound = audio_decoder(z)
+    loss = spec_loss(sound, target)
+    save_if_best(z, loss)
+    z = adam_step(z, loss)
+
+piano = best_latents()`,
+    'The program matches the filtered recording through the frozen audio decoder. It keeps the original piano’s attack and room tone, then uses the best fit for all three downstrokes.'],
+   ['window','Audio latents','Time the chord to each strum','Astra copies the chord into the audio latents at each downstroke. Choose a strum to see where it lands.',
+    `room = piano[5:37]
+tile = concat(room, reverse(room))
+out = repeat_to_length(tile, 207)
+frames = [18, 46, 80]
+gain = [.975, 1, .966]
+start = round(frames * 40/24) - 8
+stop = [start[1], start[2], 207]
+for i in range(3):
+    a, b = start[i], stop[i]
+    src = piano[40:40 + (b-a)]
+    w = gain[i] * fade(b-a)
+    blend_into(out[a:b], src, w)`,
+    'Convert 24 fps video to 40 Hz audio, then allow eight rows before each attack. The chord starts at rows 22, 69 and 125. Each copy fades back into the looped room tone.'],
+   ['wave','Edited audio','Listen to the downstrokes','Watch the hand cross the strings as each piano chord starts.'],
+   ['review','Compare','Does each chord start on time?','Choose guitar or piano, then tap a strum to hear it.']
+  ]},
+ memory:{
+  example:'Five cup swaps',model:'MiniMax-H3',title:'Where should the ball reappear after five swaps?',
+  source:'',
+  steps:[
+   ['frames','Opening','Watch the middle cup','The ball stays under this cup as the cups change places. Try two swap orders and track where it ends up.'],
+   ['swap','Cup order','Track cup B through the swaps','Astra records the cup positions after each swap. The orange line follows cup B, which hides the ball.',
+    `order = [A, B, C]
+hidden = order[1]
+positions = [1]
+
+for i, j in swaps:
+    swap(order, i, j)
+    ball = order.index(hidden)
+    positions.append(ball)
+
+reveal = positions[-1]`,
+    'The program tracks cup identities outside the model. Each pair names two table positions. The location of cup B determines which lifts should be empty and which should reveal the ball.'],
+   ['context','Latent context','Edit only the affected moments','Astra uses the swap record to decide what each lift should reveal. It edits short spans of latents, keeping the surrounding slices as context.',
+    [`# Order 1. Resample swap four.
+z = copy(saved_latents)
+context = z[60:97]
+edit = complete(context, swap4,
+                hole=(7, 23))
+
+# Copy only the chosen rows.
+z[0:2] = opening[0:2]
+z[67:83] = edit[7:23]
+z[145:162] = reveal_clip[145:162]`,
+`# Order 2. Regenerate empty lifts.
+z = copy(saved_latents)
+holes = [(4, 11), (19, 25)]
+patch = complete(z[120:157],
+                 lifts, holes)
+z[124:131] = patch[4:11]
+z[139:145] = patch[19:25]
+z[:7] = opening[:7]
+
+# Recover foreground texture.
+d = trial7 - trial4
+z[150:162] += d[150:162]`],
+    'Ranges include the first row and stop before the last index. The surrounding rows give the sampler context for each repair. Switch orders to see the corresponding program.'],
+   ['decoder','VAE decoder','Follow all five exchanges','The orange marker shows where the ball should be after each swap.'],
+   ['review','Compare','Does the reveal match the saved order?','Compare the predicted location of cup B with the cup that reveals the ball.']
+  ]}
+};
+const names=Object.keys(data.families);
+const phases=['Input','Program','Program','Render','Review'];
+const stageNames=['Input','Latent program · 1 of 2','Latent program · 2 of 2','Result','Review'];
+art.review='<rect x="5" y="12" width="44" height="56" rx="2"/><rect x="61" y="12" width="44" height="56" rx="2"/><path d="M15 52 28 39 40 49M70 41 79 50 97 30" stroke-width="3"/><circle cx="34" cy="28" r="4"/>';
+
+const $=s=>scope.querySelector(s);
+const accent='var(--fire)',fg='var(--ink2)',faint='var(--rule)',soft='var(--soft)';
+const shape=(d,stroke=fg,width=1.5,extra='')=>`<path d="${d}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" fill="none" ${extra}/>`;
+const box=(x,y,w,h,fill,stroke='none',r=2,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" ${extra}/>`;
+const circ=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const txt=(x,y,label,hot=false,align='start')=>`<text x="${x}" y="${y}" text-anchor="${align}" class="${hot?'hot':''}">${label}</text>`;
+const graph=(h,s,label)=>`<svg viewBox="0 0 310 ${h}" class="graph" role="img" aria-label="${label}">${s}</svg>`;
+const sides=(label,value)=>`<div class="sides"><span>${label}</span><output>${value}</output></div>`;
+const labels=(a,b)=>`<div class="labels"><span>${a}</span><span>${b}</span></div>`;
+// Keep the meaning of a color with the plot that uses it.
+function colorScale(type,stops,labels,title){
+ const style='background:linear-gradient(to right,'+stops.join(',')+')';
+ return '<div role="group" aria-label="'+title+'" class="mapScale '+type+'"><i aria-hidden="true" style="'+style+'"></i><div>'+labels.map(l=>'<span>'+l+'</span>').join('')+'</div></div>'
+}
+function colorChips(items){
+ return '<div class="colorChips">'+items.map(([color,label])=>'<span><i aria-hidden="true" style="background:'+color+'"></i>'+label+'</span>').join('')+'</div>'
+}
+const hint=t=>`<p class="hint">${t}</p>`,note=t=>`<div class="note">${t}</div>`;
+const go=(name,id='go')=>`<button id="${id}" class="go">${name}</button>`;
+const graphSlot='<div id="chart"></div>';
+const range=(label,a,b,value,inc=1)=>`<input id="parameter" aria-label="${label}" type="range" min="${a}" max="${b}" step="${inc}" value="${value}">`;
+function fill(input){input.style.setProperty('--fill',100*(Number(input.value)-Number(input.min))/(Number(input.max)-Number(input.min))+'%')}
+function choices(label,names,index,fn,parent=$('#explore')){
+ const el=document.createElement('div');el.className='choice';el.setAttribute('role','group');el.setAttribute('aria-label',label);
+ names.forEach((text,i)=>{
+  const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',String(i===index));
+  b.addEventListener('click',()=>{for(const child of el.children)child.setAttribute('aria-pressed',String(child===b));fn(i)});
+  el.append(b);
+ });parent.append(el);
+}
+function speedControl(render){
+ const el=$('#parameter');el.oninput=()=>{fill(el);render(Number(el.value))};el.oninput();
+}
+function controlsCompare(label,names){
+ choices(label,names,variant,i=>{if(i===variant)return;variant=i;setFilm(frame);refresh()});
+}
+const swapPairs=[[[1,2],[0,1],[1,2],[0,1],[1,2]],[[0,1],[0,2],[1,2],[0,1],[0,2]]];
+const places=['left','middle','right'];
+function ledger(n){
+ const pegs=['A','B','C']; const snapshots=[pegs.slice()];
+ for(let [u,v] of swapPairs[order].slice(0,n)){
+  [pegs[u],pegs[v]]=[pegs[v],pegs[u]]; snapshots.push(pegs.slice())
+ }
+ return snapshots;
+}
+let swapCount=1;
+function cupsChart(n,reserve=false){
+ const seq=ledger(reserve?5:n), pos=seq[n].indexOf('B');let s='',wires='';
+ for(let i=0;i<seq.length;i++){
+  if(i===n+1){s+='<g opacity=".42">';wires+='<g opacity=".32">'}
+  let y=15+i*28;
+  s+=txt(0,y+4,i?'Swap '+i:'Start',i===n);
+  for(let j=0;j<3;j++){
+   const x=104+j*84, name=seq[i][j], ball=name==='B';
+   if(i){
+    const prev=104+84*seq[i-1].indexOf(name);
+    wires+=shape('M'+prev+' '+(y-27)+' L'+x+' '+y,ball&&i<=n?accent:faint,ball&&i<=n?2.5:1.45);
+   }
+  }
+  for(let j=0;j<3;j++){
+   const x=104+j*84, name=seq[i][j], ball=name==='B'&&i<=n;
+   s+=box(x-15,y-10,30,20,ball?soft:'var(--bg)',ball?accent:faint,4)+txt(x,y+4,name,ball,'middle')
+  }
+ }
+ if(seq.length>n+1){s+='</g>';wires+='</g>'}
+ return graph(30+(reserve?5:n)*28,wires+s,'Cup identities after '+n+' swaps. The ball is under cup B on the '+places[pos]+'.')
+}
+function ledgerControl(){
+ const out=$('#explore'),planning=step===1||step===2;
+ const names=['Left','Middle','Right'];
+ const full=step===1;
+ const track=planning?$('#media'):out;
+ if(planning)track.querySelector('#chart')?.remove();
+ choices('Swap order',['Order 1','Order 2'],order,i=>{
+  if(i===order)return;
+  order=i;showProgram();
+  if(!planning)setFilm(step===4?547:0);
+  showTools();refresh()
+ });
+ if(full){
+  out.insertAdjacentHTML('beforeend',sides('Swaps completed',swapCount+' / 5')+range('Swaps completed',0,5,swapCount))
+ }
+ if(step===3){
+  out.insertAdjacentHTML('beforeend',go('Play from the first swap'));
+  $('#go').onclick=()=>playFrom(data.cups[order][0]-4)
+ }
+ track.insertAdjacentHTML('beforeend',graphSlot);
+ function draw(u){
+  const at=ledger(u)[u].indexOf('B');
+  if(full)$('#explore output').textContent=u+' / 5';
+  const title=u===0?'Starting position':u===5?'Predicted reveal':('Swap '+swapPairs[order][u-1].map(j=>names[j].toLowerCase()).join(' and ')+' cups');
+  $('#chart').innerHTML=cupsChart(u,planning||step===3)+sides(title,'Cup B · '+names[at])
+ }
+ if(full)speedControl(u=>{swapCount=u;draw(u)});
+ else if(step===2)rowSpans(draw);
+ else if(step===3){let prev=-1;onFrame=f=>{const u=data.cups[order].slice(1).filter(x=>f>=x-1).length;if(u!==prev)draw(u);prev=u}}
+ else draw(5)
+}
+function forceGraph(frame){
+ const [dx,dy]=data.flight[Math.max(0,Math.min(data.flight.length-1,frame-5))],theta=Math.atan2(dx,dy),len=Math.hypot(dx,dy)*3.5;
+ function ray(a,n,color,dash=false){
+  const x=114+n*Math.sin(a),y=89-n*Math.cos(a);
+  return shape(`M114 89L${x} ${y}`,color,2.15,dash?'stroke-dasharray="4 4"':'')+
+    shape(`M-4 6L0 0L4 6`,color,2,`transform="translate(${x} ${y}) rotate(${a*180/Math.PI})"`)
+ }
+ return graph(142,ray(theta-Math.PI/9,len,fg,true)+ray(theta,len,accent)+ray(Math.PI,9.80665*3.5,fg)+circ(114,89,3,fg)+
+ shape('M179 44h18',fg,2,'stroke-dasharray="3 3"')+txt(206,48,'Original')+shape('M179 71h18',accent,2)+txt(206,75,'Tilted 20°',true)+shape('M188 94v15m-4 -5 4 5 4 -5',fg,1.7)+txt(206,106,'Gravity'),'Estimated thrust and gravity at this frame')
+}
+function waveGraph(index,f){
+ const curve=data.wave[index];const p=5+300*f/124;
+ return graph(96,shape('M5 37h300',faint,1)+curve.map((v,i)=>shape(`M${5+i*300/155} ${37-29*v} v${58*v}`,fg,1.15)).join('')+[18,46,80].map((t,i)=>{const x=5+300*t/124;return shape('M'+x+' 3v67',accent,1.5)+txt(x,86,String(i+1),true,'middle')}).join('')+shape('M'+p+' 5v64','var(--ink)',2),'Audio waveform with marks for the three strums')
+}
+function showTools(){
+ let el=$('#explore');
+ el.innerHTML='';
+ onFrame=()=>{};
+ const add=s=>el.insertAdjacentHTML('beforeend',s);
+ if(active==='denoising'){cradleExplorer();return}
+ if(active==='refining'){paletteExplorer();return}
+ if(active==='memory' && step>0){ledgerControl();if(step===3)addCupTrace();return}
+ if(active==='reuse'){
+  if(step===1||step===2){audioMap();return}
+  let strum=0;
+  const listen=()=>playFrom([18,46,80][strum]-7);
+  if(step===4)choices('Sound',['Guitar','Piano'],variant,i=>{
+   if(variant===i)return;
+   variant=i;
+   setFilm([18,46,80][strum]-7)
+  });
+  add(graphSlot);
+  if(step===4)choices('Listen to a strum',['Strum 1','Strum 2','Strum 3'],0,i=>{strum=i;listen()});
+  else add(hint('Each orange mark is a downstroke.'));
+  onFrame=f=>{$('#chart').innerHTML=waveGraph(step===3||step===4&&variant===1?1:0,f)};return
+ }
+ if(step===0)return;
+ if(active==='transport'){
+  if(step===1||step===2){
+   depthExplorer(step===2);return;
+  }else if(step===3){
+   fillComparison()
+  }else{
+   add('<div class="legend">Saved attempts · same frame</div>');
+   controlsCompare('Matched frame',['Source','1','3','9','Final']);
+   add('<div class="legend reviewLabel">Review focus</div>');
+   choices('Review focus',['Follow ball','Backboard'],0,i=>{
+    dunkFocus=i?'brace':'ball';customCrop=null;
+    setFilm(i?105:93);refresh()
+   });
+   el.lastElementChild.id='focusModes';
+   el.lastElementChild.lastElementChild.id='inspectBoard';
+   add('<div id="finding" class="note"></div>');
+   const brace=['Source view with the camera rig already removed.','The first orbit leaves gaps around the basket.','The arena fills in, but the support stretches.','The post briefly separates from the backboard.','Attempt 13 restores the top of the post and the diagonal brace.'];
+   onFrame=()=>{
+    const info=dunkFocus==='brace'?brace[variant]:'';
+    $('#finding').hidden=!info;
+    if($('#finding').textContent!==info)$('#finding').textContent=info
+   };
+  }
+ }
+ if(active==='planning'){
+  if(step===1){
+   add(graphSlot);
+   onFrame=f=>{$('#chart').innerHTML=forceGraph(f)}
+  }else if(step===2){
+   choices('Projected target',['Recording','With target'],+targetOn,i=>{targetOn=!!i;refresh()})
+  }else if(step===4){
+   choices('View',['Recorded','Edited','Edited + path'],variant+Number(targetOn),i=>{
+    const changed=variant!==Number(i!==0);
+    variant=Number(i!==0);targetOn=i===2;
+    if(changed)setFilm(frame);
+    refresh()
+   })
+  }
+ }
+ if(active==='attention'){
+  if(step===1||step===2){inspectChess();return;
+  }else if(step===4)controlsCompare('Full view',['Attempt 8','Attempt 9']);
+
+ }
+
+}
+
+// The footage, source mask data, two measured feature planes, and a partial
+// reprojection before filling the newly visible background are kept separate.
+const depthCache=new Map();
+function unpack(bytes){
+ const data=Uint8Array.fromBase64?Uint8Array.fromBase64(bytes):Uint8Array.from(atob(bytes),ch=>ch.charCodeAt(0));
+ return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer().then(x=>new Uint8Array(x));
+}
+function planes(f,projected){
+ const key=(projected?'a':'s')+f;
+ if(depthCache.has(key))return depthCache.get(key);
+ const pair=embedded?embedded.plane(f,projected):Promise.resolve(projected?depthData.probe[f]:[depthData.seg[f],depthData.fields[f]]);
+ const task=pair.then(input=>Promise.all(input.slice(0,2).map(unpack)));
+ task.catch(()=>depthCache.delete(key));
+ depthCache.set(key,task);
+ if(depthCache.size>42)depthCache.delete(depthCache.keys().next().value);
+ return task;
+}
+function sheet(w,h){
+ const can=document.createElement('canvas');can.width=w;can.height=h;return can
+}
+function insert(parent,html){parent.insertAdjacentHTML('beforeend',html);return parent.lastElementChild}
+function palette(stops){
+ const rgb=new Uint8ClampedArray(1024);
+ for(let k=0;k<256;k++){
+  const u=k/255*(stops.length-1),n=Math.min(stops.length-2,Math.floor(u));
+  for(let j=0;j<3;j++)rgb[4*k+j]=stops[n][j]*(1-(u-n))+stops[n+1][j]*(u-n);
+  rgb[4*k+3]=255
+ }
+ return new Uint32Array(rgb.buffer)
+}
+const featureColors=[
+ [[7,13,26],[23,51,73],[41,105,129],[110,181,186],[254,240,193]],
+ [[98,210,227],[33,105,143],[12,21,34],[208,104,35],[255,226,152]]
+];
+const palettes=featureColors.map(palette);
+function featureKey(display,gap=''){
+ const stops=featureColors[display-1].map(c=>'rgb('+c.join(',')+')');
+ const scale=display===1?['Lower activation','Higher activation']:['Negative','Zero','Positive'];
+ const chip=gap==='stripes'?'repeating-linear-gradient(135deg,#211c1f 0 4px,#925d39 4px 6px)':'#0a1019';
+ return colorScale('featureRamp',stops,scale,'Channel '+(display===1?69:66)+' activation')+
+        (gap?colorChips([[chip,'Gap to fill']]):'')
+}
+function colorize(can,signals,ch){
+ const ctx=can.getContext('2d'),im=ctx.createImageData(can.width,can.height),pixels=new Uint32Array(im.data.buffer),offset=ch*pixels.length,colors=palettes[ch];
+ for(let i=0;i<pixels.length;i++)pixels[i]=colors[signals[i+offset]];
+ ctx.putImageData(im,0,0)
+}
+const cutGroups=['Player','Ball','Rim & net','Board','Arena'];
+const layerIndex=[4,3,3,2,4,0,1,-1];
+const maskColors=['#ffb756','#e06325','#f7e2a9','#a2abbb','#1d2a3c'];
+const maskPalette=layerIndex.map(i=>{
+ const rgb=parseInt((maskColors[i]||'#161412').slice(1),16);
+ return 0xff000000|(rgb&255)<<16|rgb&0xff00|rgb>>16
+});
+function depthExplorer(probe){
+ const v=video,filmBox=$('.player'),tools=$('#explore'), media=$('#media');
+ let selected=probe?-1:0,display=probe?1:0,solo=0,angle=probe?14:0,gaps=true;
+ let request=0,current=null,waiting=null,lastrender=-1;
+ const whole=sheet(640,360),part=sheet(640,360),matte=sheet(640,360),signal=sheet(probe?640:320,probe?360:180);
+ const dest=sheet(960,540);dest.className='depthCanvas';dest.setAttribute('aria-label',probe?'Projected first-layer response at the chosen orbit angle':'Scene layers at the current frame');
+ const bg=whole.getContext('2d'),maskctx=matte.getContext('2d'),maskimg=maskctx.createImageData(640,360),mask32=new Uint32Array(maskimg.data.buffer);
+ const out=dest.getContext('2d'),cut=part.getContext('2d');
+ const target=filmBox.querySelector('#toggle');filmBox.insertBefore(dest,target);
+ const stamp=insert(filmBox,'<span class="depthStatus"></span>');
+ const key=insert(media,'<div id="colorKey" class="featureKey" hidden></div>');
+ const panel=insert(media,'<div class="layerPanel"></div>');
+ if(probe){
+  const anglebox=insert(panel,`<div class="angleRow">${sides('Change the orbit','14°')}${range('Orbit angle in degrees',0,20,angle)}${labels('0° · Original view','20° · Specified view')}</div>`);
+  const slider=anglebox.querySelector('input');fill(slider);
+  slider.oninput=()=>{angle=+slider.value;fill(slider);anglebox.querySelector('output').textContent=angle+'°';redraw()};
+ }
+ const strip=insert(panel,'<div class="layers" role="group" aria-label="Isolate a scene layer"></div>');
+ const cards=cutGroups.map((name,i)=>{
+  let b=insert(strip,`<button type="button" aria-label="Show ${name.toLowerCase()} layer"><canvas width="200" height="112"></canvas><span>${name}</span></button>`);
+  b.onclick=()=>pick(i);return b
+ });
+ const wide=insert(panel,'<div class="stripNote"><span>Choose a layer or tap the frame.</span><button>Show all layers</button></div>');
+ const all=wide.querySelector('button');all.onclick=()=>pick(-1);
+ const text=insert(tools,'<div class="note" id="layerTip"></div>');
+ const inspect=insert(tools,'<details class="featureOptions"><summary>'+(probe?'Inspect layers and channels':'Inspect channels and masks')+'</summary></details>');
+ if(probe)inspect.append(strip,wide);
+ const chart=probe?insert(inspect,'<div class="orbitPlan"></div>'):null;
+ const signalNames=probe?['Ch. 69','Ch. 66']:['Video','Ch. 69','Ch. 66'];
+ insert(inspect,'<div class="legend">VAE encoder · first convolution</div>');
+ choices('Representation',signalNames,probe?0:display,i=>{
+  display=i+(probe?1:0);
+  if(solo===2){
+   solo=0;
+   tools.querySelectorAll('[aria-label="Layer view"] button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===0)))
+  }
+  redraw()
+ },inspect);
+ const explanation=insert(inspect,'<p class="hint" id="reading"></p>');
+ if(probe){
+   choices('Exposed areas',['Show gaps','Hide marks'],0,i=>{gaps=!i;redraw()},inspect);
+ }else{
+   choices('Layer view',['In context','Isolate','Mask'],0,i=>{solo=i;redraw()},inspect);
+ }
+ function markPlane(){
+  if(probe)return;
+  const lines=[['plane[player]'],['plane[ball]'],['plane[rim]'],['plane[board]','plane[brace]'],['plane[arena]']];
+  highlightCode(...(lines[selected]||[]))
+ }
+ function pick(i){selected=selected===i?-1:i;markPlane();redraw()}
+ markPlane();
+ function rowBG(d,w,h){d.fillStyle='#0a1019';d.fillRect(0,0,w,h)}
+ function applyMask(i,flat=false){
+  const ids=current[0];
+  for(let k=0;k<ids.length;k++){
+   const id=ids[k];
+   mask32[k]=(i<0?id!==7:layerIndex[id]===i)?0xffffffff:0
+  }
+  maskctx.putImageData(maskimg,0,0);
+  cut.clearRect(0,0,640,360);cut.drawImage(whole,0,0);
+  if(flat){cut.fillStyle='#ffc16c';cut.fillRect(0,0,640,360)}
+  cut.globalCompositeOperation='destination-in';cut.drawImage(matte,0,0);cut.globalCompositeOperation='source-over'
+ }
+ function paint(){
+  if(!current||v!==video||!dest.isConnected||(!display&&v.readyState<2))return;
+  if(display){
+   colorize(signal,current[1],display-1);
+   bg.drawImage(signal,0,0,640,360)
+  }else bg.drawImage(v,0,0,640,360);
+  const allShown=selected===-1;
+  rowBG(out,960,540);
+  if(!allShown&&!solo&&!probe){out.globalAlpha=probe?.18:.24;out.drawImage(whole,0,0,960,540);out.globalAlpha=1}
+  if(allShown){
+   if(solo===2){
+    const ids=current[0];for(let i=0;i<ids.length;i++)mask32[i]=maskPalette[ids[i]];
+    maskctx.putImageData(maskimg,0,0);out.drawImage(matte,0,0,960,540)
+   }else {applyMask(-1);out.drawImage(part,0,0,960,540)}
+  }
+  for(let i=0;i<5;i++){
+   applyMask(i);
+   const ctx=cards[i].querySelector('canvas').getContext('2d');
+   rowBG(ctx,200,112);
+   // Keep the thumbnails registered to the whole frame for every group.
+   ctx.drawImage(part,0,0,200,112);
+   cards[i].setAttribute('aria-pressed',String(selected===i));
+   if(selected===i){
+    if(solo===2)applyMask(i,true);
+    if(!solo){
+     out.shadowColor='#ffaf4b';out.shadowBlur=5;
+     out.drawImage(part,0,0,960,540);
+     out.shadowBlur=0
+    }
+    out.drawImage(part,0,0,960,540)
+   }
+  }
+  if(probe&&angle>0&&gaps&&allShown){
+   const ids=current[0];
+   for(let k=0;k<ids.length;k++)mask32[k]=ids[k]===7?(((k%640+((k/640)|0))%14)<2?0xff34517c:0xff1f1c21):0;
+   maskctx.putImageData(maskimg,0,0);out.drawImage(matte,0,0,960,540)
+  }
+  dest.dataset.index=String(current[2]);dest.dataset.mode=String(display);dest.dataset.layer=String(selected);
+  all.disabled=allShown;
+  if(chart){
+   chart.innerHTML=orbitPlan(angle,selected);
+   const opt=tools.querySelector('[aria-label="Exposed areas"]');opt.hidden=!allShown
+  }
+  const mask=solo===2;
+  stamp.textContent=(allShown?'All layers':cutGroups[selected])+'  ·  '+(mask?'Mask':display?'Channel '+(display===1?'69':'66'):'Source');
+  const tips=probe?
+    ['The player stays near the pivot. The program transports his pose from the source frame.','The ball follows the player here. At the rim, the program switches it toward the hoop’s motion.','The rim turns around its center. The net follows the same transform.','The board and the steel brace rotate on different planes. This keeps the brace from stretching across the glass.','Distant seats shift farther. The first pass has no features for parts of the arena the source camera could not see.']:
+    ['The player is about 6 m away. He stays at the center of the orbit.','The ball gets a separate mask so its motion can follow the hand and then the rim.','The rim and net stay attached as the camera turns.','The backboard and its support need separate planes. The program lets the crowd show through the glass.','The stands are about 12 m away. Dark gaps mark seats hidden behind the player and basket.'];
+  const newtip=allShown?(probe&&angle>0&&gaps?'The program fills the gaps with features from other frames and newly generated detail.':probe?'The camera turns around the player. Later steps borrow features and generate what the new view exposes.':'Near and distant layers move by different amounts as the view turns.'):tips[selected];
+  if(text.textContent!==newtip)text.textContent=newtip;
+  const gap=probe&&angle>0&&allShown?(gaps?'stripes':'plain'):'';
+  const mode=mask?'mask'+selected:display+gap;
+  if(key.dataset.mode!==mode){
+   key.dataset.mode=mode;
+   key.hidden=!mask&&!display;
+   if(mask){
+    const items=allShown?cutGroups.map((s,i)=>[maskColors[i],s]):[['#ffc16c',cutGroups[selected]+' mask'],['#0a1019','Other layers']];
+    key.innerHTML=colorChips(items)
+   }else key.innerHTML=display?featureKey(display,gap):'';
+   explanation.textContent=mask?'The mask shows which part of the frame belongs to each layer.':[
+     'Choose a channel to see its response to the same frame.',
+     'Dark blue marks lower activation. Pale yellow marks higher activation.',
+     'Blue marks negative activation and orange marks positive activation. Near zero, the map is dark.'
+   ][display];
+   tools.querySelectorAll('[aria-label="Representation"] button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!mask&&display===i+(probe?1:0))))
+  }
+  if(!probe){lastrender=current[2];$('#frame').textContent='Frame '+lastrender;$('#rate').textContent=mask?'Layer mask':display?'First convolution':'30 fps'}
+ }
+ function redraw(){
+  if(v!==video||!dest.isConnected)return;
+  const index=probe?angle:frame;
+  if(current&&current[2]===index){if(waiting!==null){request++;waiting=null}paint();return}
+  if(waiting===index)return;
+  waiting=index;const token=++request;
+  planes(index,probe).then(([seg,f])=>{
+   if(v!==video||request!==token)return;
+   waiting=null;current=[seg,f,index];paint()
+  }).catch(()=>{stamp.textContent='Open in a recent browser to see layers';dest.hidden=true;});
+ }
+ function hit(e){
+   if(!current)return;
+   const r=dest.getBoundingClientRect(),x=Math.min(639,Math.max(0,Math.floor((e.clientX-r.left)*640/r.width))),y=Math.min(359,Math.max(0,Math.floor((e.clientY-r.top)*360/r.height)));
+   const found=layerIndex[current[0][x+640*y]];
+   if(probe&&!inspect.open)inspect.open=true;
+   if(found>=0)pick(found);else pick(-1)
+ }
+ if(target)target.hidden=true;
+ dest.onclick=hit;
+ v.addEventListener('seeked',redraw);v.addEventListener('loadeddata',redraw);
+ onFrame=redraw;redraw()
+}
+
+function orbitPlan(angle,which){
+ // Sideways camera displacement in a schematic overhead view. The projection in
+ // the main panel uses the source-relative pose and full 3-D plane transforms.
+ const a=angle*Math.PI/180,x=74+47*Math.sin(a),y=64+47*Math.cos(a),tx=74-47*Math.tan(a);
+ const ink='var(--ink2)',hot='var(--accent)';
+ let s=shape('M12 17H139',which===4?hot:ink,2.3)+repeat(11,i=>box(15+i*11,9,7,5,which===4?accent:faint))+
+ shape('M74 17V111',ink,1,'stroke-dasharray="3 4"')+shape('M74 111A47 47 0 0 0 90.08 108.17',fg,1.3)+
+ shape('M'+x+' '+y+'L'+tx+' 17',accent,1.75)+
+ circ(tx,17,3.3,hot)+circ(74,64,5.5,hot)+
+ '<g transform="translate('+x+' '+y+') rotate('+-angle+')">'+box(-7,-4,14,10,accent)+shape('M-4 -4l-3 -4h14l-3 4',accent,1.6)+'</g>'+
+ txt(154,19,'Arena plane',which===4)+txt(305,19,'12 m',which===4,'end')+
+ txt(154,68,'Player pivot',which===0||which===1)+txt(305,68,'6 m',which===0||which===1,'end')+
+ txt(154,112,'Camera orbit',true)+txt(305,112,angle+'°',true,'end');
+ return graph(122,s,'Top view of approximate scene depths. The camera turns '+angle+' degrees around the player.')+'<div class="legend">Top view · estimated depths</div>'
+}
+
+// Measurements and comparisons are local to each archived experiment.
+const clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x));
+// The same display frame is used for both operations. The program acts on a
+// coarser latent time grid. These values are reconstructed settings, not telemetry.
+function knightReferences(v,tools,pieces){
+ const group=tools.querySelector('.choice');
+ group.classList.add('knightChoices');
+ const source=document.createElement('video');
+ source.muted=true;source.playsInline=true;source.preload='auto';
+ const canvases=[...group.children].map((b,i)=>{
+  const c=sheet(160,112);
+  c.setAttribute('aria-hidden','true');b.prepend(c);
+  b.setAttribute('aria-label',i?'Black knight, b8 to c6':'White knight, g1 to f3');
+  return c
+ });
+ function close(){source.onloadeddata=null;source.removeAttribute('src');source.load()}
+ source.onloadeddata=()=>{
+  if(video===v){
+   pieces.forEach(({source:[col,row]},i)=>{
+    const c=canvases[i],d=c.getContext('2d');
+    const x=col*32+16,y=row*32+16;
+    d.drawImage(source,x-80,y-68,160,112,0,0,160,112);
+    d.lineWidth=3.5;d.strokeStyle='#31200dc0';d.strokeRect(64,52,32,32);
+    d.lineWidth=2;d.strokeStyle='#ffcd71';d.strokeRect(64,52,32,32);
+    c.dataset.key=[col,row].join(',');
+   });
+  }
+  close()
+ };
+ v.cleanupLens=close;
+ source.src=v.src
+}
+// A fixed display texture lets the reader follow changes in the noise
+// schedule. Its amplitude follows g. It is independent of the run's RNG.
+function noisePreview(){
+ const c=sheet(336,272),ctx=c.getContext('2d'),im=ctx.createImageData(c.width,c.height);
+ let state=11467;
+ const sample=()=>((state=Math.imul(state,1664525)+1013904223>>>0)+.5)/4294967296;
+ for(let p=0;p<im.data.length;p+=4){
+  const z=Math.sqrt(-2*Math.log(sample()))*Math.cos(2*Math.PI*sample());
+  im.data[p]=im.data[p+1]=im.data[p+2]=128+64*z;im.data[p+3]=255;
+ }
+ ctx.putImageData(im,0,0);
+ return c
+}
+function inspectChess(){
+ const data=extra.chess,tools=$('#explore'),v=video,attn=step===2;
+ const layer=insert($('.player'),'<canvas class="gainPlane" tabindex="0" width="672" height="544" role="group" aria-label="Choose a patch with the arrow keys"></canvas>');
+ const ctx=layer.getContext('2d');
+ let choice=0,view=1,pinned=null,last='',cell=90;
+ const name=attn?['White · g1 → f3','Black · b8 → c6']:['Black’s arm','Board','White’s hand'];
+ const tool=insert($('#media'),'<div class="phaseBtns" role="group" aria-label="Overlay display"><button>Hide overlay</button><button>Focus</button><button>All patches</button></div>');
+ const grain=attn?null:noisePreview();
+ if(grain)tool.children[1].textContent='Grain';
+ const read=insert(tools,'<div class="legend">'+(attn?'Earlier view · frame 0':'Inspect a patch')+'</div>');
+ choices(read.textContent,name,choice,i=>{
+  choice=i;pinned=null;
+  if(!view)view=1;
+  if(attn||frame<166||frame>197){v.pause();started=true;seek(attn?(i===1?234:205):180)}
+  update(frame)
+ });
+ if(attn)knightReferences(v,tools,data.knights);
+ const label=attn?null:insert(tools,'<div class="patchNote"></div>');
+ const info=insert(tools,'<div class="mapInfo"></div>');
+ const clue=insert(tools,hint(''));
+ const idx=(x,y)=>clamp(Math.floor(x/32),0,20)+21*clamp(Math.floor(y/32),0,16);
+ function update(f){
+  if(v!==video)return;
+  const row=data.times.reduce((a,t,j)=>Math.abs(f-t)<Math.abs(f-data.times[a])?j:a,0);
+  const key=[row,choice,pinned,view].join('/');
+  if(key===last)return;
+  last=key;
+  const piece=data.knights[attn?choice:0], [x,y,gain]=piece.path[row],[sx,sy]=piece.width;
+  cell=pinned??(attn?idx(x,y):[90,12*21+5,9*21+18][choice]);
+  const bias=i=>{
+   const dx=(i%21*32+16-x)/sx,dy=(Math.floor(i/21)*32+16-y)/sy;
+   return gain*Math.exp(-.5*(dx*dx+dy*dy))
+  };
+  const value=i=>attn?bias(i):data.noise[row][i]/64;
+  const a=value(cell),max=attn?6:1;
+  layer.hidden=view===0;
+  const texture=grain && view===1;
+  clue.textContent=!view?'Choose an overlay to inspect a patch.':texture?
+   'More grain means more noise. Tap a patch to inspect it.':
+   (attn?'Stronger orange means a larger bias toward the boxed patch. ':'Stronger orange means more noise. ')+'Tap a patch to inspect it.';
+  layer.dataset.mode=texture?'grain':view===2?'grid':view?'focus':'hidden';
+  layer.dataset.patch=cell;layer.dataset.row=row;layer.dataset.value=a;
+  [...tool.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(view===i)));
+  tools.querySelectorAll('.choice button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===choice&&(attn||pinned===null))));
+  ctx.clearRect(0,0,672,544);
+  const left=cell%21*32,top=Math.floor(cell/21)*32;
+  if(view){
+   for(let i=0;i<357;i++){
+    const u=value(i)/max,L=i%21*32,T=Math.floor(i/21)*32;
+    if(texture){
+     ctx.globalAlpha=.29*u;
+     ctx.imageSmoothingEnabled=false;
+     ctx.drawImage(grain,L/2,T/2,16,16,L,T,32,32);
+     ctx.globalAlpha=1;
+    }else if(view===2||attn&&u>.15||i===cell){
+     ctx.fillStyle='rgba(255,156,36,'+(view===2?.025+.48*u:.43*u)+')';
+     ctx.fillRect(L,T,32,32);
+     if(view===2||attn&&u>.3){
+      ctx.strokeStyle='rgba(255,233,191,'+(view===2?.35:.17)+')';ctx.lineWidth=1;
+      ctx.strokeRect(L+.5,T+.5,31,31)
+     }
+    }
+   }
+   ctx.save();ctx.translate(left,top);ctx.beginPath();
+   for(let j=0;j<4;j++){ctx.moveTo(0,10);ctx.lineTo(0,0);ctx.lineTo(10,0);ctx.translate(32,0);ctx.rotate(Math.PI/2)}
+   ctx.lineJoin='round';ctx.strokeStyle='#251904b0';ctx.lineWidth=6;ctx.stroke();
+   ctx.strokeStyle='#ffd27e';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+  }
+  if(attn)$('#rate').textContent=choice?'Plan · b8 → c6':'Plan · g1 → f3';
+  const n=a<(attn ? .005 : .0005)?'0':attn?'+'+a.toFixed(2):a.toFixed(6).replace(/0+$/,'').replace(/\.$/,'');
+  if(label)label.textContent=(a<.2?'Most of the earlier signal remains here.':a>.95?'This patch starts from fresh noise.':'This patch mixes the earlier signal with fresh noise.');
+  info.innerHTML=sides(attn?'Added attention bias':'Noise fraction',n)+
+   '<div class="strength"><i style="width:'+100*a/max+'%"></i></div>'+
+   (attn?labels('0 · no boost','+6'):labels('0 · keep prior','1 · restart'));
+  layer.setAttribute('aria-label','Patch '+(cell%21+1)+', row '+(1+Math.floor(cell/21))+', '+(attn?'local attention bias ':'noise fraction ')+n+'. Use arrow keys or tap another patch.');
+  highlightCode(attn?'logits[':'g =')
+ }
+ [...tool.children].forEach((b,i)=>b.onclick=()=>{view=i;update(frame)});
+ layer.onclick=e=>{
+  const b=layer.getBoundingClientRect();
+  pinned=idx((e.clientX-b.left)/b.width*672,(e.clientY-b.top)/b.height*544);update(frame)
+ };
+ layer.onkeydown=e=>{
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!d)return;
+  e.preventDefault();e.stopPropagation();
+  pinned=clamp(cell%21+d[0],0,20)+21*clamp(Math.floor(cell/21)+d[1],0,16);update(frame)
+ };
+ onFrame=update;update(frame)
+}
+const audioColors=[[34,169,194],[9,21,37],[252,185,102]];
+function audioCells(parent,record,title){
+ const p=insert(parent,'<div class="soundGrid"><div class="legend">'+title+'</div><div class="latentTrack"></div></div>');
+ const t=p.lastElementChild,can=sheet(record[0].length,record.length),ctx=can.getContext('2d');
+ const colors=palette(audioColors),pixels=ctx.createImageData(can.width,can.height),values=new Uint32Array(pixels.data.buffer);
+ record.forEach((row,j)=>row.forEach((n,i)=>{values[j*can.width+i]=colors[Math.round((n+100)*255/200)]}));
+ ctx.putImageData(pixels,0,0);t.append(can);
+ can.setAttribute('aria-label',title+'. Each row is one audio channel. Time runs from left to right.');
+ insert(p,colorScale('audioRamp',audioColors.map(c=>'rgb('+c.join(',')+')'),['Below mean','Channel mean','Above mean'],'Value relative to the piano sample, per channel'));
+ return t
+}
+function audioMap(){
+ let start=[22,69,125],end=[69,125,207],strikes=[18,46,80];
+ const area=$('#explore');
+ if(step===1){
+  const t=audioCells(area,extra.piano.sample,'Saved piano sample · 32 channels');
+  insert(t,'<div class="onset" style="left:9.76%"></div>');
+  insert(area,hint('Time runs left to right. Each row is one audio channel.'));
+  return
+ }
+ const controls=insert(area,'<div class="pairedSound"></div>');
+ const one=audioCells(controls,extra.piano.sample,'Piano sample');
+ one.parentNode.querySelector('.audioRamp').remove();
+ const band=insert(one,'<div class="noteRange selected" style="left:0%"></div>');
+ const strip=audioCells(controls,extra.piano.final,'Output audio latents · 40 steps per second');
+ let cursor=insert(strip,'<div class="onset"></div>');
+ let spans=start.map((n,i)=>insert(strip,`<div class="noteRange" style="left:${100*n/207}%;width:${100*(end[i]-n)/207}%"></div>`));
+ const cap=insert(area,'<div class="strikeInfo"></div>');
+ choices('Chord placement',['Strum 1','Strum 2','Strum 3'],0,i=>{video.pause();started=true;seek(strikes[i])});
+ const prev=onFrame;
+ onFrame=f=>{
+   prev(f);
+   const row=Math.round(f/24*40),n=row>=125?2:row>=69?1:0;
+   cursor.style.left=100*row/207+'%';
+   spans.forEach((x,i)=>x.classList.toggle('selected',n===i));
+   area.querySelectorAll('.choice button').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+   band.style.width=100*(end[n]-start[n])/82+'%';
+   cap.innerHTML=sides('Frame '+strikes[n]+' → onset at step '+(start[n]+8),'Strum '+(n+1));
+ };
+ insert(area,hint('Orange marks the copied segment. The white line tracks playback.'));
+}
+function hull(nx,ny,ex,ey,w){
+ const x=(nx-200)*636/440,y=ny*520/360,theta=Math.atan2((nx-ex)*636/440,(ey-ny)*520/360)*180/Math.PI,L=Math.hypot((ex-nx)*636/440,(ey-ny)*520/360),r=w*.72;
+ const d='M0 0L'+r+' '+(2*r)+'V'+(L-r)+'l'+(.32*r)+' '+r+'h'+(-2.64*r)+'l'+(.32*r)+' '+(-r)+'V'+(2*r)+'Z';
+ return '<g transform="translate('+x+' '+y+') rotate('+theta+')">'+shape(d,'#39230d',5)+shape(d,'#ffbf58',3)+'<path d="'+d+'" fill="#ffb348" opacity=".2"/></g>'
+}
+function targetHull(t){
+ const k=clamp(t-5,0,data.flight.length-1);
+ const points=data.flight.map(g=>[(g[2]-200)*636/440,g[3]*520/360]);
+ const [a,b,c,d,w]=data.flight[k].slice(4);
+ const path='M'+points.join(' L');
+ return shape(path,'#302215',5,'stroke-dasharray="9 10"')+shape(path,'#ffc363',2.75,'stroke-dasharray="9 10"')+
+ hull(a,b,c,d,w)
+}
+function addCupTrace(){
+ const area=$('#media'),previous=onFrame;
+ const tab=insert(area,'<div class="cupTracker"><div class="cupPositions" aria-label="Expected cup positions"></div></div>');
+ const button=insert(area,'<div class="swapStrip"></div>');
+ for(let i=0;i<6;i++){
+  const b=insert(button,'<button>'+(i?'Swap '+i:'Start')+'</button>');
+  b.onclick=()=>{video.pause();started=true;seek(i?data.cups[order][i]-1:24)}
+ }
+ let n=-1;
+ onFrame=f=>{
+  previous(f);
+  const rev=data.cups[order].slice(1).filter(x=>f>=x-1).length;
+  if(rev!==n){
+   n=rev;
+   tab.querySelector('.cupPositions').innerHTML=ledger(n)[n].map(letter=>'<span class="'+(letter==='B'?'carrying':'')+'">'+letter+(letter==='B'?'<i></i>':'')+'</span>').join('');
+   [...button.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  }
+ }
+}
+// Magnified details keep their time and crop locked to the reviewed frame.
+function detailLens(v){
+ const media=$('#media'),pl=$('.player');
+ if(step!==4||!['transport','attention'].includes(active))return;
+ const dunk=active==='transport';
+ const [W,H]=dunk?[1280,720]:[672,544];
+ const reference=variant!==4?variant:dunkFocus==='brace'?3:0;
+ const views=dunk?[['Source','Attempt 1','Attempt 3','Attempt 9'][reference],'Final · 13']:['Attempt 8','Attempt 9'];
+ const pos=dunk?(dunkFocus==='brace'?[.211,.255,.38]:[.5,.5,.32]):[.285,.226,.55];
+ const sw=Math.round(W*pos[2]),sh=Math.round(sw*.59);
+ let x=Math.round(pos[0]*W-sw/2),y=Math.round(pos[1]*H-sh/2);
+ if(dunk&&customCrop)[x,y]=customCrop;
+ const plate=insert(media,`<div class="macros"></div>`);
+ const outputs=views.map((label,i)=>{
+  const target=insert(plate,`<div><canvas width="${sw}" height="${sh}"></canvas><span>${label}</span></div>`);
+  return target.querySelector('canvas').getContext('2d')
+ });
+ const box=insert(pl,'<div class="lensBox"></div>');
+ const tool=insert(media,'<div class="lensHelp"></div>');
+ tool.textContent=dunk?'Drag the outline to compare another area.':'Drag the outline to compare the same region in both clips.';
+ {
+  box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label','Comparison region. Use arrow keys to reposition.');
+  box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);move(e)};
+  box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))move(e)};
+  box.onkeydown=e=>{
+   const m={ArrowUp:[0,-8],ArrowDown:[0,8],ArrowLeft:[-8,0],ArrowRight:[8,0]}[e.key];
+   if(!m)return;e.stopPropagation();e.preventDefault();x+=m[0];y+=m[1];moveCrop();
+  };
+ }
+ function moveCrop(){
+  if(dunk){
+   customCrop=[clamp(x,0,W-sw),clamp(y,0,H-sh)];
+   for(const b of scope.querySelectorAll('#focusModes button'))b.setAttribute('aria-pressed','false');
+  }
+  draw()
+ }
+ function move(e){
+  const bounds=pl.getBoundingClientRect();
+  x=Math.round((e.clientX-bounds.left)*W/bounds.width-sw/2);y=Math.round((e.clientY-bounds.top)*H/bounds.height-sh/2);moveCrop()
+ }
+ let dual=null;
+ const chess=active==='attention';
+ if(dunk||chess){
+  dual=document.createElement('video');dual.muted=true;dual.playsInline=true;dual.preload='auto';
+  dual.onloadedmetadata=()=>{if(v===video)dual.currentTime=(frame+.08)/film.fps};
+  dual.onseeked=()=>{if(v===video){if(Math.abs(dual.currentTime-v.currentTime)>.045)dual.currentTime=v.currentTime;else draw()}};
+  const other=chess?(variant?'chess-08':'chess-09'):variant===4?(reference===3?'dunk-stage3':'dunk-source'):'dunk-media';
+  dual.src=typeof movie==='function'?movie(other):'lessons/'+other+'.mp4';
+  v.addEventListener('playing',()=>{dual.currentTime=v.currentTime;dual.play().catch(()=>{})});
+  v.addEventListener('pause',()=>{dual.pause();if(dual.readyState>0)dual.currentTime=v.currentTime});
+  v.cleanupLens=()=>{dual.onseeked=dual.onloadedmetadata=null;dual.pause();dual.removeAttribute('src');dual.load()};
+ }
+ function draw(){
+  if(v!==video)return;
+  if(dunk&&dunkFocus==='ball'&&!customCrop){
+   const [cx,cy]=data.ball[frame];
+   x=Math.round(cx-sw/2);y=Math.round(cy-sh/2)
+  }
+  x=clamp(x,0,W-sw);y=clamp(y,0,H-sh);
+  box.style.cssText='width:'+100*sw/W+'%;height:'+100*sh/H+'%;left:'+100*x/W+'%;top:'+100*y/H+'%;';
+  if(v.readyState<2||v.seeking)return;
+  if(dual){
+   if(dual.readyState>=1&&Math.abs(dual.currentTime-v.currentTime)>.05)dual.currentTime=v.currentTime;
+   if(dual.readyState<2||dual.seeking)return;
+   const sources=(chess?variant===1:variant===4)?[dual,v]:[v,dual];
+   sources.forEach((src,i)=>outputs[i].drawImage(src,x,y,sw,sh,0,0,sw,sh))
+  }
+  plate.dataset.at=frame
+ }
+ v.addEventListener('seeked',draw);v.addEventListener('loadeddata',draw);v.lens=draw;draw()
+}
+function fillComparison(){
+ const v=video,p=$('.player'),tools=$('#explore');
+ const canvas=sheet(640,360);canvas.className='fillProbe';canvas.hidden=true;p.append(canvas);
+ const key=insert($('#media'),'<div class="featureKey" hidden>'+featureKey(1,'stripes')+'</div>');
+ let pending=false;
+ function dismiss(){pending=false;key.hidden=true;canvas.hidden=true;$('#probeControl').hidden=true;$('#compare84').hidden=false}
+ const button=insert(tools,'<button class="go" id="compare84">See how the gaps were filled</button>');
+ const ctrl=insert(tools,`<div id="probeControl" hidden>${range('Move the comparison divider',0,100,53)}${labels('Feature projection','Final render')}${hint('Drag the divider to compare channel 69 on the left with the final render on the right.')}</div>`);
+ const handle=insert(p,'<div class="fillLine" hidden></div>');
+ const leave=()=>{handle.hidden=true;canvas.style.pointerEvents='none';dismiss()};
+ const slider=ctrl.querySelector('input');
+ function wipe(){fill(slider);key.hidden=+slider.value===0;canvas.style.clipPath='inset(0 '+(100-slider.value)+'% 0 0)';handle.style.left=slider.value+'%'}
+ slider.oninput=wipe;
+ const drag=insert(p,'<div class="fillDrag" hidden></div>');
+ drag.onpointerdown=e=>{drag.setPointerCapture(e.pointerId);adjust(e)};
+ drag.onpointermove=e=>{if(drag.hasPointerCapture(e.pointerId))adjust(e)};
+ function adjust(e){
+  const r=drag.getBoundingClientRect();
+  slider.value=Math.round(100*clamp((e.clientX-r.left)/r.width));wipe()
+ }
+ v.addEventListener('play',()=>drag.hidden=true);
+ $('#scrub').addEventListener('input',()=>drag.hidden=true);
+ button.onclick=async()=>{
+  v.pause();started=true;seek(84);pending=true;
+  const [seg,f]=await planes(20,true);if(v!==video||!pending)return;
+  const ctx=canvas.getContext('2d'),z=ctx.createImageData(640,360),px=new Uint32Array(z.data.buffer);
+  for(let i=0;i<px.length;i++)px[i]=seg[i]!==7?palettes[0][f[i]]:((i%640+((i/640)|0))%14<2?0xff34517c:0xff1f1c21);
+  ctx.putImageData(z,0,0);button.hidden=true;drag.hidden=handle.hidden=ctrl.hidden=canvas.hidden=false;wipe()
+ };
+ v.addEventListener('play',leave);$('#scrub').addEventListener('input',leave);
+}
+function rowSpans(showPosition){
+ const root=insert($('#explore'),'<div class="spanSelector"></div>');
+ const names=order?['Opening','Lift 1','Lift 2','Texture']:['Opening','Swap 4','Reveal'];
+ const operation=order?['The first seven latent slices come from the opening.','Astra regenerates the first empty lift.','Astra regenerates the second empty lift.','Astra adds back fine detail from a previous attempt.']:['The first two latent slices come from the opening.','Astra redraws the fourth swap, when cup B moves from the middle to the left.','Astra copies the latent slices that reveal the ball under the left cup.'];
+ const cells=extra.cups[order];
+ const panel=insert(root,'<div class="stripFocus"></div>');
+ insert(root,colorChips([[accent,'Selected edit'],[fg,'Other edits'],[faint,'Kept']]));
+ const buttons=insert(root,'<div class="phaseBtns"></div>');
+ function draw(index){
+  panel.innerHTML=sides('162 latent slices','Slices '+cells[index][0]+'–'+(cells[index][1]-1))+graph(28,repeat(162,k=>{const active=cells.findIndex(([a,b])=>k>=a&&k<b);return box(k*1.91,.5,1.62,23,active===index?accent:active<0?faint:fg,'none',0)}),'Replaced spans in the generated sequence');
+  cap.textContent=operation[index];
+  showPosition(index===0?0:!order&&index===1?4:5);
+  const line=order?['z[:7]', 'z[124:131]', 'z[139:145]', 'z[150:162]']:['z[0:2]', 'z[67:83]', 'z[145:162]'];
+  highlightCode(line[index]);
+  [...buttons.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)))
+ }
+ names.forEach((n,j)=>{const b=insert(buttons,'<button>'+n+'</button>');b.onclick=()=>draw(j)});
+ const cap=insert(root,'<div class="lensHelp"></div>');draw(1)
+}
+
+// The 124-frame motion draft and review use the same archived crop.
+// The map below it spans the entire 832 × 480 field, including the wires.
+function cradleExplorer(){
+ const v=video,tools=$('#explore'),media=$('#media'),player=$('.player');
+ const {slices,centers}=extra.cradle;
+ const table=slices.map(([a,b,rows])=>{
+  const masks=Array.from({length:5},()=>new Uint8Array(52*30));
+  for(const [i,...p] of rows){
+   masks[0][i]=Math.max(...p);
+   for(let k=0;k<4;k++)masks[k+1][i]=p[k]
+  }
+  return {a,b,masks}
+ });
+ const rate=value=>{
+  v.defaultPlaybackRate=v.playbackRate=value;
+  $('#rate').textContent=value===.25?'¼ speed':value===.5?'½ speed':'1× speed'
+ };
+ const jump=f=>{v.pause();started=true;seek(f)};
+ function caption(text){return insert(tools,'<div class="legend">'+text+'</div>')}
+ if(step===0){
+  insert(tools,go('Replay the release')).onclick=()=>playFrom(54);
+  onFrame=f=>{
+    const next=f>=61 ? .25 : 1;
+    if(v.playbackRate!==next)v.playbackRate=next;
+    $('#rate').textContent=next===1?'1×':'¼ speed'
+  };
+  return
+ }
+ rate(step===3?.25:.5);
+ if(step===4){
+  // One video carries three aligned strips. Show two at a time. The third
+  // strip was measured at source resolution before encoding this clip.
+  const top=insert(player,'<span class="cradleTag">Motion draft</span>');
+  const bottom=insert(player,'<span class="cradleTag lower">After denoising</span>');
+
+  choices('Review views',['Before and after','Difference'],0,i=>{
+   v.style.top=i?'-50%':'0%';
+   top.textContent=i?'After denoising':'Motion draft';
+   bottom.textContent=i?'Absolute difference ×6':'After denoising';
+   info.textContent=i?'Brighter pixels changed more. The map shows the mean absolute RGB difference, amplified 6×.':'';
+   player.dataset.comparison=i?'difference':'paired'
+  });
+  const info=insert(tools,hint(''));
+  caption('Jump to a moment').classList.add('reviewLabel');
+  choices('Jump to a swing',['Contact','Right swing','Left swing'],1,i=>jump([0,4,14][i]));
+  onFrame=f=>{
+   tools.querySelectorAll('.choice:last-child button').forEach((button,i)=>button.setAttribute('aria-pressed',String(f===[0,4,14][i])))
+  };
+  return
+ }
+ if(step===3){
+  const overlay=insert(player,'<canvas width="832" height="480" class="cradleOverlay" aria-hidden="true" hidden></canvas>');
+  const ctx=overlay.getContext('2d');
+  let visible=false,old=-1;
+  choices('Show mask',['Render','Render + mask'],0,i=>{visible=!!i;old=-1;refresh()});
+  const desc=insert(tools,hint('The generated continuation starts at frame 68.'));
+  choices('Speed',['¼ speed','½ speed','1× speed'],0,i=>rate([.25,.5,1][i]));
+  insert(tools,go('Replay the impact')).onclick=()=>playFrom(62);
+  onFrame=f=>{
+   overlay.hidden=!visible||f<68;
+   desc.textContent=visible?(f<68?'The 68 input frames stay fixed.':'Stronger orange means the sampler keeps more of the model’s update.'):'The generated continuation starts at frame 68.';
+   const j=table.findIndex(t=>f>=t.a&&f<=t.b);
+   if(overlay.hidden||old===j||j<0)return;
+   old=j;ctx.clearRect(0,0,832,480);
+   table[j].masks[0].forEach((w,i)=>{
+    if(!w)return;
+    ctx.fillStyle='rgba(255,140,24,'+(.51*w/100)+')';
+    ctx.fillRect(i%52*16,(i/52|0)*16,15,15)
+   })
+  };
+  return
+ }
+ const selecting=step===2;
+ const root=insert(media,'<div class="cradlePlot"></div>');
+ const bar=insert(root,sides('Full mask · 52 × 30',''));
+ const can=insert(root,'<canvas width="832" height="480" class="cradleMap"></canvas>');
+ const ctx=can.getContext('2d');
+ insert(root,colorScale('cradleScale',['#1c222c','#8c5934','#ffa331'],['0% · keep draft','100% · keep update'],'Weight of the denoising update'));
+ let channel=0,track=0,pin=null,meter,choiceSet;
+ const text=['Each cell takes the strongest weight across the four layers.','The mask follows the five balls across the swing.','The reflections move lower as the balls swing up.','The wires pivot around fixed points on the top bar.','The mask shrinks as the tool leaves the frame.'];
+ if(!selecting){
+  caption('Isolate a mask layer');
+  choices('Mask layer',['All','Balls','Reflections','Wires','Tool'],0,i=>{
+   channel=i;info.textContent=text[i];
+   if(i===4&&frame>9)jump(0);
+   refresh()
+  });
+  const info=insert(tools,hint(text[0]));
+
+ }else{
+
+  choices('Inspect a patch',['Ball','Reflection','Wire','Stand'],0,i=>{track=i;pin=null;refresh()});
+  choiceSet=tools.lastElementChild;
+  meter=insert(tools,'<div class="cradleMeter">'+sides('Model update','')+'<div class="strength"><i></i></div>'+sides('Draft at this noise level','')+'</div>');
+  insert(tools,hint('Tap the grid to follow a fixed location as the balls swing past.'));
+  can.tabIndex=0;can.setAttribute('role','slider');can.setAttribute('aria-valuemin','1');can.setAttribute('aria-valuemax','1560');
+  can.onclick=e=>{
+   const box=can.getBoundingClientRect();
+   pin=clamp(Math.floor((e.clientX-box.left)*52/box.width),0,51)+52*clamp(Math.floor((e.clientY-box.top)*30/box.height),0,29);
+   refresh()
+  };
+  can.onkeydown=e=>{
+   const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-52,ArrowDown:52}[e.key];
+   if(!d)return;
+   e.preventDefault();e.stopPropagation();pin=clamp(+can.dataset.patch+d,0,1559);refresh()
+  }
+ }
+ const anchors=[283,338,394,451,509];
+ const cell=(x,y)=>Math.floor(x/16)+52*Math.floor(y/16);
+ function renderMask(f){
+  const t=f+68,row=table.find(s=>s.a<=t&&s.b>=t),p=centers[f],weights=row.masks[channel];
+  const c=p[6]>451?3:1;
+  const [x,y,rx,ry]=[p[2*c],p[2*c+1],p[10+2*c],p[11+2*c]];
+  const idx=pin??[cell(x,y),cell(rx,ry),cell((x+anchors[c])/2,188),cell(390,51)][track];
+  const weight=weights[idx];
+  can.dataset.frame=t;can.dataset.layer=channel;can.dataset.patch=idx;can.dataset.weight=weight;
+  bar.querySelector('output').textContent=row.a===row.b?'Frame '+row.a:'Frames '+row.a+'–'+row.b;
+  bar.firstElementChild.textContent=['Full mask','Balls','Reflections','Wires','Tool'][channel]+' · 52 × 30';
+  ctx.fillStyle='#10161f';ctx.fillRect(0,0,832,480);
+  for(let i=0;i<weights.length;i++){
+   const a=weights[i]/100;
+   ctx.fillStyle=a?'rgb('+[28+227*a,34+129*a,44+5*a].join(',')+')':'#1c222c';
+   ctx.fillRect(i%52*16,(i/52|0)*16,15,15)
+  }
+  // Schematic outlines establish scale. Only the cells encode weights.
+  ctx.lineCap='round';ctx.lineJoin='round';
+  function line(s,w,color){ctx.lineWidth=w;ctx.strokeStyle=color;ctx.stroke(new Path2D(s))}
+  line('M210 428H582 M241 416L220 77Q218 52 247 52H545Q574 52 572 80L555 417',9,'#b8c3d897');
+  for(let i=0;i<5;i++){
+   const [u,v,a,b]=[p[2*i],p[2*i+1],p[10+2*i],p[11+2*i]];
+   line('M'+anchors[i]+' 52L'+u+' '+(v-19),2.6,'#fbe9cfab');
+   for(const [X,Y,R] of [[u,v,20.5],[a,b,17]]){
+    if(Y===b&&(X<214||X>581))continue;
+    ctx.beginPath();ctx.arc(X,Y,R,0,Math.PI*2);
+    ctx.strokeStyle='#35221988';ctx.lineWidth=5;ctx.stroke();
+    ctx.strokeStyle=Y===b?'#fbedd9b0':'#fff6ea';ctx.lineWidth=2.8;ctx.stroke()
+   }
+  }
+  if(selecting){
+   const xx=idx%52*16,yy=(idx/52|0)*16;
+   ctx.lineWidth=8;ctx.strokeStyle='#0b0d13';ctx.strokeRect(xx-3,yy-3,21,21);
+   ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.strokeRect(xx-3,yy-3,21,21);
+   const words='Column '+(idx%52+1)+', row '+(1+(idx/52|0))+', '+weight+'% update';
+   can.setAttribute('aria-label','Inspect a latent cell');can.setAttribute('aria-valuenow',String(idx+1));can.setAttribute('aria-valuetext',words);
+   const [model,draft]=meter.querySelectorAll('output');
+   model.textContent=weight+'%';draft.textContent=(100-weight)+'%';
+   meter.querySelector('i').style.width=weight+'%';
+   [...choiceSet.children].forEach((e,i)=>e.setAttribute('aria-pressed',String(pin===null&&i===track)));
+   highlightCode('z = mix(anchor')
+  }else{
+   can.setAttribute('aria-label','Mask across the full shot. '+text[channel]);
+   highlightCode(['mask[t] = maximum','balls(x)', '.92 * reflections','.54 * wires','tool(f)'][channel])
+  }
+ }
+ onFrame=renderMask
+}
+
+// Saved palette footage. The red position is a program coordinate. The tip
+// positions and gap estimates come from inspection of the selected clip.
+function paletteExplorer(){
+ const p=extra.palette, tools=$('#explore');
+ let marker=0;
+ const jump=f=>{video.pause();started=true;seek(f)};
+ const mark=(f,tip)=>{
+   const pt=tip?p.tips[f]:p.track[f]?.[1];
+   if(!pt){$('.marks').innerHTML='';return}
+   const [x,y]=pt,r=tip?9:18;
+   const color=tip?'#ffdd91':'#fff9ec';
+   const ring='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" ';
+   $('.marks').innerHTML=ring+'stroke="#231810" stroke-width="2.3" opacity=".7"/>'+ring+'stroke="'+color+'" stroke-width="1.25" '+(tip?'':'stroke-dasharray="3.8 2.3"')+'/>';
+ };
+ if(!step){
+   // Keep the full source clip available. Zoom only after the palette comes into view.
+   const lead=p.lead, reduced=matchMedia('(prefers-reduced-motion:reduce)');
+   const title=$('#instruction h3'), body=$('#instruction p');
+   const intro=[title.textContent,body.textContent];
+   const issue=['Red and orange touch','The brush should pick up only orange. We want a gap between the two dabs.'];
+   const guide=$('.marks'), caption=$('.framecap b');
+   insert(tools,go('Watch the brush'));
+   const button=$('#go');
+   button.onclick=()=>toggle();
+   const set=(el,t)=>{if(el.textContent!==t)el.textContent=t};
+   onFrame=f=>{
+     const src=lead.start+f, i=src-lead.first, show=i>=0;
+     const zoomed=src>=lead.zoomEnd;
+     const copy=show?issue:intro;
+     set(title,copy[0]);set(body,copy[1]);
+     set(button,!video.paused?'Pause':f===0?'Watch the brush':f>=film.end?'Replay from the canvas':'Resume');
+     const rate=show ? .5 : 1;
+     if(video.playbackRate!==rate)video.playbackRate=rate;
+     set($('#rate'),show?'½ speed':'1×');
+     set(caption,zoomed?'Close-up':'Input video');
+     if(src>lead.zoomStart&&(!reduced.matches||zoomed)){
+       const [scale,angle,x,y]=lead.views[i];
+       video.style.transform='scale('+scale+') rotate('+angle+'deg) translate('+x+'%,'+y+'%)';
+     }else video.style.transform='none';
+     if(show&&src<=lead.zoomStart){
+       const [x,y]=lead.track[i];
+       const opacity=Math.min(1,(i+1)/4,(lead.zoomStart+1-src)/4);
+       const ring='<circle cx="'+(x+6)+'" cy="'+y+'" r="43" fill="none" ';
+       guide.innerHTML='<g opacity="'+opacity+'">'+ring+'stroke="#281607" stroke-width="6" opacity=".65"/>'+ring+'stroke="#fff9ec" stroke-width="3.5"/></g>';
+     }
+   };
+   return
+ }
+ if(step===1){
+   choices('Track the palette',['Red target','Brush tip','Footage'],0,i=>{
+     marker=i;if(i===1&&!p.tips[frame])jump(82);
+     refresh()
+   });
+   const help=insert(tools,hint(''));
+   onFrame=f=>{
+     if(marker<2)mark(f,marker===1);
+     const text=marker===0?'The dashed ring marks where the red paint should go.':marker===1?'The solid ring tracks the brush tip as it picks up orange.':'Original footage, with the guides hidden.';
+     if(help.textContent!==text)help.textContent=text
+   };
+   insert(tools,go('Replay with guide'));
+   $('#go').onclick=()=>playFrom(marker===1?69:56);
+   return
+ }
+ if(step===2){
+   let pass=0;
+   choices('Refinement stage',['1 · Fit the paint','2 · Protect the brush'],0,i=>{
+     pass=i;update();if(i===1&&!p.tips[frame])jump(82);refresh()
+   });
+   const panel=insert(tools,'<div class="fitPanel"></div>');
+   const details=insert(tools,'<details class="zStudy"><summary>Inspect latent changes</summary><div class="zReadout"><canvas width="240" height="280" aria-label="Change in the palette latent grid"></canvas><div><b>Latent slice</b><output></output><input type="range" min="1" max="37" value="24" step="1" aria-label="Latent slice"><p class="hint">Brighter cells show larger latent updates across 24 channels.</p></div></div></details>');
+   const s=details.querySelector('input');
+   const draw=()=>{
+     const canvas=details.querySelector('canvas'),c=canvas.getContext('2d');
+     const cells=p.maps[pass][+s.value-1];
+     c.fillStyle='#11161e';c.fillRect(0,0,240,280);
+     cells.forEach((n,i)=>{
+       const a=Math.min(1,n/.15);
+       c.fillStyle='rgb('+[24+a*231,38+168*a*a,60+58*a*a].map(Math.round).join(',')+')';
+       c.fillRect(i%12*20+1,Math.floor(i/12)*20+1,18,18)
+     });
+     canvas.dataset.pass=pass;canvas.dataset.slice=s.value;
+     details.querySelector('output').textContent=s.value+' of 37';fill(s)
+   };
+   s.oninput=draw;
+   const update=()=>{
+     const ys=p.loss[pass],min=Math.min(...ys),max=Math.max(...ys);
+     const path=ys.map((v,i)=>[6+i*298/(ys.length-1),8+58*(max-v)/(max-min)]);
+     panel.innerHTML=sides('Weighted error',ys[0].toFixed(1)+' → '+min.toFixed(1))+
+       graph(76,shape('M6 66H304',faint,1)+shape('M'+path.join(' L'),accent,2.2)+circ(...path[0],3,fg)+circ(...path.at(-1),3.5,accent),'Recorded fitting loss over '+ys.length+' iterations')+
+       labels('Start',ys.length+' iterations')+hint(pass?'The second fit puts more weight on the dark bristles.':'The first fit checks paint color, edges and motion against the references.');
+     draw()
+   };
+   update();onFrame=f=>{if(pass===1)mark(f,true)};return
+ }
+ if(step===3){
+   choices('Check the pickup',['Approach','Contact','Lift'],1,i=>jump([63,82,98][i]));
+   insert(tools,go('Replay the pickup'));$('#go').onclick=()=>playFrom(56);
+   const moment=insert(tools,hint(''));
+   onFrame=f=>{
+     const i=f<69?0:f<98?1:2;
+     tools.querySelectorAll('.choice button').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+     moment.textContent='Estimated wood gap · '+p.widths[1][f].toFixed(1)+' px'
+   };
+   return
+ }
+ function badges(){
+   const player=$('.player');
+   for(const name of ['Before','After'])insert(player,'<span class="paintTag">'+name+'</span>')
+ }
+ badges();
+ insert(tools,'<div class="legend">Time in the original video</div>');
+ const times=p.spots.map((f,i)=>clock(Math.round((p.starts[i]+f)/film.fps)));
+ choices('Time in the original video',times,paletteView,i=>{
+   if(i===paletteView)return;
+   paletteView=i;setFilm();badges();refresh()
+ });
+ const readout=insert(tools,'<div class="gapWidth"></div>');
+ onFrame=f=>{const width=p.widths[paletteView][f];readout.textContent=width?'Estimated wood gap · '+width.toFixed(1)+' px':''};
+ insert(tools,hint('The gap is measured between the colors in the edited view.'));
+}
+
+const svg=(id)=>`<svg class="lp-art" viewBox="0 0 110 80" aria-hidden="true">${art[id]}</svg>`;
+const light='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>';
+const dark='<path d="M20.75 14.4A9 9 0 0 1 9.6 3.25a9 9 0 1 0 11.15 11.15Z"/>';
+const icon=(paths)=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+paths+'</svg>';
+let useDark=matchMedia('(prefers-color-scheme:dark)').matches;
+function applyTheme(){
+ document.documentElement.dataset.theme=useDark?'dark':'light';
+ $('#theme').innerHTML=icon(useDark?light:dark);
+ $('#theme').setAttribute('aria-label','Switch to '+(useDark?'light':'dark')+' theme')
+}
+if(!embedded){
+applyTheme();$('#theme').onclick=()=>{useDark=!useDark;applyTheme()};
+const icons={transport:'shift',planning:'path',refining:'adjust',denoising:'noise',reuse:'audio',memory:'swap',attention:'attention'};
+for(const k of names){
+ const a=document.createElement('a');a.href='#'+k;a.dataset.family=k;
+ a.innerHTML=svg(icons[k])+'<span><strong>'+data.families[k]+'</strong><small>'+lessons[k].example+'</small></span>';
+ $('#families').append(a);
+ $('#picker').append(new Option(data.families[k],k));
+}
+}
+let dunkFocus='ball',customCrop=null,paletteView=1;
+let active,step,variant=0,focusLayer=1,order=0,targetOn=false;
+let frame=0,video=null,film=null,scrub=null,started=false,onFrame=()=>{},timer=0;
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const views=['Source','Attempt 1','Attempt 3','Attempt 9','Final · 13'];
+const stamp=(f)=>Math.max(film.start,Math.min(film.end,Math.round(f)));
+function choose(){
+ const draft=step<3;
+ let url,count,start=0,caption,crop=null,spot=0,still=false,sound=false,fps;
+ switch(active){
+ case 'transport':
+  url=['dunk-source','dunk-stage1','dunk-stage2','dunk-stage3','dunk-media'][variant];
+  fps=30; count=121; spot=step===4?93:84; still=step===2;caption=[step===2?'Feature projection':views[variant],step===2?'Before filling gaps':'30 fps'];break;
+ case 'denoising':
+  url=['cradle-input','cradle-draft','cradle-draft','cradle-result','cradle-review'][step];
+  fps=24;count=[68,124,124,192,124][step];spot=[67,58,58,72,4][step];
+  crop=[[0,0,832,480],[0,0,443,136],[0,0,443,136],[0,0,832,480],[0,0,443,272]][step];
+  caption=[['Input video','Motion draft','Motion draft','Final render','Close-up'][step],step===0?'24 fps':step===3?'¼ speed':'½ speed'];break;
+ case 'refining':{
+  const pair=step===4,p=extra.palette,[w,h]=p.size;
+  fps=24;
+  if(step===0){
+   url='paint-context';count=p.lead.count;crop=[0,0,640,480];
+   caption=['Input video','1×'];break
+  }
+  url=draft?'paint-input':'paint-pairs';
+  const [lo,hi]=pair?p.spans[paletteView]:[45,98];
+  start=lo;count=hi-lo+1;spot=step===1?62:pair?p.spots[paletteView]:82;
+  crop=draft?[0,0,w,h]:pair?[0,h*paletteView,2*w,h]:[w,h,w,h];
+  caption=[pair?'Same frame':draft?'Original palette':'Edited palette','½ speed'];break
+ }
+ case 'attention':
+  url=variant?'chess-09':'chess-08';fps=24;start=132;count=120;spot=step===2?205:180;
+  caption=[variant?'Attempt 9':'Attempt 8','24 fps'];break;
+ case 'reuse':
+  url=['guitar','piano'][variant];fps=24;count=124;spot=18;sound=true;
+  caption=[variant?'Piano':'Guitar','Sound on'];break;
+ case 'planning':
+  url='flight';fps=24;count=204;spot=step===1?18:step===2?90:draft?65:103;
+  crop=[variant?644:0,100,636,520];caption=[variant?'Edited flight':'Recorded flight','24 fps'];break;
+ case 'memory':
+  url=order===0?'cups-a-media':'cups-b-media';fps=24;count=draft?25:549;spot=step===0?0:draft?22:step===3?0:547;
+  caption=[draft?'Covering the ball':'Order '+(order+1),draft?'Opening':'24 fps'];break;
+ }
+ return {url,fps,start,count,end:start+count-1,crop,spot,still,caption,sound};
+}
+function drawMarks(){
+ const el=$('.marks');if(!el)return;
+ let s='';
+ if(active==='planning' && step===2 && targetOn && frame>=5)s=targetHull(frame);
+ if(active==='planning' && step===4 && variant && targetOn && frame>=5){
+  const points=data.flight.map(g=>[(g[2]-200)*636/440,g[3]*520/360]),[x,y]=points[Math.min(frame-5,points.length-1)];
+  const path='M'+points.join(' L');
+  s=shape(path,'#352817',5,'stroke-dasharray="9 11"')+shape(path,'#ffc563',2.7,'stroke-dasharray="9 11"')+circ(x,y,6,'#291b08')+circ(x,y,4.5,'#ffc151')
+ }
+ el.innerHTML=s
+}
+function refresh(){
+ if(!video)return;
+ if(scrub){
+  scrub.value=frame;fill(scrub);
+  $('#time').textContent=active==='refining'?((frame-film.start)/film.fps).toFixed(1)+' / '+(film.count/film.fps).toFixed(1)+'s':clock((frame-film.start)/film.fps)+' / '+clock(film.count/film.fps);
+  $('#play').innerHTML=icon(video.paused?'<path d="M5 2 21 12 5 22Z"/>':'<path d="M5 3h5v18H5zM14 3h5v18h-5z"/>');
+  for(const b of [$('#play'),$('#toggle')])b.setAttribute('aria-label',video.paused?'Play clip':'Pause clip');
+  const offset=active==='denoising'&&[1,2,4].includes(step)?68:0;
+  if(active==='refining'){
+   const p=extra.palette;
+   const sourceFrame=frame+(step===0?p.lead.start:p.starts[step===4?paletteView:1]);
+   $('#frame').textContent=clock(sourceFrame/film.fps)+' in video';
+  }else $('#frame').textContent='Frame '+(offset+frame);
+  if(active==='transport'&&step>=2&&variant>0)$('#rate').textContent='Orbit '+Number(data.camera[frame][0].toFixed(1))+'°';
+ }
+ drawMarks();onFrame(frame);video?.lens?.()
+}
+function seek(t){
+ frame=stamp(t);
+ if(video.readyState>=1)video.currentTime=(frame+.08)/film.fps;
+ refresh()
+}
+function playFrom(f){
+ if(!video||film.still)return;
+ started=true;seek(f);
+ const old=video;
+ old.play().catch(e=>{if(e.name!=='AbortError'&&video===old){$('#warning').hidden=false;$('#warning').textContent='Press play to start this clip.'}})
+}
+function toggle(){
+ if(!video||film.still)return;
+ if(!video.paused){video.pause();return}
+ playFrom(!started || frame>=film.end?0:frame)
+}
+function dispose(){
+ if(timer)cancelAnimationFrame(timer);
+ timer=0;
+ if(video){const prev=video;video=null;prev.pause();prev.cleanupLens?.();prev.removeAttribute('src');prev.load()}
+}
+function setFilm(at){
+ dispose();film=choose();frame=stamp(at===undefined?film.spot:at);
+ started=at!==undefined;const media=$('#media');
+ if(active==='memory'&&(step===1||step===2)){
+  media.replaceChildren();scrub=null;$('.work').dataset.narrow='false';return
+ }
+ $('.work').dataset.narrow=active==='attention'||(!!film.crop && film.crop[2]/film.crop[3]<1.45);
+ const [x,y,w,h]=film.crop||[0,0,active==='attention'?672:active==='reuse'?960:1280,active==='attention'||active==='reuse'?544:720];
+ media.innerHTML=`<figure><div class="player" style="aspect-ratio:${w}/${h}">
+  <video playsinline preload="auto" aria-label="${film.caption[0]} · ${lessons[active].example}"></video>
+  <svg class="marks" viewBox="0 0 ${w} ${h}" aria-hidden="true"></svg>
+  ${film.still?'':'<button id="toggle" aria-label="Play clip" tabindex="-1"></button>'}
+ </div>
+ ${film.still?'':`<div class="controls"><button id="play" aria-label="Play clip"></button><input type="range" id="scrub" aria-label="Video frame" min="${film.start}" max="${film.end}" value="${frame}" step="1"><span id="time"></span><button id="sound" aria-label="Mute sound" ${film.sound?'':'hidden'}></button></div>`}
+ <figcaption class="framecap"><b>${film.caption[0]}</b><span id="frame">${film.still?'Frame 84':''}</span><span id="rate">${film.caption[1]}</span></figcaption></figure>
+ <div id="warning" class="note" role="status" hidden></div>`;
+ const v=video=$('video');
+ const dims={flight:[1280,720],'cradle-draft':[444,136],'cradle-review':[444,408]};
+ if(film.url==='paint-pairs'){
+  const [pw,ph]=extra.palette.size;
+  dims[film.url]=[2*pw,4*ph]
+ }
+ const [width,height]=dims[film.url]||[w,h];
+ v.style.cssText=`left:${-100*x/w}%;top:${-100*y/h}%;width:${width*100/w}%;height:${height*100/h}%;object-fit:fill;visibility:hidden`;
+ if(active==='refining'&&step>0)v.defaultPlaybackRate=v.playbackRate=.5;
+ v.muted=!film.sound||mute;
+ const updateSound=()=>{
+  if(v!==video||!film.sound)return;
+  $('#sound').innerHTML=icon('<path d="M2 8H6L12 3V21L6 16H2Z"/>'+(v.muted?'<path d="m16 9 6 6m-6 0 6-6" stroke="currentColor" stroke-width="2"/>':'<path d="M15 8Q19 12 15 16M18 5Q25 12 18 19" fill="none" stroke="currentColor" stroke-width="2"/>'));
+  $('#sound').setAttribute('aria-label',v.muted?'Unmute sound':'Mute sound');$('#rate').textContent=v.muted?'Muted':'Sound on';
+ };
+ scrub=$('#scrub');
+ if(scrub){
+  $('#play').onclick=$('#toggle').onclick=toggle;
+  scrub.oninput=()=>{started=true;const i=+scrub.value;v.pause();seek(i)};
+  $('#sound').onclick=()=>{mute=!v.muted;v.muted=mute;updateSound()};updateSound();
+ }
+ function tick(){
+  if(v!==video)return;
+  let t=Math.max(film.start,Math.floor(v.currentTime*film.fps+.001));
+  if(t>film.end){v.pause();seek(film.end);return}
+  if(t!==frame){frame=t;refresh()}
+  if(!v.paused)timer=requestAnimationFrame(tick)
+ }
+ v.onloadedmetadata=()=>{if(v===video)seek(frame)};
+ v.onseeked=()=>{if(v===video)v.style.visibility='visible'};
+ v.onloadeddata=()=>{if(v===video&&!v.seeking&&stamp(Math.floor(v.currentTime*film.fps))===frame)v.style.visibility='visible'};
+ v.onplaying=()=>{if(v===video){v.style.visibility='visible';cancelAnimationFrame(timer);refresh();tick()}};
+ v.onpause=()=>{if(v===video){cancelAnimationFrame(timer);refresh()}};
+ v.onended=()=>{if(v===video){frame=film.end;refresh()}};
+ v.onerror=()=>{if(v===video){$('#warning').hidden=false;$('#warning').textContent='This clip could not load. Please reload the page to try again.'}};
+ v.src=typeof movie==='function'?movie(film.url):'lessons/'+film.url+'.mp4';
+ detailLens(v);
+ refresh();
+}
+let mute=false;
+// Only local, illustrative code is displayed. Keep identifiers and indentation
+// selectable as plain text, including when a different cup order is selected.
+function showProgram(){
+ const pre=$('#notes pre');
+ if(!pre)return;
+ const raw=lessons[active].steps[step][4];
+ const code=Array.isArray(raw)?raw[order]:raw;
+ pre.replaceChildren();
+ for(const [i,line] of code.split('\n').entries()){
+  if(i)pre.append('\n');
+  const span=document.createElement('span');span.className='listingLine';
+  for(const part of line.split(/(#.*|\b(?:for|if|in|None)\b|(?<![\w.])(?:\d*\.\d+|\d+)(?:e-?\d+)?\b)/g)){
+   if(!part)continue;
+   const typ=part.startsWith('#')?'comment':/^(for|if|in|None)$/.test(part)?'keyword':/^(\d|\.\d)/.test(part)?'number':'';
+   if(!typ){span.append(part);continue}
+   const token=document.createElement('span');token.className=typ;token.textContent=part;span.append(token)
+  }
+  pre.append(span)
+ }
+}
+function highlightCode(...prefixes){
+ for(const line of scope.querySelectorAll('.listingLine')){
+  line.classList.toggle('selected',prefixes.some(s=>line.textContent.trimStart().startsWith(s)))
+ }
+}
+function render(keepFocus=false){
+ const lesson=lessons[active],parts=lesson.steps;
+ const [symbol,label,title,body,code,comment]=parts[step];
+ if(active!==$('#lesson').dataset.skill){order=0;swapCount=1}
+ $('#lesson').dataset.skill=active;
+ if(!embedded)document.title=data.families[active]+' · Latent skills';
+ for(const a of scope.querySelectorAll('#families a')){
+  if(a.dataset.family===active)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ }
+ if(!embedded)$('#picker').value=active;
+ $('#question').textContent=lesson.title;
+ $('#family').textContent=embedded?stageNames[step]:data.families[active];$('#model').textContent=lesson.model;
+ $('#steps').innerHTML=parts.map(([sym,sub],i)=>`<button data-step="${i}" ${step===i?'aria-current="step"':''} aria-label="${i+1}. ${stageNames[i]} — ${sub}">${svg(sym)}<b>${sub}</b>${embedded?'':'<small>'+phases[i]+'</small>'}</button>`).join('');
+ $('#instruction').innerHTML=`${embedded?'':'<div class="kicker">'+stageNames[step]+'</div>'}<h3>${title}</h3><p>${body}</p>`;
+ $('#notes').innerHTML=code?'<details><summary>See pseudocode</summary><pre></pre><p></p></details>':'';
+ if(code){
+  showProgram();$('#notes p').textContent=comment;
+  $('#notes details').ontoggle=event=>{
+   const panel=event.currentTarget;
+   if(!embedded&&panel.open&&panel.isConnected)panel.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+  }
+ }
+ $('#count').textContent=(step+1)+' of 5';$('#back').disabled=step===0;
+ $('#next').textContent=[parts[1][1],parts[2][1],'See the result','Review',embedded?'Close example':'Next skill'][step]+(embedded&&step===4?'  ↑':'  →');
+ const source=typeof lesson.source==='string'?lesson.source:lesson.source[step]||'';
+ $('#source').innerHTML=source;$('#source').hidden=!source;
+ dunkFocus='ball';customCrop=null;
+ focusLayer=1;variant=step<3?0:active==='transport'?4:1;
+ paletteView=1;
+ targetOn=active==='planning'&&(step===2||step===4);
+ onFrame=()=>{};
+ setFilm();showTools();refresh()
+ if(keepFocus)$('#steps button[aria-current]').focus({preventScroll:true});
+ if(embedded){embedded.align(keepFocus);return}
+ if(window.scrollY>35)$('#lesson').scrollIntoView({block:'start',behavior:'instant'})
+}
+function route(){
+ let [family,id]=location.hash.slice(1).split('/');
+ if(!Object.hasOwn(lessons,family))family=names[0];
+ id=/^[1-5]$/.test(id)?Number(id)-1:0;
+ if(active===family&&step===id)return;
+ const focus=document.activeElement?.parentElement?.id==='steps';
+ active=family;step=id;render(focus)
+}
+function goStep(i){
+ if(embedded){
+  if(i===5){embedded.close();return}
+  if(i<0||i===step)return;
+  const moveFocus=scope.activeElement?.parentElement?.id==='steps';
+  step=i;render(moveFocus);return
+ }
+ if(i===5){location.hash=names[(names.indexOf(active)+1)%names.length];return}
+ if(i<0||i===step)return;
+ location.hash=active+(i===0?'':'/'+(i+1))
+}
+$('#steps').addEventListener('click',event=>{const b=event.target.closest('button');if(b)goStep(+b.dataset.step)});
+if(!embedded)$('#picker').onchange=e=>{location.hash=e.target.value};
+$('#back').onclick=()=>goStep(step-1);$('#next').onclick=()=>goStep(step+1);
+if(!embedded)window.addEventListener('hashchange',route);
+scope.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goStep(step+(e.key==='ArrowRight'?1:-1))}
+ else if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}
+});
+if(embedded){
+ active=embedded.key;step=embedded.initial;render();
+ embedded.go=goStep;
+ embedded.pause=()=>video?.pause();
+}else{
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&video)video.pause()});
+ route()
+}
+
+};

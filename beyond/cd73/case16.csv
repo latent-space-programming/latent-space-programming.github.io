@@ -1,0 +1,20 @@
+Protein,Method,State request,Candidate,Astra selected,ESMFold2 seed,TM to open 7C63 A,TM to closed 7C66 A,TM-align d0 (angstrom)
+βGlyBP,ESMFold2 shared starting prediction,,,,0,0.82142,0.94227,3.5
+βGlyBP,ESMFold2 alone,,1,,1,0.93570,0.85964,3.5
+βGlyBP,ESMFold2 alone,,2,,2,0.84609,0.94048,3.5
+βGlyBP,ESMFold2 alone,,3,,3,0.92929,0.86789,3.5
+βGlyBP,ESMFold2 alone,,4,,4,0.85223,0.92241,3.5
+βGlyBP,ESMFold2 alone,,5,,5,0.94609,0.84624,3.5
+βGlyBP,ESMFold2 alone,,6,,6,0.92224,0.86480,3.5
+βGlyBP,Astra alone,open,1,False,,0.19648,0.19098,3.5
+βGlyBP,Astra alone,open,2,True,,0.19231,0.17838,3.5
+βGlyBP,Astra alone,open,3,False,,0.17988,0.16584,3.5
+βGlyBP,Astra alone,closed,1,True,,0.21828,0.21448,3.5
+βGlyBP,Astra alone,closed,2,False,,0.21985,0.22542,3.5
+βGlyBP,Astra alone,closed,3,False,,0.20547,0.20438,3.5
+βGlyBP,Astra + ESMFold2 with LSP,open,1,False,0,0.91251,0.76044,3.5
+βGlyBP,Astra + ESMFold2 with LSP,open,2,False,0,0.91245,0.85975,3.5
+βGlyBP,Astra + ESMFold2 with LSP,open,3,True,0,0.93115,0.83353,3.5
+βGlyBP,Astra + ESMFold2 with LSP,closed,1,False,0,0.79268,0.94732,3.5
+βGlyBP,Astra + ESMFold2 with LSP,closed,2,True,0,0.84018,0.94260,3.5
+βGlyBP,Astra + ESMFold2 with LSP,closed,3,False,0,0.81953,0.94803,3.5

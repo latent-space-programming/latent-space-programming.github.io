@@ -1,0 +1,20 @@
+Protein,Method,State request,Candidate,Astra selected,ESMFold2 seed,TM to open 3TEE A,TM to closed 3VJP A,TM-align d0 (angstrom)
+FlgA,ESMFold2 shared starting prediction,,,,0,0.69395,0.66440,3.5
+FlgA,ESMFold2 alone,,1,,1,0.82398,0.64129,3.5
+FlgA,ESMFold2 alone,,2,,2,0.62321,0.84936,3.5
+FlgA,ESMFold2 alone,,3,,3,0.77989,0.64703,3.5
+FlgA,ESMFold2 alone,,4,,4,0.64717,0.70530,3.5
+FlgA,ESMFold2 alone,,5,,5,0.71661,0.67167,3.5
+FlgA,ESMFold2 alone,,6,,6,0.63506,0.71522,3.5
+FlgA,Astra alone,open,1,False,,0.18320,0.19372,3.5
+FlgA,Astra alone,open,2,True,,0.16089,0.19885,3.5
+FlgA,Astra alone,open,3,False,,0.16593,0.20118,3.5
+FlgA,Astra alone,closed,1,True,,0.15213,0.19609,3.5
+FlgA,Astra alone,closed,2,False,,0.15760,0.20057,3.5
+FlgA,Astra alone,closed,3,False,,0.17064,0.20169,3.5
+FlgA,Astra + ESMFold2 with LSP,open,1,False,0,0.68784,0.66467,3.5
+FlgA,Astra + ESMFold2 with LSP,open,2,False,0,0.80264,0.65146,3.5
+FlgA,Astra + ESMFold2 with LSP,open,3,True,0,0.79191,0.65366,3.5
+FlgA,Astra + ESMFold2 with LSP,closed,1,False,0,0.63072,0.80428,3.5
+FlgA,Astra + ESMFold2 with LSP,closed,2,True,0,0.62388,0.85271,3.5
+FlgA,Astra + ESMFold2 with LSP,closed,3,False,0,0.61341,0.75582,3.5
