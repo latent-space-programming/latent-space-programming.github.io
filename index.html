@@ -2071,23 +2071,25 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
 <details class="extra" id="cd-evaluation">
   <summary><span>Evaluation · <span id="cd-eval-name">CD73</span></span></summary>
   <div class="inside">
-    <p><strong>Read across each row.</strong> A higher TM-score means a closer match. For <strong class="cd-open">“Open”</strong>, we want a higher score against the open structure and a lower score against the closed one. For <strong class="cd-closed">“Closed”</strong>, we want the reverse.</p>
+    <p>We report TM-scores for each prediction against both experimental structures, one open and one closed.</p>
     <div class="moreStudy">
       <table class="researchTable" aria-label="TM-scores against the two experimental CD73 structures">
         <thead><tr><th scope="col">Prediction</th><th scope="col">Open reference<small><a href="https://www.rcsb.org/structure/7QGA">7QGA</a></small></th><th scope="col">Closed reference<small><a href="https://www.rcsb.org/structure/4H2I">4H2I</a></small></th></tr></thead>
         <tbody>
           <tr><th scope="row">Starting prediction<small>ESMFold2 · Seed 0</small></th><td>0.620</td><td>0.921</td></tr>
-          <tr><th scope="row" class="cd-open">Steered toward open<small>LSP · Blind selection</small></th><td class="top cd-open">0.882<small>Higher</small></td><td>0.617<small>Lower</small></td></tr>
-          <tr><th scope="row" class="cd-closed">Steered toward closed<small>LSP · Blind selection</small></th><td>0.624<small>Lower</small></td><td class="top cd-closed">0.911<small>Higher</small></td></tr>
+          <tr><th scope="row" class="cd-open">Steered toward open<small>LSP · Blind selection</small></th><td class="top cd-open">0.882</td><td>0.617</td></tr>
+          <tr><th scope="row" class="cd-closed">Steered toward closed<small>LSP · Blind selection</small></th><td>0.624</td><td class="top cd-closed">0.911</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="cd-selection">All three predictions use seed 0. Astra committed to one of three LSP predictions per state before seeing the experimental structures or scores.</p>
+    <p class="cd-selection">We used seed 0 for all three predictions. For each state, Astra chose one of three LSP predictions before seeing the experimental structures or scores.</p>
     <p data-example="cd73">The starting prediction for CD73 was closer to the closed state. Steering toward open raised the open TM-score from 0.620 to 0.882.</p>
-    <p data-example="flga" hidden>For FlgA, steering toward open raised the open TM-score from 0.694 to 0.792. Steering toward closed raised the closed TM-score from 0.664 to 0.853.</p>
+    <p data-example="flga" hidden>For FlgA, LSP raised the TM-score from 0.694 to 0.792 for the open state and from 0.664 to 0.853 for the closed state.</p>
     <p data-example="case16" hidden>The two experimental shapes of βGlyBP are similar. Steering toward open raised the open TM-score from 0.821 to 0.931.</p>
-    <p>TM-score measures shape similarity and does not establish physical stability. We used TM-align with chain A of each reference, the reference length and a fixed distance scale of 3.5 Å. A score of 1 means a perfect match.</p>
-    <p>The gap is the 3D distance in ångströms (Å) between the centers of two groups of Cα atoms. <span data-example="cd73">For CD73, we aligned residues 337–549 and show residues 27–549. The dots mark residues 36, 38, 85, 117, 118, 220 and 243 on one side and 354, 395, 417 and 500 on the other.</span><span data-example="flga" hidden>For FlgA the dots mark residues 79–83 and 174–178 in the input sequence. We show 194 shared residues, leaving a break where the reference is incomplete.</span><span data-example="case16" hidden>For βGlyBP the dots mark residues 52–56 and 282–286 in the input sequence. We show 414 shared residues.</span> <span data-example="flga case16" hidden>For display, we aligned the half of the shared residues that moved least and marked the two five-residue segments whose separation increased most between the closed and open references. These choices do not affect the scores.</span> <a id="cd-download" href="beyond/cd73/scores.csv" download="cd73-scores.csv">Download scores</a></p>
+    <p>We compute TM-scores using TM-align with a fixed distance scale of 3.5 Å. A higher score indicates greater structural similarity but does not imply physical stability.</p>
+    <p data-example="flga case16" hidden>The dots are shown for visualization only. They mark the two five-residue segments whose separation increases most between the closed and open experimental structures.</p>
+    <p data-example="cd73">For CD73, the dots mark the centers of the same two groups of residues in each structure. Their placement does not affect the TM-scores.</p>
+    <p><a id="cd-download" href="beyond/cd73/scores.csv" download="cd73-scores.csv">Download scores</a></p>
   </div>
 </details>
 
