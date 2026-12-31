@@ -30,19 +30,19 @@
   // Index 0 is the common seed-0 prediction. 1 and 2 are Astra's blind selections.
   const proteins = {
     cd73: {
-      name:'CD73', file:'ribbons.bin', csv:'scores.csv', pdb:['7QGA','4H2I'],
+      name:'CD73', file:'ribbons.bin', pdb:['7QGA','4H2I'],
       n:25592, width:84, height:91,
       scores:[[.62032,.92078],[.88236,.61674],[.62371,.91082]],
       hint:caption.textContent
     },
     flga: {
-      name:'FlgA', file:'flga.bin', csv:'flga.csv', pdb:['3TEE','3VJP'],
+      name:'FlgA', file:'flga.bin', pdb:['3TEE','3VJP'],
       n:9436, width:58.3, height:59.7, breakAfter:147,
       scores:[[.69395,.66440],[.79191,.65366],[.62388,.85271]],
       hint:'FlgA starts closer to open. For “Closed”, the upper part swings inward and the gap shrinks by almost half.'
     },
     case16: {
-      name:'βGlyBP', file:'case16.bin', csv:'case16.csv', pdb:['7C63','7C66'],
+      name:'βGlyBP', file:'case16.bin', pdb:['7C63','7C66'],
       n:20244, width:63, height:63.9,
       scores:[[.82142,.94227],[.93115,.83353],[.84018,.94260]],
       hint:'The change in βGlyBP is smaller. Choose Overlay and watch the upper left as you switch between the two experimental shapes.'
@@ -485,9 +485,6 @@
         cell.firstChild.nodeValue=protein.scores[i][j].toFixed(3);
       });
     });
-    const link=evaluation.querySelector('#cd-download');
-    link.href=asset(protein.csv);
-    link.download=proteinSlug(key)+'-scores.csv';
     panels.style.visibility='hidden';
     notice.textContent='Loading '+protein.name+'…';
     notice.hidden=false;
