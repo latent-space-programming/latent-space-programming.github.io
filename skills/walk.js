@@ -230,7 +230,7 @@ z = best`,
   source:{1:'Latent maps average the stereo channels and use the piano sample’s scale.',2:'Latent maps average the stereo channels and use the piano sample’s scale.',4:'Each waveform is normalized separately.'},
   steps:[
    ['wave','Original audio','Keep the guitarist’s timing','Listen for three strums. Each piano chord should start as the hand crosses the strings.'],
-   ['audio','Piano sample','Generate one clean chord','Astra saves the audio latents of one generated G major chord. The white line marks its onset. The clip still plays the guitar.',
+   ['audio','Piano sample','Generate one clean chord','Astra prompts MiniMax-H3 to generate a G major piano chord and saves its audio latents. The white line marks its onset. The clip still plays the guitar.',
     `take = sample_piano(G3, B3, D4)
 # Dampen the stray C sharp.
 target = filter_partials(take)
@@ -277,7 +277,7 @@ for i, j in swaps:
 
 reveal = positions[-1]`,
     'The program tracks cup identities outside the model. Each pair names two table positions. The location of cup B determines which lifts should be empty and which should reveal the ball.'],
-   ['context','Latent context','Edit only the affected moments','Astra uses the swap record to decide what each lift should reveal. It edits short spans of latents, keeping the surrounding slices as context.',
+   ['context','Latent context','Edit only the affected moments','Astra uses its swap record to determine which lifts should be empty and which should reveal the ball. It regenerates only the affected parts of the video, using the surrounding latents to keep the motion consistent.',
     [`# Order 1. Resample swap four.
 z = copy(saved_latents)
 context = z[60:97]
@@ -301,8 +301,8 @@ z[:7] = opening[:7]
 d = trial7 - trial4
 z[150:162] += d[150:162]`],
     'Ranges include the first row and stop before the last index. The surrounding rows give the sampler context for each repair. Switch orders to see the corresponding program.'],
-   ['decoder','VAE decoder','Follow all five exchanges','The orange marker shows where the ball should be after each swap.'],
-   ['review','Compare','Does the reveal match the saved order?','Compare the predicted location of cup B with the cup that reveals the ball.']
+   ['decoder','VAE decoder','','<strong>Final output:</strong> The orange marker shows where the ball should be after each swap.'],
+   ['review','Compare','The ball reappears under cup B','That’s the <strong>left cup</strong> in Order 1 and the <strong>right cup</strong> in Order 2.']
   ]}
 };
 const names=Object.keys(data.families);
@@ -1693,7 +1693,8 @@ function render(keepFocus=false){
  $('#steps').innerHTML=parts.map(([sym,sub],i)=>`<button data-step="${i}" ${step===i?'aria-current="step"':''} aria-label="${i+1}. ${stages[i]} — ${sub}">${svg(sym)}<b>${sub}</b>${embedded?'':'<small>'+labels[i]+'</small>'}</button>`).join('');
  $('.work').classList.toggle('knightFull',active==='attention'&&step===last);
  $('.work').classList.toggle('paintFull',active==='refining'&&step===4);
- $('#instruction').innerHTML=!title?'':`${embedded?'':'<div class="kicker">'+stages[step]+'</div>'}<h3>${title}</h3><p>${body}</p>`;
+ const heading=!title?'':`${embedded?'':'<div class="kicker">'+stages[step]+'</div>'}<h3>${title}</h3>`;
+ $('#instruction').innerHTML=heading+(body?`<p>${body}</p>`:'');
  $('#notes').innerHTML=code?'<details><summary>See pseudocode</summary><pre></pre><p></p></details>':'';
  if(code){
   showProgram();$('#notes p').textContent=comment;
