@@ -4,10 +4,10 @@
   // Each stage has a diagram symbol, a visible label and a short explanation.
   const skills = {
     pairs: [
-      'In ESMFold2, each pair of positions in a protein sequence has its own list of learned features.',
-      ['grid', 'Pair features', 'Each row and column corresponds to a position in the same amino acid sequence. Their intersection holds a feature vector for that pair.'],
-      ['adjust', 'Edit features', 'For the closed form of CD73, Astra edited these vectors in two layers of the folding trunk. The sequence and model weights stayed fixed.'],
-      ['frames', 'Prediction', 'ESMFold2 used the updated features to predict a 3D structure. The starting prediction already matched the closed form closely. Its TM-score went from 0.921 to 0.911 with the edit.']
+      'Astra steers ESMFold2 toward the open form of βPGM while keeping the sequence, seed and model weights fixed.',
+      ['grid', 'Pair features', 'Each row and column identifies a position in the amino acid sequence. Each cell holds 256 numbers describing that pair.'],
+      ['adjust', 'Edit features', 'Astra changed pair features in the diffusion head before ESMFold2 predicted the 3D coordinates.'],
+      ['frames', 'Prediction', 'The cap moved outward. The TM-score against the open structure rose from 0.76552 to 0.79968. Against the closed structure it fell from 0.96166 to 0.77834.']
     ],
     planning: [
       'A physical constraint, such as a change in thrust, gives the program a target for each frame.',

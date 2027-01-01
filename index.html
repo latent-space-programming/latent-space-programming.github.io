@@ -745,6 +745,9 @@ html:has(.film-dialog[open]) {overflow:hidden}
 .inside {margin-bottom:26px}
 .inside > :first-child { margin-top:6px !important }
 .scores {width:100%; border-collapse:collapse; font:400 clamp(.92rem,1.32vw,1.07rem)/1.35 var(--sans); margin:24px 0 0; font-variant-numeric:tabular-nums; color:var(--ink)}
+#ivebench {scroll-margin-top:72px}
+.scores.editing thead th {text-wrap:balance}
+.scores.editing thead small {font-size:max(.9em,.69rem)}
 .scores caption {position:absolute; clip-path:inset(50%); width:1px;height:1px;overflow:hidden}
 .scores tr {border-block:1px solid var(--rule)}
 .scores th,.scores td { padding:16px 14px; text-align:right; font-weight:500}
@@ -1048,7 +1051,6 @@ html:has(.film-dialog[open]) {overflow:hidden}
 .edits:has(.ed-baseline[aria-pressed=true]) .attempt-open,
 .study > figcaption:has(.attempt-open[hidden]) {display:none}
 #physics-cases .ed-cases {grid-template-columns:repeat(6,minmax(0,1fr))}
-.hc-catch button {white-space:nowrap}
 .hc-end-choices:not([hidden]) {
   position:relative;width:fit-content;margin:9px auto 0;
   display:flex;align-items:center;gap:4px;padding:5px 5px 8px;border-radius:16px;
@@ -1078,11 +1080,6 @@ html:has(.film-dialog[open]) {overflow:hidden}
 }
 @container (max-width:600px) {
   #physics-cases .ed-cases {grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:650px) {
-  .hc .hc-ctl:has(.hc-catch:not([hidden])) {width:100%;justify-content:space-between}
-  .hc .hc-catch:not([hidden]) {flex:1 0 100%;height:38px}
-  .hc .hc-catch button {flex:auto;padding-inline:3px;font-size:clamp(11px,3.5vw,14px)}
 }
 #physics-cases > figcaption {display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin:2px 0 0;max-width:none}
 #physics-cases .physics-open {display:inline-flex;align-items:center;gap:6px;padding:7px 0;font-size:.88rem;font-weight:550;color:var(--accent)}
@@ -1214,10 +1211,10 @@ html:has(.film-dialog[open]) {overflow:hidden}
 @media(min-width:721px) {
   .chess-board .hc-tree,.chess-board .hc-mv {height:38cqw; align-content:start}
   .chess-board .hc-tree {grid-template-rows:auto auto 1fr}
-  .chess-tree {grid-auto-rows:1fr}
+  .case-tree {grid-auto-rows:1fr}
   .chess-board .hc-tree button {align-content:center}
 }
-.chess-tree span {text-wrap:balance}
+.case-tree span {text-wrap:balance}
 .chess-board h3 {font:620 1.74cqw/1.12 var(--display); margin:0; letter-spacing:-.025em}
 .chess-position {
   aspect-ratio:1; position:relative; border:3px solid #29221c; border-radius:5px;
@@ -1227,7 +1224,7 @@ html:has(.film-dialog[open]) {overflow:hidden}
 .chess-position img[hidden] {display:none}
 .chess-moves {display:grid; grid-template-columns:auto 1fr 1fr; align-items:center; gap:.28em}
 .chess-moves span {color:var(--ink-2); padding-right:.14em; font-size:.88em; font-variant-numeric:tabular-nums}
-.chess-board :is(.hc-tree,.hc-mv) button {
+:is(.chess-board .hc-tree,.chess-board .hc-mv,.hc-catch) button {
   background:var(--panel); color:var(--ink-2); border:1px solid var(--rule); border-radius:.46em;
   font:inherit; cursor:pointer; padding:.35em .12em;
 }
@@ -1236,20 +1233,20 @@ html:has(.film-dialog[open]) {overflow:hidden}
   background:#5ce1e6; color:#15161a; border-color:#20808a;
 }
 .chess-board .chess-moves button.black[aria-current] {background:#ffb020; border-color:#a25a0a}
-.chess-tree {display:grid; gap:.68em; margin-left:.2em; padding-left:.74em; border-left:1px solid var(--ink-3)}
-.chess-board .hc-tree button {
+.case-tree {display:grid; gap:.68em; margin-left:.2em; padding-left:.74em; border-left:1px solid var(--ink-3)}
+:is(.chess-board .hc-tree,.hc-catch) button {
   padding:.63em; position:relative; display:grid; text-align:left; gap:.28em;
 }
-.chess-tree button::before {
+.case-tree button::before {
   content:""; position:absolute; right:100%; top:50%; width:calc(.74em + 1px); border-top:1px solid var(--ink-3)
 }
-.chess-tree b {font:610 1.04em/1.15 var(--display); color:var(--ink)}
-.chess-tree span, .chess-root {font-size:.89em; color:var(--ink-2); line-height:1.46}
-.chess-board .hc-tree button[aria-pressed=true] {
+.case-tree b {font:610 1.04em/1.15 var(--display); color:var(--ink)}
+.case-tree span, .chess-root {font-size:.89em; color:var(--ink-2); line-height:1.46}
+:is(.chess-board .hc-tree,.hc-catch) button[aria-pressed=true] {
   background:color-mix(in srgb,var(--accent) 8%,var(--panel)); border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)
 }
-.chess-tree button[aria-pressed=true] b {color:var(--accent)}
-.chess-board :is(.hc-tree,.hc-mv) button:hover {border-color:var(--accent)}
+.case-tree button[aria-pressed=true] b {color:var(--accent)}
+:is(.chess-board .hc-tree,.chess-board .hc-mv,.hc-catch) button:hover {border-color:var(--accent)}
 @media(max-width:720px) {
   :is(#hcStage,[data-part="hcStage"]).chess-board {aspect-ratio:auto; grid-template-columns:1fr 1fr; gap:12px 0; padding-bottom:14px}
   :is(#hcStage,[data-part="hcStage"]).chess-board video {grid-area:1/1/2/3; max-height:42svh; background:#15161a}
@@ -1281,8 +1278,37 @@ html:has(.film-dialog[open]) {overflow:hidden}
   .chess-board:not(.branches-open) .chess-toggle {width:min(100%,162px); justify-self:center}
   :is(#hcStage,[data-part="hcStage"]).chess-board.moves-closed.branches-open .hc-tree {grid-area:3/1/4/3; padding:0 3cqw}
 }
-/* Keep the alternate takes inside the picture. Only the timed prompt has a countdown. */
-.hc-stage .hc-versions:not([hidden]) {
+/* Keep the cafeteria choices beside the movie, with the entire 16:9 frame available for playback. */
+.hc-stage[data-demo=cafeteria] {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(168px,21%,250px);
+  aspect-ratio:auto; background:var(--tint);
+}
+.hc-stage[data-demo=cafeteria] > *, .hc-stage[data-demo=cafeteria]::after {grid-area:1/1/2/2}
+.hc-stage[data-demo=cafeteria]::before {content:""; grid-area:1/1; aspect-ratio:16/9; width:100%}
+.hc-stage[data-demo=cafeteria] > video {object-fit:contain; background:#000}
+.hc-stage[data-demo=cafeteria] > .hc-catch {
+  grid-area:1/2; display:grid; align-content:center; gap:1em; padding:1.3em 1em;
+  color:var(--ink); font:500 clamp(13px,1.45cqw,17px)/1.3 var(--sans);
+  box-shadow:inset 0 0 0 1px var(--tint-rule); border-radius:0 14px 14px 0;
+  position:relative; cursor:default;
+}
+.hc-catch-heading {font:620 1.35em/1.12 var(--display); letter-spacing:-.025em}
+.hc-catch button:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+.hc-catch.timed::after {
+  content:""; position:absolute; inset:auto 1em 6px; height:2px; background:var(--accent);
+  transform-origin:left; animation:choice-time var(--choice-time) linear forwards;
+}
+@media (prefers-reduced-motion:reduce) {.hc-catch.timed::after {animation:none}}
+@media (max-width:720px) {
+  .hc-stage[data-demo=cafeteria] {grid-template-columns:100%}
+  .hc-stage[data-demo=cafeteria] > .hc-catch {grid-area:2/1; padding:10px 7px; border-radius:0 0 14px 14px}
+  .hc-catch-heading, .hc-catch .case-tree button::before, .hc-catch .case-tree span {display:none}
+  .hc-catch .case-tree {grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0; padding:0; border:0}
+  .hc-catch .case-tree button {min-height:44px; text-align:center; align-content:center; padding:.4em .12em; font-size:clamp(12px,3.55cqw,15px)}
+  .hc-catch.timed::after {bottom:3px}
+}
+/* The wet lab uses a compact selector in the playback bar. */
+.hc-stage > .hc-versions:not([hidden]) {
   position:absolute; z-index:4; top:4px; left:50%; transform:translateX(-50%);
   width:max-content; max-width:calc(100% - 12px); margin:0; padding:3px; gap:0;
   background:rgba(17,18,22,.94); box-shadow:inset 0 0 0 1px #ffffff38,0 3px 15px #0003;
@@ -1301,14 +1327,15 @@ html:has(.film-dialog[open]) {overflow:hidden}
   display:flex; align-items:center; gap:6px; padding:0 5px; flex:none; height:24px; border:0; border-radius:6px;
   color:white; background:none; cursor:pointer; font:550 .75rem/1 var(--sans);
 }
-.hc-version-toggle::after {content:""; width:5px; height:5px; transform:translateY(1px) rotate(-45deg); border:solid currentColor; border-width:1.5px 1.5px 0 0}
+.hc-version-toggle::after {content:""; width:5px; height:5px; transform:rotate(-135deg); border:solid currentColor; border-width:1.5px 1.5px 0 0}
+.hc-version-toggle[aria-expanded=true]::after {transform:rotate(45deg)}
 .hc-version-toggle:is(:hover,:focus-visible,[aria-expanded=true]) {background:#ffffff26}
 .hc.hc-seek .hc-version-toggle {pointer-events:auto}
 @container (max-width:940px) {
-  .hc-stage[data-demo=robot] .hc-versions:not([hidden]) {top:19%}
+  .hc-stage[data-demo=robot] > .hc-versions:not([hidden]) {top:19%}
 }
 @container (max-width:580px) {
-  .hc-stage:is([data-demo=robot],[data-demo=cafeteria]) .hc-versions:not([hidden]) {
+  .hc-stage[data-demo=robot] > .hc-versions:not([hidden]) {
     top:0; width:100%; max-width:none; min-height:10.2cqw; justify-content:center;
     border-radius:12px 12px 0 0; background:#191a1e; box-shadow:none;
   }
@@ -1316,6 +1343,25 @@ html:has(.film-dialog[open]) {overflow:hidden}
   .hc-versions button {flex:1 1 auto; min-height:clamp(26px,8.8cqw,38px); padding:.4em .7em}
   .hc-versions button::before {display:none}
   .hc-stage .hc-scrub:has(.hc-version-toggle:not([hidden])) {gap:4px; padding-inline:8px}
+}
+.hc-scrub .hc-versions:not([hidden]) {
+  flex:none; margin:0; padding:0; background:none; box-shadow:none; pointer-events:auto;
+}
+.hc-scrub .hc-versions button {
+  min-height:28px; padding:.25em .75em; border-radius:6px; font-size:13px; background:#17181be6;
+  box-shadow:inset 0 0 0 1px #ffffff45;
+}
+.hc-scrub .hc-versions button::before {display:none}
+.hc-scrub .hc-versions button:is(:hover,:focus-visible) {background:#37383d; box-shadow:inset 0 0 0 1px var(--amber)}
+@container (max-width:700px) {
+  .hc-stage .hc-scrub:has(> .hc-versions) > :not(.hc-versions,.hc-version-toggle) {display:none}
+  .hc-scrub .hc-versions:not([hidden]) {flex:1; min-width:0}
+  .hc-scrub .hc-versions > div:not([hidden]) {width:100%}
+  .hc-scrub .hc-versions button {flex:1; min-width:0; font-size:clamp(11px,3.15cqw,13px); padding:.15em .35em}
+  .hc-scrub .hc-version-toggle[aria-expanded=true] {width:30px; height:28px; justify-content:center; font-size:0}
+  .hc-version-toggle[aria-expanded=true]::after {
+    content:"×"; font:20px/1 var(--sans); border:0; width:auto; height:auto; transform:none;
+  }
 }
 @media(max-width:1100px) {
   .hc-stage[data-demo=robot] .hc-version-toggle {pointer-events:auto}
@@ -1478,6 +1524,28 @@ html:has(.film-dialog[open]) {overflow:hidden}
 <link rel="stylesheet" href="beyond/article.css?v=5f28229119">
 <link rel="stylesheet" href="beyond/cd73/structure.css?v=b38cb26e42">
 <style id="article-hierarchy">
+#citation { padding:0; max-width:900px; margin-top:clamp(44px,6vw,72px); scroll-margin-top:72px }
+#citation h3 { margin:0 0 16px }
+#citation p { font:400 1.04rem/1.55 var(--sans); margin:0 0 10px }
+#citation .citation-box + p { margin-top:28px }
+.citation-box { position:relative; padding:16px 108px 16px 20px; border:1px solid var(--rule); border-radius:9px;
+  color:var(--ink); background:color-mix(in srgb,var(--sunk) 68%,var(--bg)); overflow-wrap:anywhere;
+  font:400 1rem/1.65 var(--sans) }
+#citation-bibtex { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font:400 .91rem/1.7 var(--mono) }
+.citation-box button { position:absolute; top:10px; right:10px; min-width:70px; min-height:34px;
+  padding:6px 11px; font:500 .88rem/1.25 var(--sans); border-radius:6px;
+  color:var(--ink-2); background:var(--panel); border:1px solid var(--rule); cursor:pointer }
+.citation-box button:is(:hover,:focus-visible) { border-color:currentColor; color:var(--accent) }
+#citation-status { display:block; color:var(--ink-2); font:.88rem/1.5 var(--sans) }
+#citation-status:not(:empty) { margin-top:8px }
+@media (max-width:680px) {
+  #citation p { padding-right:82px; font-size:.96rem }
+  #citation .citation-box + p { margin-top:32px }
+  .citation-box { padding:14px; font-size:.94rem }
+  .citation-box button { top:-46px; right:0; min-height:38px }
+  #citation-bibtex { font-size:.81rem; line-height:1.6; white-space:pre-line }
+}
+
 /* Subsection numbers match the contents and the compact mobile header. */
 .toc a.sub { padding:4px 0 6px 26px; gap:9px; font-size:.8rem }
 .toc a.sub .subnumber { font-size:.68rem; font-variant-numeric:tabular-nums }
@@ -1592,6 +1660,10 @@ html:has(.film-dialog[open]) {overflow:hidden}
         <div class="hc-pair" id="hcPair" hidden><span class="l"></span><span class="r"></span></div>
         <figure class="hc-inset" id="hcInset" hidden><img alt=""><figcaption></figcaption></figure>
         <div class="hc-hot" id="hcHot"></div>
+        <div class="hc-catch" id="hcCatch" role="group" aria-label="Spider-Man versions" hidden>
+          <div class="hc-catch-heading">Versions</div>
+          <div class="case-tree"></div>
+        </div>
         <div class="hc-tree" id="hcTree" role="group" aria-label="Chess branches" hidden></div>
         <div class="hc-mv" id="hcMv" role="group" aria-label="Requested chess moves" hidden>
           <button type="button" class="chess-toggle" aria-expanded="true" aria-controls="hcMoveList">Moves<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1622,7 +1694,6 @@ html:has(.film-dialog[open]) {overflow:hidden}
         <p class="hc-note" aria-live="polite" id="hcNote"></p>
         <div class="hc-ctl">
           <div class="hc-seg" id="hcRobot" role="group" aria-label="Wet lab task" hidden></div>
-          <div class="hc-seg hc-catch" id="hcCatch" role="group" aria-label="Choose a cafeteria edit" hidden></div>
           <div class="hc-seg" id="hcCooking" role="group" aria-label="Cooking scenario" hidden></div>
           <button type="button" class="pill" id="hcBranches" aria-controls="hcTree" aria-pressed="false" hidden>Branches</button>
           <button class="pill pill-open" id="hcSh" type="button" aria-controls="hcSheet" aria-haspopup="dialog" aria-expanded="false" hidden></button>
@@ -1639,7 +1710,7 @@ html:has(.film-dialog[open]) {overflow:hidden}
         </div></div>
       </div>
       <div class="hc-rail" id="hcRail" role="group" aria-label="Examples"></div>
-      <script type="application/json" id="heroData">[{"id":"quidditch","chip":"Quidditch","tag":"Controlled flight","title":"First-person Quidditch flight with Harry Potter","model":"MiniMax-H3","src":"media/quidditch-flight.mp4?v=28f5dd3b21","sound":true,"poster":"media/intro-quidditch.jpg?v=6cac4700f4","thumb":"media/intro-quidditch_t.jpg?v=eabbbc548a","bare":true,"note":"Generated from 28 movie frames. Not real time. Image and audio references from Harry Potter and the Philosopher’s Stone.","seq":{"below":true,"steps":[{"t":0,"n":"Takeoff"},{"t":8.5,"n":"Turn"},{"t":16.5,"n":"Catch"},{"t":22.75,"n":"Weave"}]}},{"id":"scene","tag":"Interactive scene from 16 photos","title":"A walk through the entrance to Carnegie Mellon’s SCS building","model":"MiniMax-H3","sheet":{"label":"Input photos","cap":"16 phone photos of the entrance to Carnegie Mellon’s SCS building","photos":[{"f":"media/scene_p01.jpg","t":"media/scene_p01_t.jpg"},{"f":"media/scene_p02.jpg","t":"media/scene_p02_t.jpg"},{"f":"media/scene_p03.jpg","t":"media/scene_p03_t.jpg"},{"f":"media/scene_p04.jpg","t":"media/scene_p04_t.jpg"},{"f":"media/scene_p05.jpg","t":"media/scene_p05_t.jpg"},{"f":"media/scene_p06.jpg","t":"media/scene_p06_t.jpg"},{"f":"media/scene_p07.jpg","t":"media/scene_p07_t.jpg"},{"f":"media/scene_p08.jpg","t":"media/scene_p08_t.jpg"},{"f":"media/scene_p09.jpg","t":"media/scene_p09_t.jpg"},{"f":"media/scene_p10.jpg","t":"media/scene_p10_t.jpg"},{"f":"media/scene_p11.jpg","t":"media/scene_p11_t.jpg"},{"f":"media/scene_p12.jpg","t":"media/scene_p12_t.jpg"},{"f":"media/scene_p13.jpg","t":"media/scene_p13_t.jpg"},{"f":"media/scene_p14.jpg","t":"media/scene_p14_t.jpg"},{"f":"media/scene_p15.jpg","t":"media/scene_p15_t.jpg"},{"f":"media/scene_p16.jpg","t":"media/scene_p16_t.jpg"}]},"chip":"CMU SCS walk","src":"media/scs-walk-1x.mp4?v=f41fb4ae29","poster":"media/intro-scene.jpg?v=9444e12a40","thumb":"media/intro-scene_t.jpg?v=c68e6bfc8b","bare":true,"note":"Generated from 16 photos. Not real time.","sound":true},{"id":"voice","tag":"Audio","title":"Voice transfer through latent editing","model":"MiniMax-H3","sound":true,"credit":{"href":"https://www.youtube.com/watch?v=jvqFAi7vkBc&t=5618s","text":"Lex Fridman Podcast #419"},"chip":"Voice swap","src":"media/interactive-voice.mp4","poster":"media/sound_voice.jpg","thumb":"media/sound_voice_t.jpg","bare":true,"note":"Switch between Sam Altman and a synthetic Elon Musk voice, or drag the spectrogram.","spec":{"strip":[0.03359375,0.96640625,0.8027777777777778,0.9402777777777778],"label":[0.03359375,0.325,0.7333333333333333,0.7847222222222222],"half":8.375,"ends":[0.240625,0.32265625],"names":["Sam Altman","Elon Musk (synthetic)"],"switchAt":5.25},"veil":{"keep":[0.03359375,0.96640625,0.8027777777777778,0.9402777777777778],"label":[0.03359375,0.325,0.7333333333333333,0.7847222222222222],"half":8.375,"names":["Sam Altman","Elon Musk (synthetic)"]}},{"id":"chess","chip":"Chess","tag":"Precise generation","model":"MiniMax-H3","title":"Interactive chess","bare":true,"fit":true,"poster":"chess/v15-white.jpg","thumb":"chess/v15-thumb.jpg","note":"Select a move or branch to play it.","lines":[{"name":"White checkmates","notation":"3. Ne5 f6 4. e3 g5 5. Qh5#","moves":[{"move":"d4","start":70,"land":104,"fromSquare":"d2","toSquare":"d4"},{"move":"d5","start":120,"land":150,"fromSquare":"d7","toSquare":"d5"},{"move":"Nf3","start":158,"land":188,"fromSquare":"g1","toSquare":"f3"},{"move":"Nc6","start":200,"land":228,"fromSquare":"b8","toSquare":"c6"},{"move":"Ne5","start":347,"land":375,"fromSquare":"f3","toSquare":"e5"},{"move":"f6","start":392,"land":420,"fromSquare":"f7","toSquare":"f6"},{"move":"e3","start":433,"land":462,"fromSquare":"e2","toSquare":"e3"},{"move":"g5","start":479,"land":506,"fromSquare":"g7","toSquare":"g5"},{"move":"Qh5#","start":511,"land":554,"fromSquare":"d1","toSquare":"h5"}],"board":"chess/white.webp","src":"chess/v15-white.mp4"},{"name":"Knight exchange","notation":"3. Ne5 Nxe5 4. dxe5","moves":[{"move":"d4","start":70,"land":104,"fromSquare":"d2","toSquare":"d4"},{"move":"d5","start":120,"land":150,"fromSquare":"d7","toSquare":"d5"},{"move":"Nf3","start":158,"land":188,"fromSquare":"g1","toSquare":"f3"},{"move":"Nc6","start":200,"land":228,"fromSquare":"b8","toSquare":"c6"},{"move":"Ne5","start":345,"land":377,"fromSquare":"f3","toSquare":"e5"},{"move":"Nxe5","start":385,"land":483,"fromSquare":"c6","toSquare":"e5"},{"move":"dxe5","start":503,"land":589,"fromSquare":"d4","toSquare":"e5"}],"board":"chess/trade.webp","src":"chess/v15-trade.mp4?v=98c88da276"},{"name":"Black checkmates","notation":"3. g4 Bf5 4. Nfd2 e6 5. f3 Qh4#","moves":[{"move":"d4","start":70,"land":104,"fromSquare":"d2","toSquare":"d4"},{"move":"d5","start":120,"land":150,"fromSquare":"d7","toSquare":"d5"},{"move":"Nf3","start":158,"land":188,"fromSquare":"g1","toSquare":"f3"},{"move":"Nc6","start":200,"land":228,"fromSquare":"b8","toSquare":"c6"},{"move":"g4","start":351,"land":374,"fromSquare":"g2","toSquare":"g4"},{"move":"Bf5","start":390,"land":426,"fromSquare":"c8","toSquare":"f5"},{"move":"Nfd2","start":438,"land":469,"fromSquare":"f3","toSquare":"d2"},{"move":"e6","start":481,"land":506,"fromSquare":"e7","toSquare":"e6"},{"move":"f3","start":526,"land":548,"fromSquare":"f2","toSquare":"f3"},{"move":"Qh4#","start":569,"land":603,"fromSquare":"d8","toSquare":"h4"}],"board":"chess/black.webp","src":"chess/v15-black.mp4"}]},{"id":"egocentric","chip":"Egocentric","tag":"Egocentric data augmentation","title":"Egocentric data augmentation with a tea packet, a cup and a kettle","model":"MiniMax-H3","src":"media/egocentric-tea.mp4","poster":"media/intro-egocentric.jpg","thumb":"media/intro-egocentric_t.jpg","bare":true,"note":"After the rewind, the edit changes where the torn strip lands, guides the cup along a drawn path and adds a kettle.","credit":{"text":"RoboX Technologies, RoboX-EgoTask","href":"https://huggingface.co/datasets/RoboXTechnologies/RoboX-EgoTask","license":{"text":"CC BY-NC 4.0","href":"https://creativecommons.org/licenses/by-nc/4.0/"}}},{"id":"protein","chip":"Protein folding","tag":"Protein folding","title":"Steering FlgA toward open and closed conformations","model":"ESMFold2","src":"media/science/protein-light.mp4","poster":"media/science/protein-light.jpg","dark":{"src":"media/science/protein-dark.mp4","poster":"media/science/protein-dark.jpg"},"thumb":"media/science/protein-thumb.jpg","bare":true,"note":"Astra steers ESMFold2 toward the open or closed form of FlgA.","article":{"href":"#protein-folding","text":"Explore in 3D ↗"}},{"id":"robot","chip":"Robot data","tag":"Robot data augmentation","title":"Real recording. The robot adds yellow liquid to both test tubes.","model":"MiniMax-H3","src":"media/robot-recording-v127.mp4","poster":"media/robot-recording-v126.jpg","thumb":"media/robot-colors-v124_t.jpg","bare":true,"note":"","choice":"Real recording","task":"recording","cases":[{"task":"recording","choice":"Real recording","detail":"","title":"Real recording. The robot adds yellow liquid to both test tubes.","src":"media/robot-recording-v127.mp4","poster":"media/robot-recording-v126.jpg"},{"choice":"Yellow left","task":"colors","title":"Add black liquid to the right tube and yellow liquid to the left tube.","src":"media/robot-colors-v127.mp4","poster":"media/robot-task-v127.jpg","detail":"Black right"},{"choice":"Black in both","task":"unequal","title":"Add black liquid to both tubes, with more in the right tube than the left.","src":"media/robot-unequal-v127.mp4","poster":"media/robot-task-v127.jpg","detail":"More in right tube"},{"choice":"Black in both","task":"equal","title":"Split the black liquid equally between the left and right tubes.","src":"media/robot-equal-v127.mp4","poster":"media/robot-task-v127.jpg","detail":"Equal amounts"}],"detail":""},{"id":"cells","chip":"Cell staining","tag":"3D virtual staining","title":"Recovering the edge of a cell nucleus with CELL-Diff3D","model":"CELL-Diff3D","src":"media/science/cells-light.mp4?v=mae1","poster":"media/science/cells-light.jpg","dark":{"src":"media/science/cells-dark.mp4?v=mae1","poster":"media/science/cells-dark.jpg"},"thumb":"media/science/cells-thumb.jpg","bare":true,"note":"Brighter areas on the error maps show larger differences from the measured stain.","article":{"href":"#microscopy","text":"Explore the slices ↗"}},{"id":"starship","chip":"Starship","tag":"Physics-grounded simulation of real scenes","title":"What if Starship’s thrust tilted 20° to the right?","model":"MiniMax-H3","src":"media/starship-v11.mp4?v=path29b","poster":"media/starship-v12.jpg","thumb":"media/starship-v12_t.jpg","srcOff":"media/starship-v11-plain.mp4?v=path29b","ovLabel":"Free-body diagram","ovDefault":true,"credit":{"href":"https://www.youtube.com/watch?v=P7eUaBz4qrg","text":"CobraEmergency"},"seq":{"steps":[{"n":"Original","t":0},{"n":"Baseline","t":8.5},{"n":"Ours","t":22.833333333333332}],"below":true},"tc":[[0,0],[8.499,8.499],[8.5,0],[10.75,0],[22.83233333333333,12.082333333333334],[22.833333333333332,0],[24.583333333333332,0],[33.083333333333336,8.5]],"ct":[[0,24.583333333333332],[8.48,33.06333333333333],[12.083333333333334,33.06333333333333]],"side":{"src":"media/starship-v12-pair.mp4","poster":"media/starship-v12-pair.jpg","srcOff":null,"seq":null,"pair":["Original","Ours"],"tc":[[0,0],[8.5,8.5]],"ct":[[0,0],[8.42,8.42]],"note":"The same 8.5 seconds of flight, synchronized frame by frame. The edit changes the path and keeps the recorded orientation.","flight":[[-1.00568,19.5278,392.32,31.57,366.48,-15.82,413.57,70.64,17.01],[-1.15394,19.80356,393.0,33.58,367.48,-13.53,414.19,72.82,17.06],[-1.36544,20.202,393.67,35.57,368.49,-11.28,414.77,74.95,17.1],[-1.61042,20.67603,394.34,37.54,369.51,-9.07,415.3,77.03,17.15],[-1.88789,21.2147,395.0,39.49,370.54,-6.91,415.8,79.08,17.19],[-2.17434,21.77357,395.66,41.42,371.56,-4.79,416.26,81.09,17.24],[-2.4568,22.32636,396.3,43.33,372.59,-2.72,416.7,83.06,17.29],[-2.7259,22.86838,396.95,45.21,373.61,-0.69,417.1,84.99,17.33],[-2.97541,23.36515,397.58,47.06,374.61,1.29,417.49,86.88,17.38],[-3.2185,23.84423,398.2,48.88,375.6,3.24,417.86,88.74,17.43],[-3.44148,24.29004,398.8,50.67,376.57,5.17,418.21,90.52,17.48],[-3.61257,24.63671,399.4,52.43,377.53,7.1,418.53,92.23,17.52],[-3.73242,24.91835,399.98,54.16,378.48,9.04,418.83,93.84,17.56],[-3.79172,25.12331,400.54,55.85,379.42,10.97,419.1,95.38,17.61],[-3.79507,25.26321,401.09,57.5,380.34,12.84,419.35,96.9,17.65],[-3.75334,25.34403,401.63,59.12,381.24,14.6,419.59,98.44,17.69],[-3.67482,25.37224,402.15,60.7,382.12,16.24,419.82,100.02,17.74],[-3.55193,25.354,402.66,62.24,382.99,17.77,420.03,101.62,17.78],[-3.36626,25.27844,403.15,63.75,383.87,19.21,420.2,103.22,17.83],[-3.12008,25.15864,403.62,65.21,384.74,20.59,420.35,104.8,17.88],[-2.80805,24.97147,404.09,66.64,385.59,21.92,420.48,106.36,17.92],[-2.46786,24.73607,404.54,68.02,386.43,23.2,420.61,107.88,17.97],[-2.10146,24.4618,404.98,69.37,387.23,24.44,420.74,109.36,18.01],[-1.71366,24.14944,405.41,70.69,388.01,25.64,420.88,110.8,18.05],[-1.2728,23.83186,405.83,71.96,388.75,26.8,421.03,112.2,18.09],[-0.80213,23.4956,406.24,73.2,389.46,27.92,421.19,113.57,18.13],[-0.32089,23.15599,406.65,74.4,390.15,28.99,421.35,114.91,18.17],[0.14286,22.84947,407.06,75.57,390.84,30.02,421.51,116.22,18.2],[0.572,22.53322,407.46,76.7,391.52,31.01,421.67,117.5,18.24],[0.94484,22.19433,407.86,77.8,392.21,31.96,421.83,118.75,18.27],[1.26723,21.84221,408.27,78.87,392.91,32.89,421.98,119.95,18.31],[1.59438,21.49039,408.67,79.9,393.62,33.81,422.12,121.11,18.34],[1.88378,21.12421,409.08,80.9,394.33,34.7,422.26,122.22,18.37],[2.13061,20.72325,409.5,81.87,395.06,35.56,422.41,123.3,18.41],[2.32045,20.33018,409.92,82.82,395.79,36.39,422.55,124.36,18.44],[2.47767,19.95789,410.34,83.73,396.52,37.18,422.71,125.38,18.47],[2.6001,19.58356,410.78,84.61,397.26,37.95,422.87,126.39,18.5],[2.71601,19.18448,411.22,85.47,398.01,38.69,423.04,127.36,18.53],[2.82749,18.74218,411.67,86.3,398.76,39.41,423.22,128.31,18.56],[2.93917,18.28662,412.13,87.11,399.53,40.11,423.4,129.21,18.58],[3.03178,17.75563,412.59,87.89,400.3,40.8,423.6,130.09,18.61],[3.0973,17.17948,413.07,88.66,401.08,41.47,423.81,130.95,18.64],[3.12679,16.55862,413.55,89.4,401.86,42.1,424.03,131.79,18.66],[3.14306,15.91876,414.05,90.12,402.65,42.72,424.26,132.61,18.69],[3.15066,15.26771,414.56,90.83,403.46,43.33,424.51,133.41,18.71],[3.17337,14.67829,415.08,91.52,404.28,43.96,424.75,134.16,18.74],[3.1855,14.1205,415.6,92.19,405.13,44.65,425.0,134.82,18.76],[3.16383,13.51951,416.14,92.86,406.0,45.42,425.23,135.39,18.79],[3.14013,12.89671,416.69,93.51,406.9,46.24,425.47,135.88,18.81],[3.1371,12.32802,417.26,94.16,407.8,47.06,425.73,136.35,18.83],[3.12137,11.7508,417.83,94.8,408.69,47.82,426.01,136.87,18.85],[3.1202,11.24784,418.41,95.44,409.56,48.48,426.34,137.48,18.88],[3.07937,10.70918,419.01,96.07,410.41,49.06,426.72,138.16,18.9],[3.07055,10.27872,419.62,96.7,411.22,49.6,427.14,138.87,18.92],[3.08199,9.91626,420.24,97.33,412.02,50.18,427.6,139.55,18.94],[3.08902,9.5852,420.87,97.96,412.8,50.81,428.1,140.18,18.95],[3.09053,9.28927,421.52,98.59,413.56,51.44,428.64,140.8,18.97],[3.10032,9.0223,422.18,99.22,414.33,52.06,429.2,141.45,18.99],[3.09763,8.76507,422.85,99.86,415.14,52.71,429.75,142.08,19.0],[3.09304,8.53349,423.53,100.5,416.02,53.42,430.25,142.64,19.02],[3.09575,8.34489,424.22,101.15,417.0,54.22,430.68,143.14,19.04],[3.11744,8.19907,424.93,101.8,418.07,55.06,431.07,143.6,19.07],[3.1562,8.09243,425.65,102.45,419.19,55.87,431.43,144.1,19.09],[3.19676,8.01175,426.39,103.11,420.33,56.63,431.79,144.66,19.12],[3.22738,7.91127,427.13,103.78,421.47,57.35,432.19,145.28,19.14],[3.29796,7.90282,427.89,104.46,422.59,58.03,432.64,145.95,19.17],[3.37288,7.90018,428.67,105.14,423.68,58.68,433.12,146.66,19.19],[3.46254,7.93743,429.46,105.83,424.76,59.29,433.65,147.42,19.22],[3.57526,8.02203,430.26,106.52,425.84,59.86,434.22,148.24,19.24],[3.69135,8.09917,431.08,107.23,426.91,60.38,434.81,149.11,19.26],[3.81078,8.16516,431.91,107.93,428.0,60.91,435.41,149.99,19.28],[3.92702,8.22453,432.76,108.65,429.12,61.53,436.02,150.8,19.31],[4.04867,8.29253,433.63,109.37,430.28,62.29,436.62,151.48,19.33],[4.16363,8.33457,434.51,110.09,431.49,63.14,437.22,152.07,19.36],[4.28793,8.3522,435.41,110.82,432.74,64.01,437.8,152.67,19.38],[4.4111,8.38115,436.33,111.56,434.04,64.81,438.38,153.34,19.41],[4.5539,8.44237,437.27,112.3,435.37,65.55,438.97,154.09,19.43],[4.70666,8.51185,438.22,113.05,436.73,66.22,439.56,154.9,19.46],[4.86844,8.65021,439.2,113.8,438.11,66.84,440.17,155.78,19.49],[5.05236,8.85648,440.19,114.56,439.5,67.4,440.82,156.73,19.51],[5.20775,8.98429,441.21,115.32,440.87,67.9,441.52,157.74,19.54],[5.35266,9.0993,442.25,116.09,442.2,68.39,442.28,158.77,19.56],[5.50985,9.25571,443.31,116.85,443.5,68.92,443.13,159.77,19.59],[5.66667,9.4535,444.39,117.62,444.75,69.54,444.06,160.69,19.61],[5.82151,9.63086,445.49,118.4,445.96,70.25,445.07,161.52,19.63],[5.95632,9.77511,446.62,119.17,447.13,71.03,446.16,162.29,19.65],[6.07921,9.90389,447.77,119.95,448.28,71.83,447.32,163.03,19.67],[6.19434,10.03451,448.95,120.73,449.42,72.64,448.53,163.78,19.69],[6.3084,10.211,450.15,121.5,450.56,73.45,449.78,164.52,19.7],[6.41371,10.35053,451.38,122.28,451.71,74.29,451.08,165.24,19.72],[6.53265,10.54337,452.63,123.06,452.88,75.15,452.4,165.93,19.74],[6.62187,10.70124,453.91,123.84,454.08,76.01,453.75,166.62,19.75],[6.69213,10.83872,455.21,124.61,455.32,76.83,455.12,167.35,19.77],[6.76526,10.9619,456.55,125.38,456.6,77.58,456.5,168.14,19.79],[6.81956,11.067,457.91,126.15,457.93,78.28,457.89,168.98,19.81],[6.8439,11.1328,459.29,126.92,459.31,78.96,459.28,169.82,19.83],[6.89022,11.25727,460.71,127.68,460.72,79.66,460.69,170.65,19.85],[6.91997,11.34305,462.15,128.44,462.18,80.38,462.12,171.45,19.87],[6.88858,11.30789,463.62,129.2,463.68,81.1,463.57,172.23,19.89],[6.87381,11.30693,465.12,129.95,465.21,81.83,465.03,173.01,19.91],[6.84358,11.25303,466.64,130.7,466.78,82.54,466.52,173.79,19.93],[6.82858,11.24781,468.19,131.45,468.37,83.25,468.04,174.57,19.95],[6.82177,11.246,469.77,132.19,469.99,83.95,469.58,175.35,19.97],[6.81979,11.26084,471.38,132.93,471.64,84.64,471.15,176.13,19.99],[6.82385,11.28972,473.02,133.67,473.31,85.33,472.75,176.91,20.01],[6.86628,11.37885,474.68,134.4,475.02,86.0,474.38,177.7,20.03],[6.89248,11.43386,476.37,135.13,476.74,86.66,476.04,178.49,20.05],[6.90159,11.4529,478.09,135.85,478.5,87.32,477.72,179.28,20.07],[6.90464,11.44408,479.84,136.57,480.27,87.97,479.44,180.05,20.1],[6.89602,11.39417,481.61,137.28,482.07,88.64,481.2,180.81,20.12],[6.92751,11.41158,483.41,137.99,483.88,89.31,482.99,181.56,20.14],[6.89282,11.31584,485.24,138.7,485.72,89.98,484.82,182.3,20.16],[6.87094,11.23798,487.1,139.4,487.57,90.65,486.68,183.03,20.18],[6.86629,11.19279,488.99,140.1,489.44,91.31,488.58,183.77,20.2],[6.83997,11.13442,490.9,140.8,491.34,91.96,490.51,184.51,20.22],[6.80415,11.06843,492.85,141.49,493.25,92.59,492.48,185.26,20.24],[6.79859,11.05401,494.82,142.18,495.19,93.2,494.48,186.02,20.26],[6.79333,11.03907,496.82,142.86,497.16,93.8,496.51,186.78,20.28],[6.78181,11.00523,498.84,143.55,499.14,94.41,498.57,187.54,20.3],[6.71902,10.92095,500.9,144.22,501.15,95.02,500.67,188.27,20.32],[6.71167,10.90538,502.98,144.9,503.17,95.65,502.81,189.0,20.34],[6.69627,10.84063,505.09,145.58,505.22,96.29,504.98,189.7,20.36],[6.63176,10.66736,507.23,146.25,507.28,96.96,507.18,190.38,20.38],[6.54085,10.43594,509.4,146.92,509.36,97.67,509.43,191.0,20.4],[6.44162,10.23914,511.59,147.58,511.47,98.46,511.7,191.54,20.42],[6.38735,10.10947,513.81,148.25,513.59,99.34,514.01,192.0,20.44],[6.37872,9.97914,516.06,148.92,515.74,100.26,516.35,192.42,20.46],[6.38595,9.84832,518.34,149.59,517.9,101.12,518.73,192.89,20.48],[6.36833,9.71851,520.64,150.26,520.09,101.82,521.14,193.54,20.5],[6.38048,9.62563,522.97,150.92,522.3,102.31,523.58,194.37,20.52],[6.38271,9.50364,525.33,151.6,524.53,102.66,526.05,195.36,20.53],[6.42806,9.43408,527.72,152.27,526.79,102.97,528.56,196.38,20.55],[6.47537,9.35443,530.14,152.94,529.07,103.36,531.09,197.33,20.57],[6.52071,9.30599,532.58,153.62,531.39,103.89,533.65,198.15,20.59],[6.52934,9.22405,535.06,154.3,533.75,104.53,536.23,198.87,20.61],[6.55265,9.14931,537.56,154.98,536.13,105.24,538.83,199.52,20.63],[6.6305,9.16713,540.09,155.67,538.56,106.0,541.46,200.13,20.65],[6.67458,9.18953,542.65,156.36,541.01,106.79,544.12,200.72,20.67],[6.7223,9.27375,545.24,157.05,543.49,107.58,546.81,201.31,20.69],[6.76784,9.36363,547.86,157.74,545.99,108.34,549.53,201.94,20.71],[6.78564,9.47214,550.51,158.44,548.52,109.03,552.3,202.64,20.73],[6.83452,9.61541,553.19,159.14,551.05,109.62,555.11,203.44,20.75],[6.83814,9.77335,555.91,159.84,553.6,110.13,557.97,204.33,20.77],[6.81833,9.943,558.65,160.54,556.16,110.58,560.88,205.27,20.79],[6.77967,10.11645,561.42,161.24,558.73,110.97,563.83,206.27,20.81],[6.71445,10.29643,564.22,161.95,561.31,111.33,566.83,207.31,20.83],[6.64328,10.48512,567.05,162.65,563.9,111.71,569.88,208.33,20.84],[6.60299,10.68659,569.91,163.35,566.51,112.15,572.97,209.27,20.86],[6.53055,10.8429,572.8,164.05,569.14,112.69,576.09,210.12,20.87],[6.43294,10.96019,575.72,164.74,571.8,113.3,579.25,210.91,20.89],[6.34268,11.06399,578.67,165.43,574.47,113.91,582.44,211.67,20.9],[6.2343,11.09188,581.64,166.12,577.16,114.52,585.67,212.44,20.91],[6.11705,11.06694,584.65,166.81,579.87,115.11,588.93,213.22,20.93],[6.02818,11.04675,587.67,167.49,582.6,115.67,592.23,214.01,20.94],[5.94394,10.97366,590.73,168.17,585.34,116.22,595.56,214.81,20.95],[5.85201,10.80652,593.81,168.84,588.11,116.78,598.93,215.61,20.96],[5.8413,10.69987,596.92,169.52,590.9,117.34,602.33,216.38,20.97],[5.84615,10.5664,600.05,170.19,593.7,117.95,605.75,217.12,20.98],[5.8685,10.4174,603.21,170.86,596.53,118.61,609.21,217.78,20.98],[5.86989,10.19705,606.4,171.52,599.38,119.38,612.7,218.35,20.99],[5.89956,9.99556,609.61,172.19,602.25,120.24,616.21,218.82,21.0],[5.93834,9.81051,612.85,172.86,605.14,121.17,619.76,219.24,21.0],[5.95958,9.59193,616.12,173.53,608.04,122.06,623.36,219.68,21.0],[6.00691,9.41188,619.41,174.2,610.94,122.87,627.01,220.21,21.0],[6.06397,9.24936,622.74,174.87,613.84,123.6,630.71,220.82,21.0],[6.09032,9.14832,626.09,175.54,616.76,124.3,634.45,221.47,20.99],[6.06577,9.03581,629.47,176.22,619.7,125.0,638.23,222.12,20.99],[6.03296,8.98771,632.88,176.9,622.67,125.72,642.03,222.76,20.98],[6.02867,9.07749,636.32,177.59,625.67,126.43,645.87,223.41,20.98],[5.93935,9.1354,639.79,178.28,628.69,127.09,649.74,224.13,20.97],[5.81307,9.25825,643.29,178.97,631.73,127.66,653.65,224.94,20.96],[5.68321,9.48645,646.82,179.66,634.79,128.16,657.6,225.83,20.96],[5.51497,9.74047,650.37,180.36,637.85,128.6,661.6,226.77,20.95],[5.4235,9.95912,653.95,181.06,640.94,129.05,665.62,227.71,20.94],[5.30001,10.15681,657.56,181.75,644.05,129.52,669.68,228.62,20.93],[5.14054,10.40419,661.19,182.45,647.18,130.02,673.77,229.52,20.92],[4.93067,10.64514,664.85,183.15,650.31,130.47,677.9,230.45,20.91],[4.74287,10.89644,668.53,183.84,653.43,130.82,682.09,231.49,20.9],[4.52969,11.15058,672.23,184.53,656.55,131.05,686.33,232.63,20.89],[4.31069,11.49939,675.95,185.22,659.68,131.23,690.6,233.82,20.88],[4.00542,11.83805,679.69,185.91,662.86,131.45,694.86,234.95,20.87],[3.70889,12.16227,683.46,186.58,666.11,131.78,699.09,235.97,20.86],[3.37369,12.44182,687.24,187.25,669.43,132.22,703.28,236.86,20.86],[3.13513,12.71628,691.03,187.91,672.83,132.74,707.44,237.66,20.85],[2.88626,12.96196,694.84,188.56,676.28,133.32,711.57,238.38,20.85],[2.55888,13.10648,698.65,189.2,679.78,133.94,715.67,239.03,20.85],[2.46832,13.11655,702.49,189.83,683.33,134.6,719.75,239.63,20.85],[2.45873,13.06558,706.33,190.45,686.92,135.26,723.82,240.2,20.86],[2.44164,12.97477,710.18,191.06,690.5,135.86,727.91,240.81,20.86],[2.41748,12.84639,714.04,191.65,694.08,136.37,732.03,241.5,20.86],[2.3866,12.6823,717.91,192.24,697.62,136.77,736.2,242.27,20.87],[2.3494,12.48464,721.79,192.82,701.16,137.12,740.4,243.06,20.87],[2.30625,12.25535,725.68,193.38,704.7,137.5,744.6,243.82,20.87],[2.25754,11.9965,729.58,193.94,708.28,137.93,748.8,244.5,20.87],[2.20364,11.71006,733.49,194.5,711.88,138.42,752.99,245.12,20.87],[2.14494,11.39811,737.41,195.04,715.53,138.92,757.16,245.7,20.87],[2.0818,11.06262,741.34,195.58,719.21,139.43,761.32,246.27,20.88],[2.01463,10.70564,745.28,196.12,722.92,139.93,765.47,246.85,20.89],[1.94378,10.32918,749.23,196.65,726.65,140.42,769.62,247.42,20.9]],"ovLabel":"Forces & path"},"bare":true,"note":"The dashed line guides the ship along the simulated 2D path. Its orientation comes from the footage.","vw":["Sequence","Side by side"],"vwTitle":["Original footage, baseline and our result","Compare our result with the original footage at the same instant"]},{"id":"cafeteria","chip":"Spider-Man","tag":"Physics-guided editing","title":"The cafeteria catch","model":"MiniMax-H3","thumb":"media/cafeteria/thumb.jpg","bare":true,"src":"media/cafeteria/rebound-light.mp4","poster":"media/cafeteria/rebound-light.jpg","variants":[{"choice":"Apple rebound","editFrames":487,"src":"media/cafeteria/rebound-light.mp4","poster":"media/cafeteria/rebound-light.jpg","sound":false,"note":"Spider-Man (2002) · Compare the apple’s rebound with the predicted arc.","seq":{"below":true,"steps":[{"n":"Prediction","t":0.0},{"n":"Edit","t":10.416667},{"n":"Compare","t":17.625}]},"dark":{"src":"media/cafeteria/rebound-dark.mp4","poster":"media/cafeteria/rebound-dark.jpg"}},{"choice":"Apple catch","src":"media/cafeteria/teaser.mp4","poster":"media/cafeteria/teaser.jpg","sound":true,"note":"Spider-Man (2002) · The apple bounces off the tray into her hand.","seq":{"below":true,"steps":[{"n":"Original","t":0.0},{"n":"Prediction","t":3.916667},{"n":"Edit","t":10.541667}]}},{"choice":"3 kg bowl","editFrames":479,"src":"media/cafeteria/bowl-light.mp4","poster":"media/cafeteria/bowl-light.jpg","sound":false,"note":"Spider-Man (2002) · A heavier bowl tips the tray on impact.","seq":{"below":true,"steps":[{"n":"Prediction","t":0.0},{"n":"Edit","t":8.916667},{"n":"Compare","t":17.291667}]},"dark":{"src":"media/cafeteria/bowl-dark.mp4","poster":"media/cafeteria/bowl-dark.jpg"}}]},{"id":"football","chip":"Ball path","tag":"Precise trajectory control","title":"A new path for the ball: off the post and out wide","model":"Cosmos3","src":"media/ronaldo-comparison.mp4","poster":"media/seq_football.jpg?v=2","thumb":"media/seq_football_t.jpg?v=2","speed":0.5,"note":"Shown at half speed.","credit":{"href":"https://www.youtube.com/watch?v=Nt8198a0acA","text":"UEFA broadcast, on YouTube"},"seq":{"below":true,"steps":[{"n":"Original","t":0},{"n":"Target path","t":4.333333333333333},{"n":"Without LSP","t":7.333333333333333},{"n":"With LSP","t":13.266666666666667}]},"bare":true,"ov":"data/ball-path-v127.json?v=2","ovLabel":"Path","ovDefault":true},{"id":"dunk","tag":"Camera control","title":"A camera orbit as the scene unfolds: 20° around a filmed dunk, and back","model":"Cosmos3","credit":{"href":"https://www.youtube.com/watch?v=5Q6n5NE6Cb4","text":"NBA"},"chip":"Camera orbit","src":"media/intro-orbit.mp4?v=118","poster":"media/intro-orbit.jpg?v=118","thumb":"media/intro-orbit_t.jpg?v=118","bare":true,"note":"The camera moves around the dunk, then returns to the broadcast angle."},{"id":"cradle","chip":"Newton’s cradle","title":"Two balls hit from the left. How many swing out on the right?","tag":"Physics-IQ Verified","model":"MiniMax-H3","src":"media/cradle-v12.mp4","poster":"media/cradle-v12.jpg","thumb":"media/cradle-v12_t.jpg","bare":true,"seq":{"below":true,"steps":[{"n":"Input","t":0.0},{"n":"Comparison","t":3.375}]},"note":"Two balls hit from the left. How many swing out on the right?","sourceInfo":"cradle-credit","sourceLabel":"Physics-IQ"},{"id":"paint","chip":"Painting","title":"Can MiniMax-H3 paint a rainbow one color at a time?","tag":"Painting from a sketch","model":"MiniMax-H3","src":"media/sequences/rainbow-lsp.mp4","poster":"media/sequences/rainbow-lsp.jpg","thumb":"media/painting-v7_t.jpg","bare":true,"note":"Watch the brush move between the palette and the canvas for a full minute.","fit":true,"inset":{"src":"media/paint_target.jpg","label":"Target drawing"},"ovLabel":"Target drawing","ovDefault":true,"rate0":2},{"id":"braking","chip":"Magnetic braking","title":"Magnetic braking on copper","tag":"Physics","model":"MiniMax-H3","bare":true,"thumb":"media/experiments/braking-thumb.jpg","note":"The silver magnetic puck should fall behind the white one. Both prompts asked for it to travel about half as far.","src":"media/experiments/braking-light.mp4","poster":"media/experiments/braking-light.jpg","dark":{"src":"media/experiments/braking-dark.mp4","poster":"media/experiments/braking-dark.jpg"},"sourceInfo":"reprompt-1","sourceLabel":"Read prompt","restartOnSwitch":true,"side":{"src":"media/experiments/braking-b-light.mp4","poster":"media/experiments/braking-b-light.jpg","dark":{"src":"media/experiments/braking-b-dark.mp4","poster":"media/experiments/braking-b-dark.jpg"},"sourceInfo":"reprompt-2"},"vw":["Prompt 1","Prompt 2"],"vwTitle":["Show the first prompt and its result","Show the second prompt and its result"]},{"id":"cups","chip":"Cup and ball","tag":"Precise transitions, memory and long duration","title":"A ball goes under a cup, and the cups are swapped five times","model":"MiniMax-H3","src":"media/full_cups2.mp4","poster":"media/full_cups2.jpg","thumb":"media/full_cups2_t.jpg","ov":"data/full_cups2.overlay.json","ovLabel":"Requested swaps (exact order)","ovDefault":true,"rate0":1.5,"note":"Orange dot: where the program’s ledger has the ball. Click a card to jump to it.","vwIn":true,"vwLab":"Switch order","vw":["A","B"],"vwTitle":["Five swaps, the ball ends on the left","Another order of swaps, the ball ends on the right"],"tc":[[0,0],[23,0]],"ct":[[0,0],[1,0]],"side":{"src":"media/full_cups.mp4","poster":"media/reel_cups.jpg","ov":"data/full_cups.overlay.json","tc":[[0,0],[23,0]],"ct":[[0,0],[1,0]]}},{"id":"cooking","chip":"Cooking","tag":"Memory in long videos","title":"What happens to the egg while you look for pepper?","model":"MiniMax-H3","src":"media/eggs/cupboard-lsp.mp4","poster":"media/eggs/cupboard-lsp.jpg","thumb":"media/eggs/cupboard-thumb.jpg","rate0":2,"note":"Check two drawers, then the cupboard. The egg burns while the pan is out of view.","scenario":"egg-cupboard","choice":"Burnt egg","scenarios":[{"id":"cooking","chip":"Cooking","tag":"Memory in long videos","title":"What happens to the egg while you look for pepper?","model":"MiniMax-H3","src":"media/eggs/cupboard-lsp.mp4","poster":"media/eggs/cupboard-lsp.jpg","thumb":"media/eggs/cupboard-thumb.jpg","rate0":2,"note":"Check two drawers, then the cupboard. The egg burns while the pan is out of view.","scenario":"egg-cupboard","choice":"Burnt egg"},{"id":"cooking","chip":"Cooking","tag":"Memory in long videos","title":"Find the pepper in the second drawer","model":"MiniMax-H3","src":"media/eggs/pepper-lsp.mp4","poster":"media/eggs/pepper-lsp.jpg","thumb":"media/eggs/cupboard-thumb.jpg","rate0":2,"note":"The top drawer holds cutlery. Get the shaker from the drawer below and return to the pan.","scenario":"egg-pepper","choice":"Pepper"},{"id":"cooking","chip":"Cooking","tag":"Memory in long videos","title":"Turn away from the pan to find salt","model":"MiniMax-H3","src":"media/eggs/salt-lsp.mp4","poster":"media/eggs/salt-lsp.jpg","thumb":"media/eggs/cupboard-thumb.jpg","rate0":2,"note":"The egg keeps cooking while the cook reaches into the drawer for salt.","scenario":"egg-salt","choice":"Salt"}]},{"id":"lion","chip":"Audio","tag":"Audio","title":"A lion with a hawk’s cry","model":"MiniMax-H3","src":"media/interactive-lion.mp4","poster":"media/sound_lion.jpg","thumb":"media/sound_lion_t.jpg","sound":true,"spec":{"strip":[0.03359375,0.96640625,0.8027777777777778,0.9402777777777778],"label":[0.03359375,0.03359375,0.7333333333333333,0.7847222222222222],"half":7.291666666666667,"names":["Lion roar","Hawk call"],"pill":["Original roar","Hawk call"],"cap":"Mel spectrogram · 50 Hz – 10 kHz","switchAt":4.5},"note":"Start frame: “Lion (Panthera leo)” by Bernard Dupont, CC BY-SA 2.0."},{"id":"groot","chip":"Robot policy","tag":"Robot policies","model":"GR00T N1.6 and π0.5","bare":true,"title":"Steering robot policies in simulation","thumb":"media/policies/cup-thumb.jpg","note":"Watch the yellow cup. Both rollouts use the same starting state and instruction.","src":"media/policies/policies-light.mp4","poster":"media/policies/cup-light.jpg","dark":{"src":"media/policies/policies-dark.mp4","poster":"media/policies/cup-dark.jpg"},"seq":{"below":true,"steps":[{"t":0,"n":"GR00T","note":"Watch the yellow cup. Both rollouts use the same starting state and instruction."},{"t":13.25,"n":"OpenPI · π0.5","note":"Pack the tomato sauce first. The pink marker shows where the robot holds the soup can for inspection."}]}}]</script>
+      <script type="application/json" id="heroData">[{"id":"quidditch","chip":"Quidditch","tag":"Controlled flight","title":"First-person Quidditch flight with Harry Potter","model":"MiniMax-H3","src":"media/quidditch-flight.mp4?v=28f5dd3b21","sound":true,"poster":"media/intro-quidditch.jpg?v=6cac4700f4","thumb":"media/intro-quidditch_t.jpg?v=eabbbc548a","bare":true,"note":"Generated from 28 movie frames. Not real time. Image and audio references from Harry Potter and the Philosopher’s Stone.","seq":{"below":true,"steps":[{"t":0,"n":"Takeoff"},{"t":8.5,"n":"Turn"},{"t":16.5,"n":"Catch"},{"t":22.75,"n":"Weave"}]}},{"id":"scene","tag":"Interactive scene from 16 photos","title":"A walk through the entrance to Carnegie Mellon’s SCS building","model":"MiniMax-H3","sheet":{"label":"Input photos","cap":"16 phone photos of the entrance to Carnegie Mellon’s SCS building","photos":[{"f":"media/scene_p01.jpg","t":"media/scene_p01_t.jpg"},{"f":"media/scene_p02.jpg","t":"media/scene_p02_t.jpg"},{"f":"media/scene_p03.jpg","t":"media/scene_p03_t.jpg"},{"f":"media/scene_p04.jpg","t":"media/scene_p04_t.jpg"},{"f":"media/scene_p05.jpg","t":"media/scene_p05_t.jpg"},{"f":"media/scene_p06.jpg","t":"media/scene_p06_t.jpg"},{"f":"media/scene_p07.jpg","t":"media/scene_p07_t.jpg"},{"f":"media/scene_p08.jpg","t":"media/scene_p08_t.jpg"},{"f":"media/scene_p09.jpg","t":"media/scene_p09_t.jpg"},{"f":"media/scene_p10.jpg","t":"media/scene_p10_t.jpg"},{"f":"media/scene_p11.jpg","t":"media/scene_p11_t.jpg"},{"f":"media/scene_p12.jpg","t":"media/scene_p12_t.jpg"},{"f":"media/scene_p13.jpg","t":"media/scene_p13_t.jpg"},{"f":"media/scene_p14.jpg","t":"media/scene_p14_t.jpg"},{"f":"media/scene_p15.jpg","t":"media/scene_p15_t.jpg"},{"f":"media/scene_p16.jpg","t":"media/scene_p16_t.jpg"}]},"chip":"CMU SCS walk","src":"media/scs-walk-1x.mp4?v=f41fb4ae29","poster":"media/intro-scene.jpg?v=9444e12a40","thumb":"media/intro-scene_t.jpg?v=c68e6bfc8b","bare":true,"note":"Generated from 16 photos. Not real time.","sound":true},{"id":"voice","tag":"Audio","title":"Voice transfer through latent editing","model":"MiniMax-H3","sound":true,"credit":{"href":"https://www.youtube.com/watch?v=jvqFAi7vkBc&t=5618s","text":"Lex Fridman Podcast #419"},"chip":"Voice swap","src":"media/interactive-voice.mp4","poster":"media/sound_voice.jpg","thumb":"media/sound_voice_t.jpg","bare":true,"note":"Switch between Sam Altman and a synthetic Elon Musk voice, or drag the spectrogram.","spec":{"strip":[0.03359375,0.96640625,0.8027777777777778,0.9402777777777778],"label":[0.03359375,0.325,0.7333333333333333,0.7847222222222222],"half":8.375,"ends":[0.240625,0.32265625],"names":["Sam Altman","Elon Musk (synthetic)"],"switchAt":5.25},"veil":{"keep":[0.03359375,0.96640625,0.8027777777777778,0.9402777777777778],"label":[0.03359375,0.325,0.7333333333333333,0.7847222222222222],"half":8.375,"names":["Sam Altman","Elon Musk (synthetic)"]}},{"id":"chess","chip":"Chess","tag":"Precise generation","model":"MiniMax-H3","title":"Interactive chess","bare":true,"fit":true,"poster":"chess/v15-white.jpg","thumb":"chess/v15-thumb.jpg","note":"Select a move or branch to play it.","lines":[{"name":"White checkmates","notation":"3. Ne5 f6 4. e3 g5 5. Qh5#","moves":[{"move":"d4","start":70,"land":104,"fromSquare":"d2","toSquare":"d4"},{"move":"d5","start":120,"land":150,"fromSquare":"d7","toSquare":"d5"},{"move":"Nf3","start":158,"land":188,"fromSquare":"g1","toSquare":"f3"},{"move":"Nc6","start":200,"land":228,"fromSquare":"b8","toSquare":"c6"},{"move":"Ne5","start":347,"land":375,"fromSquare":"f3","toSquare":"e5"},{"move":"f6","start":392,"land":420,"fromSquare":"f7","toSquare":"f6"},{"move":"e3","start":433,"land":462,"fromSquare":"e2","toSquare":"e3"},{"move":"g5","start":479,"land":506,"fromSquare":"g7","toSquare":"g5"},{"move":"Qh5#","start":511,"land":554,"fromSquare":"d1","toSquare":"h5"}],"board":"chess/white.webp","src":"chess/v15-white.mp4"},{"name":"Knight exchange","notation":"3. Ne5 Nxe5 4. dxe5","moves":[{"move":"d4","start":70,"land":104,"fromSquare":"d2","toSquare":"d4"},{"move":"d5","start":120,"land":150,"fromSquare":"d7","toSquare":"d5"},{"move":"Nf3","start":158,"land":188,"fromSquare":"g1","toSquare":"f3"},{"move":"Nc6","start":200,"land":228,"fromSquare":"b8","toSquare":"c6"},{"move":"Ne5","start":345,"land":377,"fromSquare":"f3","toSquare":"e5"},{"move":"Nxe5","start":385,"land":483,"fromSquare":"c6","toSquare":"e5"},{"move":"dxe5","start":503,"land":589,"fromSquare":"d4","toSquare":"e5"}],"board":"chess/trade.webp","src":"chess/v15-trade.mp4?v=98c88da276"},{"name":"Black checkmates","notation":"3. g4 Bf5 4. Nfd2 e6 5. f3 Qh4#","moves":[{"move":"d4","start":70,"land":104,"fromSquare":"d2","toSquare":"d4"},{"move":"d5","start":120,"land":150,"fromSquare":"d7","toSquare":"d5"},{"move":"Nf3","start":158,"land":188,"fromSquare":"g1","toSquare":"f3"},{"move":"Nc6","start":200,"land":228,"fromSquare":"b8","toSquare":"c6"},{"move":"g4","start":351,"land":374,"fromSquare":"g2","toSquare":"g4"},{"move":"Bf5","start":390,"land":426,"fromSquare":"c8","toSquare":"f5"},{"move":"Nfd2","start":438,"land":469,"fromSquare":"f3","toSquare":"d2"},{"move":"e6","start":481,"land":506,"fromSquare":"e7","toSquare":"e6"},{"move":"f3","start":526,"land":548,"fromSquare":"f2","toSquare":"f3"},{"move":"Qh4#","start":569,"land":603,"fromSquare":"d8","toSquare":"h4"}],"board":"chess/black.webp","src":"chess/v15-black.mp4"}]},{"id":"egocentric","chip":"Egocentric","tag":"Egocentric data augmentation","title":"Egocentric data augmentation with a tea packet, a cup and a kettle","model":"MiniMax-H3","src":"media/egocentric-tea.mp4","poster":"media/intro-egocentric.jpg","thumb":"media/intro-egocentric_t.jpg","bare":true,"note":"After the rewind, the edit changes where the torn strip lands, guides the cup along a drawn path and adds a kettle.","credit":{"text":"RoboX Technologies, RoboX-EgoTask","href":"https://huggingface.co/datasets/RoboXTechnologies/RoboX-EgoTask","license":{"text":"CC BY-NC 4.0","href":"https://creativecommons.org/licenses/by-nc/4.0/"}}},{"id":"protein","chip":"Protein folding","tag":"Protein folding","title":"Steering FlgA toward open and closed conformations","model":"ESMFold2","src":"media/science/protein-light.mp4","poster":"media/science/protein-light.jpg","dark":{"src":"media/science/protein-dark.mp4","poster":"media/science/protein-dark.jpg"},"thumb":"media/science/protein-thumb.jpg","bare":true,"note":"Astra steers ESMFold2 toward the open or closed form of FlgA.","article":{"href":"#protein-folding","text":"Explore in 3D ↗"}},{"id":"robot","chip":"Robot data","tag":"Robot data augmentation","title":"Real recording. The robot adds yellow liquid to both test tubes.","model":"MiniMax-H3","src":"media/robot-recording-v127.mp4","poster":"media/robot-recording-v126.jpg","thumb":"media/robot-colors-v124_t.jpg","bare":true,"note":"","choice":"Real recording","task":"recording","cases":[{"task":"recording","choice":"Real recording","detail":"","title":"Real recording. The robot adds yellow liquid to both test tubes.","src":"media/robot-recording-v127.mp4","poster":"media/robot-recording-v126.jpg"},{"choice":"Yellow left","task":"colors","title":"Add black liquid to the right tube and yellow liquid to the left tube.","src":"media/robot-colors-v127.mp4","poster":"media/robot-task-v127.jpg","detail":"Black right"},{"choice":"Black in both","task":"unequal","title":"Add black liquid to both tubes, with more in the right tube than the left.","src":"media/robot-unequal-v127.mp4","poster":"media/robot-task-v127.jpg","detail":"More in right tube"},{"choice":"Black in both","task":"equal","title":"Split the black liquid equally between the left and right tubes.","src":"media/robot-equal-v127.mp4","poster":"media/robot-task-v127.jpg","detail":"Equal amounts"}],"detail":""},{"id":"cells","chip":"Cell staining","tag":"3D virtual staining","title":"Recovering the edge of a cell nucleus with CELL-Diff3D","model":"CELL-Diff3D","src":"media/science/cells-light.mp4?v=mae1","poster":"media/science/cells-light.jpg","dark":{"src":"media/science/cells-dark.mp4?v=mae1","poster":"media/science/cells-dark.jpg"},"thumb":"media/science/cells-thumb.jpg","bare":true,"note":"Brighter areas on the error maps show larger differences from the measured stain.","article":{"href":"#microscopy","text":"Explore the slices ↗"}},{"id":"starship","chip":"Starship","tag":"Physics-grounded simulation of real scenes","title":"What if Starship’s thrust tilted 20° to the right?","model":"MiniMax-H3","src":"media/starship-v11.mp4?v=path29b","poster":"media/starship-v12.jpg","thumb":"media/starship-v12_t.jpg","srcOff":"media/starship-v11-plain.mp4?v=path29b","ovLabel":"Free-body diagram","ovDefault":true,"credit":{"href":"https://www.youtube.com/watch?v=P7eUaBz4qrg","text":"CobraEmergency"},"seq":{"steps":[{"n":"Original","t":0},{"n":"Baseline","t":8.5},{"n":"Ours","t":22.833333333333332}],"below":true},"tc":[[0,0],[8.499,8.499],[8.5,0],[10.75,0],[22.83233333333333,12.082333333333334],[22.833333333333332,0],[24.583333333333332,0],[33.083333333333336,8.5]],"ct":[[0,24.583333333333332],[8.48,33.06333333333333],[12.083333333333334,33.06333333333333]],"side":{"src":"media/starship-v12-pair.mp4","poster":"media/starship-v12-pair.jpg","srcOff":null,"seq":null,"pair":["Original","Ours"],"tc":[[0,0],[8.5,8.5]],"ct":[[0,0],[8.42,8.42]],"note":"The same 8.5 seconds of flight, synchronized frame by frame. The edit changes the path and keeps the recorded orientation.","flight":[[-1.00568,19.5278,392.32,31.57,366.48,-15.82,413.57,70.64,17.01],[-1.15394,19.80356,393.0,33.58,367.48,-13.53,414.19,72.82,17.06],[-1.36544,20.202,393.67,35.57,368.49,-11.28,414.77,74.95,17.1],[-1.61042,20.67603,394.34,37.54,369.51,-9.07,415.3,77.03,17.15],[-1.88789,21.2147,395.0,39.49,370.54,-6.91,415.8,79.08,17.19],[-2.17434,21.77357,395.66,41.42,371.56,-4.79,416.26,81.09,17.24],[-2.4568,22.32636,396.3,43.33,372.59,-2.72,416.7,83.06,17.29],[-2.7259,22.86838,396.95,45.21,373.61,-0.69,417.1,84.99,17.33],[-2.97541,23.36515,397.58,47.06,374.61,1.29,417.49,86.88,17.38],[-3.2185,23.84423,398.2,48.88,375.6,3.24,417.86,88.74,17.43],[-3.44148,24.29004,398.8,50.67,376.57,5.17,418.21,90.52,17.48],[-3.61257,24.63671,399.4,52.43,377.53,7.1,418.53,92.23,17.52],[-3.73242,24.91835,399.98,54.16,378.48,9.04,418.83,93.84,17.56],[-3.79172,25.12331,400.54,55.85,379.42,10.97,419.1,95.38,17.61],[-3.79507,25.26321,401.09,57.5,380.34,12.84,419.35,96.9,17.65],[-3.75334,25.34403,401.63,59.12,381.24,14.6,419.59,98.44,17.69],[-3.67482,25.37224,402.15,60.7,382.12,16.24,419.82,100.02,17.74],[-3.55193,25.354,402.66,62.24,382.99,17.77,420.03,101.62,17.78],[-3.36626,25.27844,403.15,63.75,383.87,19.21,420.2,103.22,17.83],[-3.12008,25.15864,403.62,65.21,384.74,20.59,420.35,104.8,17.88],[-2.80805,24.97147,404.09,66.64,385.59,21.92,420.48,106.36,17.92],[-2.46786,24.73607,404.54,68.02,386.43,23.2,420.61,107.88,17.97],[-2.10146,24.4618,404.98,69.37,387.23,24.44,420.74,109.36,18.01],[-1.71366,24.14944,405.41,70.69,388.01,25.64,420.88,110.8,18.05],[-1.2728,23.83186,405.83,71.96,388.75,26.8,421.03,112.2,18.09],[-0.80213,23.4956,406.24,73.2,389.46,27.92,421.19,113.57,18.13],[-0.32089,23.15599,406.65,74.4,390.15,28.99,421.35,114.91,18.17],[0.14286,22.84947,407.06,75.57,390.84,30.02,421.51,116.22,18.2],[0.572,22.53322,407.46,76.7,391.52,31.01,421.67,117.5,18.24],[0.94484,22.19433,407.86,77.8,392.21,31.96,421.83,118.75,18.27],[1.26723,21.84221,408.27,78.87,392.91,32.89,421.98,119.95,18.31],[1.59438,21.49039,408.67,79.9,393.62,33.81,422.12,121.11,18.34],[1.88378,21.12421,409.08,80.9,394.33,34.7,422.26,122.22,18.37],[2.13061,20.72325,409.5,81.87,395.06,35.56,422.41,123.3,18.41],[2.32045,20.33018,409.92,82.82,395.79,36.39,422.55,124.36,18.44],[2.47767,19.95789,410.34,83.73,396.52,37.18,422.71,125.38,18.47],[2.6001,19.58356,410.78,84.61,397.26,37.95,422.87,126.39,18.5],[2.71601,19.18448,411.22,85.47,398.01,38.69,423.04,127.36,18.53],[2.82749,18.74218,411.67,86.3,398.76,39.41,423.22,128.31,18.56],[2.93917,18.28662,412.13,87.11,399.53,40.11,423.4,129.21,18.58],[3.03178,17.75563,412.59,87.89,400.3,40.8,423.6,130.09,18.61],[3.0973,17.17948,413.07,88.66,401.08,41.47,423.81,130.95,18.64],[3.12679,16.55862,413.55,89.4,401.86,42.1,424.03,131.79,18.66],[3.14306,15.91876,414.05,90.12,402.65,42.72,424.26,132.61,18.69],[3.15066,15.26771,414.56,90.83,403.46,43.33,424.51,133.41,18.71],[3.17337,14.67829,415.08,91.52,404.28,43.96,424.75,134.16,18.74],[3.1855,14.1205,415.6,92.19,405.13,44.65,425.0,134.82,18.76],[3.16383,13.51951,416.14,92.86,406.0,45.42,425.23,135.39,18.79],[3.14013,12.89671,416.69,93.51,406.9,46.24,425.47,135.88,18.81],[3.1371,12.32802,417.26,94.16,407.8,47.06,425.73,136.35,18.83],[3.12137,11.7508,417.83,94.8,408.69,47.82,426.01,136.87,18.85],[3.1202,11.24784,418.41,95.44,409.56,48.48,426.34,137.48,18.88],[3.07937,10.70918,419.01,96.07,410.41,49.06,426.72,138.16,18.9],[3.07055,10.27872,419.62,96.7,411.22,49.6,427.14,138.87,18.92],[3.08199,9.91626,420.24,97.33,412.02,50.18,427.6,139.55,18.94],[3.08902,9.5852,420.87,97.96,412.8,50.81,428.1,140.18,18.95],[3.09053,9.28927,421.52,98.59,413.56,51.44,428.64,140.8,18.97],[3.10032,9.0223,422.18,99.22,414.33,52.06,429.2,141.45,18.99],[3.09763,8.76507,422.85,99.86,415.14,52.71,429.75,142.08,19.0],[3.09304,8.53349,423.53,100.5,416.02,53.42,430.25,142.64,19.02],[3.09575,8.34489,424.22,101.15,417.0,54.22,430.68,143.14,19.04],[3.11744,8.19907,424.93,101.8,418.07,55.06,431.07,143.6,19.07],[3.1562,8.09243,425.65,102.45,419.19,55.87,431.43,144.1,19.09],[3.19676,8.01175,426.39,103.11,420.33,56.63,431.79,144.66,19.12],[3.22738,7.91127,427.13,103.78,421.47,57.35,432.19,145.28,19.14],[3.29796,7.90282,427.89,104.46,422.59,58.03,432.64,145.95,19.17],[3.37288,7.90018,428.67,105.14,423.68,58.68,433.12,146.66,19.19],[3.46254,7.93743,429.46,105.83,424.76,59.29,433.65,147.42,19.22],[3.57526,8.02203,430.26,106.52,425.84,59.86,434.22,148.24,19.24],[3.69135,8.09917,431.08,107.23,426.91,60.38,434.81,149.11,19.26],[3.81078,8.16516,431.91,107.93,428.0,60.91,435.41,149.99,19.28],[3.92702,8.22453,432.76,108.65,429.12,61.53,436.02,150.8,19.31],[4.04867,8.29253,433.63,109.37,430.28,62.29,436.62,151.48,19.33],[4.16363,8.33457,434.51,110.09,431.49,63.14,437.22,152.07,19.36],[4.28793,8.3522,435.41,110.82,432.74,64.01,437.8,152.67,19.38],[4.4111,8.38115,436.33,111.56,434.04,64.81,438.38,153.34,19.41],[4.5539,8.44237,437.27,112.3,435.37,65.55,438.97,154.09,19.43],[4.70666,8.51185,438.22,113.05,436.73,66.22,439.56,154.9,19.46],[4.86844,8.65021,439.2,113.8,438.11,66.84,440.17,155.78,19.49],[5.05236,8.85648,440.19,114.56,439.5,67.4,440.82,156.73,19.51],[5.20775,8.98429,441.21,115.32,440.87,67.9,441.52,157.74,19.54],[5.35266,9.0993,442.25,116.09,442.2,68.39,442.28,158.77,19.56],[5.50985,9.25571,443.31,116.85,443.5,68.92,443.13,159.77,19.59],[5.66667,9.4535,444.39,117.62,444.75,69.54,444.06,160.69,19.61],[5.82151,9.63086,445.49,118.4,445.96,70.25,445.07,161.52,19.63],[5.95632,9.77511,446.62,119.17,447.13,71.03,446.16,162.29,19.65],[6.07921,9.90389,447.77,119.95,448.28,71.83,447.32,163.03,19.67],[6.19434,10.03451,448.95,120.73,449.42,72.64,448.53,163.78,19.69],[6.3084,10.211,450.15,121.5,450.56,73.45,449.78,164.52,19.7],[6.41371,10.35053,451.38,122.28,451.71,74.29,451.08,165.24,19.72],[6.53265,10.54337,452.63,123.06,452.88,75.15,452.4,165.93,19.74],[6.62187,10.70124,453.91,123.84,454.08,76.01,453.75,166.62,19.75],[6.69213,10.83872,455.21,124.61,455.32,76.83,455.12,167.35,19.77],[6.76526,10.9619,456.55,125.38,456.6,77.58,456.5,168.14,19.79],[6.81956,11.067,457.91,126.15,457.93,78.28,457.89,168.98,19.81],[6.8439,11.1328,459.29,126.92,459.31,78.96,459.28,169.82,19.83],[6.89022,11.25727,460.71,127.68,460.72,79.66,460.69,170.65,19.85],[6.91997,11.34305,462.15,128.44,462.18,80.38,462.12,171.45,19.87],[6.88858,11.30789,463.62,129.2,463.68,81.1,463.57,172.23,19.89],[6.87381,11.30693,465.12,129.95,465.21,81.83,465.03,173.01,19.91],[6.84358,11.25303,466.64,130.7,466.78,82.54,466.52,173.79,19.93],[6.82858,11.24781,468.19,131.45,468.37,83.25,468.04,174.57,19.95],[6.82177,11.246,469.77,132.19,469.99,83.95,469.58,175.35,19.97],[6.81979,11.26084,471.38,132.93,471.64,84.64,471.15,176.13,19.99],[6.82385,11.28972,473.02,133.67,473.31,85.33,472.75,176.91,20.01],[6.86628,11.37885,474.68,134.4,475.02,86.0,474.38,177.7,20.03],[6.89248,11.43386,476.37,135.13,476.74,86.66,476.04,178.49,20.05],[6.90159,11.4529,478.09,135.85,478.5,87.32,477.72,179.28,20.07],[6.90464,11.44408,479.84,136.57,480.27,87.97,479.44,180.05,20.1],[6.89602,11.39417,481.61,137.28,482.07,88.64,481.2,180.81,20.12],[6.92751,11.41158,483.41,137.99,483.88,89.31,482.99,181.56,20.14],[6.89282,11.31584,485.24,138.7,485.72,89.98,484.82,182.3,20.16],[6.87094,11.23798,487.1,139.4,487.57,90.65,486.68,183.03,20.18],[6.86629,11.19279,488.99,140.1,489.44,91.31,488.58,183.77,20.2],[6.83997,11.13442,490.9,140.8,491.34,91.96,490.51,184.51,20.22],[6.80415,11.06843,492.85,141.49,493.25,92.59,492.48,185.26,20.24],[6.79859,11.05401,494.82,142.18,495.19,93.2,494.48,186.02,20.26],[6.79333,11.03907,496.82,142.86,497.16,93.8,496.51,186.78,20.28],[6.78181,11.00523,498.84,143.55,499.14,94.41,498.57,187.54,20.3],[6.71902,10.92095,500.9,144.22,501.15,95.02,500.67,188.27,20.32],[6.71167,10.90538,502.98,144.9,503.17,95.65,502.81,189.0,20.34],[6.69627,10.84063,505.09,145.58,505.22,96.29,504.98,189.7,20.36],[6.63176,10.66736,507.23,146.25,507.28,96.96,507.18,190.38,20.38],[6.54085,10.43594,509.4,146.92,509.36,97.67,509.43,191.0,20.4],[6.44162,10.23914,511.59,147.58,511.47,98.46,511.7,191.54,20.42],[6.38735,10.10947,513.81,148.25,513.59,99.34,514.01,192.0,20.44],[6.37872,9.97914,516.06,148.92,515.74,100.26,516.35,192.42,20.46],[6.38595,9.84832,518.34,149.59,517.9,101.12,518.73,192.89,20.48],[6.36833,9.71851,520.64,150.26,520.09,101.82,521.14,193.54,20.5],[6.38048,9.62563,522.97,150.92,522.3,102.31,523.58,194.37,20.52],[6.38271,9.50364,525.33,151.6,524.53,102.66,526.05,195.36,20.53],[6.42806,9.43408,527.72,152.27,526.79,102.97,528.56,196.38,20.55],[6.47537,9.35443,530.14,152.94,529.07,103.36,531.09,197.33,20.57],[6.52071,9.30599,532.58,153.62,531.39,103.89,533.65,198.15,20.59],[6.52934,9.22405,535.06,154.3,533.75,104.53,536.23,198.87,20.61],[6.55265,9.14931,537.56,154.98,536.13,105.24,538.83,199.52,20.63],[6.6305,9.16713,540.09,155.67,538.56,106.0,541.46,200.13,20.65],[6.67458,9.18953,542.65,156.36,541.01,106.79,544.12,200.72,20.67],[6.7223,9.27375,545.24,157.05,543.49,107.58,546.81,201.31,20.69],[6.76784,9.36363,547.86,157.74,545.99,108.34,549.53,201.94,20.71],[6.78564,9.47214,550.51,158.44,548.52,109.03,552.3,202.64,20.73],[6.83452,9.61541,553.19,159.14,551.05,109.62,555.11,203.44,20.75],[6.83814,9.77335,555.91,159.84,553.6,110.13,557.97,204.33,20.77],[6.81833,9.943,558.65,160.54,556.16,110.58,560.88,205.27,20.79],[6.77967,10.11645,561.42,161.24,558.73,110.97,563.83,206.27,20.81],[6.71445,10.29643,564.22,161.95,561.31,111.33,566.83,207.31,20.83],[6.64328,10.48512,567.05,162.65,563.9,111.71,569.88,208.33,20.84],[6.60299,10.68659,569.91,163.35,566.51,112.15,572.97,209.27,20.86],[6.53055,10.8429,572.8,164.05,569.14,112.69,576.09,210.12,20.87],[6.43294,10.96019,575.72,164.74,571.8,113.3,579.25,210.91,20.89],[6.34268,11.06399,578.67,165.43,574.47,113.91,582.44,211.67,20.9],[6.2343,11.09188,581.64,166.12,577.16,114.52,585.67,212.44,20.91],[6.11705,11.06694,584.65,166.81,579.87,115.11,588.93,213.22,20.93],[6.02818,11.04675,587.67,167.49,582.6,115.67,592.23,214.01,20.94],[5.94394,10.97366,590.73,168.17,585.34,116.22,595.56,214.81,20.95],[5.85201,10.80652,593.81,168.84,588.11,116.78,598.93,215.61,20.96],[5.8413,10.69987,596.92,169.52,590.9,117.34,602.33,216.38,20.97],[5.84615,10.5664,600.05,170.19,593.7,117.95,605.75,217.12,20.98],[5.8685,10.4174,603.21,170.86,596.53,118.61,609.21,217.78,20.98],[5.86989,10.19705,606.4,171.52,599.38,119.38,612.7,218.35,20.99],[5.89956,9.99556,609.61,172.19,602.25,120.24,616.21,218.82,21.0],[5.93834,9.81051,612.85,172.86,605.14,121.17,619.76,219.24,21.0],[5.95958,9.59193,616.12,173.53,608.04,122.06,623.36,219.68,21.0],[6.00691,9.41188,619.41,174.2,610.94,122.87,627.01,220.21,21.0],[6.06397,9.24936,622.74,174.87,613.84,123.6,630.71,220.82,21.0],[6.09032,9.14832,626.09,175.54,616.76,124.3,634.45,221.47,20.99],[6.06577,9.03581,629.47,176.22,619.7,125.0,638.23,222.12,20.99],[6.03296,8.98771,632.88,176.9,622.67,125.72,642.03,222.76,20.98],[6.02867,9.07749,636.32,177.59,625.67,126.43,645.87,223.41,20.98],[5.93935,9.1354,639.79,178.28,628.69,127.09,649.74,224.13,20.97],[5.81307,9.25825,643.29,178.97,631.73,127.66,653.65,224.94,20.96],[5.68321,9.48645,646.82,179.66,634.79,128.16,657.6,225.83,20.96],[5.51497,9.74047,650.37,180.36,637.85,128.6,661.6,226.77,20.95],[5.4235,9.95912,653.95,181.06,640.94,129.05,665.62,227.71,20.94],[5.30001,10.15681,657.56,181.75,644.05,129.52,669.68,228.62,20.93],[5.14054,10.40419,661.19,182.45,647.18,130.02,673.77,229.52,20.92],[4.93067,10.64514,664.85,183.15,650.31,130.47,677.9,230.45,20.91],[4.74287,10.89644,668.53,183.84,653.43,130.82,682.09,231.49,20.9],[4.52969,11.15058,672.23,184.53,656.55,131.05,686.33,232.63,20.89],[4.31069,11.49939,675.95,185.22,659.68,131.23,690.6,233.82,20.88],[4.00542,11.83805,679.69,185.91,662.86,131.45,694.86,234.95,20.87],[3.70889,12.16227,683.46,186.58,666.11,131.78,699.09,235.97,20.86],[3.37369,12.44182,687.24,187.25,669.43,132.22,703.28,236.86,20.86],[3.13513,12.71628,691.03,187.91,672.83,132.74,707.44,237.66,20.85],[2.88626,12.96196,694.84,188.56,676.28,133.32,711.57,238.38,20.85],[2.55888,13.10648,698.65,189.2,679.78,133.94,715.67,239.03,20.85],[2.46832,13.11655,702.49,189.83,683.33,134.6,719.75,239.63,20.85],[2.45873,13.06558,706.33,190.45,686.92,135.26,723.82,240.2,20.86],[2.44164,12.97477,710.18,191.06,690.5,135.86,727.91,240.81,20.86],[2.41748,12.84639,714.04,191.65,694.08,136.37,732.03,241.5,20.86],[2.3866,12.6823,717.91,192.24,697.62,136.77,736.2,242.27,20.87],[2.3494,12.48464,721.79,192.82,701.16,137.12,740.4,243.06,20.87],[2.30625,12.25535,725.68,193.38,704.7,137.5,744.6,243.82,20.87],[2.25754,11.9965,729.58,193.94,708.28,137.93,748.8,244.5,20.87],[2.20364,11.71006,733.49,194.5,711.88,138.42,752.99,245.12,20.87],[2.14494,11.39811,737.41,195.04,715.53,138.92,757.16,245.7,20.87],[2.0818,11.06262,741.34,195.58,719.21,139.43,761.32,246.27,20.88],[2.01463,10.70564,745.28,196.12,722.92,139.93,765.47,246.85,20.89],[1.94378,10.32918,749.23,196.65,726.65,140.42,769.62,247.42,20.9]],"ovLabel":"Forces & path"},"bare":true,"note":"The dashed line guides the ship along the simulated 2D path. Its orientation comes from the footage.","vw":["Sequence","Side by side"],"vwTitle":["Original footage, baseline and our result","Compare our result with the original footage at the same instant"]},{"id":"cafeteria","chip":"Spider-Man","tag":"Physics-guided editing","title":"The cafeteria catch","model":"MiniMax-H3","thumb":"media/cafeteria/thumb.jpg","bare":true,"src":"media/cafeteria/rebound-dark.mp4","poster":"media/cafeteria/rebound-dark.jpg","variants":[{"choice":"Apple rebound","description":"A short hop off the tray","editFrames":487,"src":"media/cafeteria/rebound-dark.mp4","poster":"media/cafeteria/rebound-dark.jpg","sound":false,"note":"Spider-Man (2002) · Compare the apple’s rebound with the predicted arc.","seq":{"below":true,"steps":[{"n":"Control","t":0.0},{"n":"Edit","t":10.416667},{"n":"Compare","t":17.625}]}},{"choice":"Apple catch","description":"A bounce into her hand","src":"media/cafeteria/teaser.mp4?v=47207170ab","poster":"media/cafeteria/teaser.jpg","sound":true,"note":"Spider-Man (2002) · The apple bounces off the tray into her hand.","seq":{"below":true,"steps":[{"n":"Original","t":0.0},{"n":"Control","t":3.916667},{"n":"Edit","t":10.541667}]}},{"choice":"3 kg bowl","description":"The tray tips on impact","editFrames":466,"src":"media/cafeteria/bowl-dark.mp4?v=675b802cf2","poster":"media/cafeteria/bowl-dark.jpg","sound":false,"note":"Spider-Man (2002) · A heavier bowl tips the tray on impact.","seq":{"below":true,"steps":[{"n":"Control","t":0.0},{"n":"Edit","t":8.916667},{"n":"Compare","t":16.791667}]}}]},{"id":"football","chip":"Ball path","tag":"Precise trajectory control","title":"A new path for the ball: off the post and out wide","model":"Cosmos3","src":"media/ronaldo-comparison.mp4","poster":"media/seq_football.jpg?v=2","thumb":"media/seq_football_t.jpg?v=2","speed":0.5,"note":"Shown at half speed.","credit":{"href":"https://www.youtube.com/watch?v=Nt8198a0acA","text":"UEFA broadcast, on YouTube"},"seq":{"below":true,"steps":[{"n":"Original","t":0},{"n":"Target path","t":4.333333333333333},{"n":"Without LSP","t":7.333333333333333},{"n":"With LSP","t":13.266666666666667}]},"bare":true,"ov":"data/ball-path-v127.json?v=2","ovLabel":"Path","ovDefault":true},{"id":"paint","chip":"Painting","title":"Can MiniMax-H3 paint a rainbow one color at a time?","tag":"Painting from a sketch","model":"MiniMax-H3","src":"media/sequences/rainbow-lsp.mp4","poster":"media/sequences/rainbow-lsp.jpg","thumb":"media/painting-v7_t.jpg","bare":true,"note":"Watch the brush move between the palette and the canvas for a full minute.","fit":true,"inset":{"src":"media/paint_target.jpg","label":"Target drawing"},"ovLabel":"Target drawing","ovDefault":true,"rate0":2},{"id":"dunk","tag":"Camera control","title":"A camera orbit as the scene unfolds: 20° around a filmed dunk, and back","model":"Cosmos3","credit":{"href":"https://www.youtube.com/watch?v=5Q6n5NE6Cb4","text":"NBA"},"chip":"Camera orbit","src":"media/intro-orbit.mp4?v=118","poster":"media/intro-orbit.jpg?v=118","thumb":"media/intro-orbit_t.jpg?v=118","bare":true,"note":"The camera moves around the dunk, then returns to the broadcast angle."},{"id":"cradle","chip":"Newton’s cradle","title":"Two balls hit from the left. How many swing out on the right?","tag":"Physics-IQ Verified","model":"MiniMax-H3","src":"media/cradle-v12.mp4","poster":"media/cradle-v12.jpg","thumb":"media/cradle-v12_t.jpg","bare":true,"seq":{"below":true,"steps":[{"n":"Input","t":0.0},{"n":"Comparison","t":3.375}]},"note":"Two balls hit from the left. How many swing out on the right?","sourceInfo":"cradle-credit","sourceLabel":"Physics-IQ"},{"id":"cups","chip":"Cup and ball","tag":"Precise transitions, memory and long duration","title":"A ball goes under a cup, and the cups are swapped five times","model":"MiniMax-H3","src":"media/full_cups2.mp4","poster":"media/full_cups2.jpg","thumb":"media/full_cups2_t.jpg","ov":"data/full_cups2.overlay.json","ovLabel":"Requested swaps (exact order)","ovDefault":true,"rate0":1.5,"note":"Orange dot: where the program’s ledger has the ball. Click a card to jump to it.","vwIn":true,"vwLab":"Switch order","vw":["A","B"],"vwTitle":["Five swaps, the ball ends on the left","Another order of swaps, the ball ends on the right"],"tc":[[0,0],[23,0]],"ct":[[0,0],[1,0]],"side":{"src":"media/full_cups.mp4","poster":"media/reel_cups.jpg","ov":"data/full_cups.overlay.json","tc":[[0,0],[23,0]],"ct":[[0,0],[1,0]]}},{"id":"braking","chip":"Magnetic braking","title":"Magnetic braking on copper","tag":"Physics","model":"MiniMax-H3","bare":true,"thumb":"media/experiments/braking-thumb.jpg","note":"The silver magnetic puck should fall behind the white one. Both prompts asked for it to travel about half as far.","src":"media/experiments/braking-light.mp4","poster":"media/experiments/braking-light.jpg","dark":{"src":"media/experiments/braking-dark.mp4","poster":"media/experiments/braking-dark.jpg"},"sourceInfo":"reprompt-1","sourceLabel":"Read prompt","restartOnSwitch":true,"side":{"src":"media/experiments/braking-b-light.mp4","poster":"media/experiments/braking-b-light.jpg","dark":{"src":"media/experiments/braking-b-dark.mp4","poster":"media/experiments/braking-b-dark.jpg"},"sourceInfo":"reprompt-2"},"vw":["Prompt 1","Prompt 2"],"vwTitle":["Show the first prompt and its result","Show the second prompt and its result"]},{"id":"cooking","chip":"Cooking","tag":"Memory in long videos","title":"What happens to the egg while you look for pepper?","model":"MiniMax-H3","src":"media/eggs/cupboard-lsp.mp4","poster":"media/eggs/cupboard-lsp.jpg","thumb":"media/eggs/cupboard-thumb.jpg","rate0":2,"note":"Check two drawers, then the cupboard. The egg burns while the pan is out of view.","scenario":"egg-cupboard","choice":"Burnt egg","scenarios":[{"id":"cooking","chip":"Cooking","tag":"Memory in long videos","title":"What happens to the egg while you look for pepper?","model":"MiniMax-H3","src":"media/eggs/cupboard-lsp.mp4","poster":"media/eggs/cupboard-lsp.jpg","thumb":"media/eggs/cupboard-thumb.jpg","rate0":2,"note":"Check two drawers, then the cupboard. The egg burns while the pan is out of view.","scenario":"egg-cupboard","choice":"Burnt egg"},{"id":"cooking","chip":"Cooking","tag":"Memory in long videos","title":"Find the pepper in the second drawer","model":"MiniMax-H3","src":"media/eggs/pepper-lsp.mp4","poster":"media/eggs/pepper-lsp.jpg","thumb":"media/eggs/cupboard-thumb.jpg","rate0":2,"note":"The top drawer holds cutlery. Get the shaker from the drawer below and return to the pan.","scenario":"egg-pepper","choice":"Pepper"},{"id":"cooking","chip":"Cooking","tag":"Memory in long videos","title":"Turn away from the pan to find salt","model":"MiniMax-H3","src":"media/eggs/salt-lsp.mp4","poster":"media/eggs/salt-lsp.jpg","thumb":"media/eggs/cupboard-thumb.jpg","rate0":2,"note":"The egg keeps cooking while the cook reaches into the drawer for salt.","scenario":"egg-salt","choice":"Salt"}]},{"id":"lion","chip":"Audio","tag":"Audio","title":"A lion with a hawk’s cry","model":"MiniMax-H3","src":"media/interactive-lion.mp4","poster":"media/sound_lion.jpg","thumb":"media/sound_lion_t.jpg","sound":true,"spec":{"strip":[0.03359375,0.96640625,0.8027777777777778,0.9402777777777778],"label":[0.03359375,0.03359375,0.7333333333333333,0.7847222222222222],"half":7.291666666666667,"names":["Lion roar","Hawk call"],"pill":["Original roar","Hawk call"],"cap":"Mel spectrogram · 50 Hz – 10 kHz","switchAt":4.5},"note":"Start frame: “Lion (Panthera leo)” by Bernard Dupont, CC BY-SA 2.0."},{"id":"groot","chip":"Robot policy","tag":"Robot policies","model":"GR00T N1.6 and π0.5","bare":true,"title":"Steering robot policies in simulation","thumb":"media/policies/cup-thumb.jpg","note":"Watch the yellow cup. Both rollouts use the same starting state and instruction.","src":"media/policies/policies-light.mp4","poster":"media/policies/cup-light.jpg","dark":{"src":"media/policies/policies-dark.mp4","poster":"media/policies/cup-dark.jpg"},"seq":{"below":true,"steps":[{"t":0,"n":"GR00T","note":"Watch the yellow cup. Both rollouts use the same starting state and instruction."},{"t":13.25,"n":"OpenPI · π0.5","note":"Pack the tomato sauce first. The pink marker shows where the robot holds the soup can for inspection."}]}}]</script>
     </div></div>
   </div>
 </div>
@@ -1861,7 +1932,7 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
     </div>
   </details>
   <details data-family="pairs" id="skill-pairs">
-    <summary><strong>Pair representation editing</strong><span>Change how ESMFold2 represents pairs of amino acids</span></summary>
+    <summary><strong>Pair representation editing</strong><span>Modify learned features that encode pairwise relationships</span></summary>
     <div class="skill-load" role="status"></div>
     <div class="skill-diagram"></div>
   </details>
@@ -1943,13 +2014,13 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
 
 <p>What if Ronaldo’s bicycle kick had clipped the post? Could we move the camera around a dunk without changing the dunk itself? In each example, Astra writes a program for a frozen video model.</p>
 
-<figure data-explain="ronaldo" class="edits" aria-label="Interactive video edits">
+<figure data-explain="tony-hawk" class="edits" aria-label="Interactive video edits">
   <div class="ed-cases" role="group" aria-label="Choose an edit">
-    <button id="ronaldo" aria-pressed="true"><img src="media/editing/ball.jpg" alt="" loading="lazy"><span id="ronaldo-net" data-step="3">Ronaldo<small>Ball path</small></span></button>
+    <button id="tony-hawk" aria-pressed="true"><img src="media/editing/spin.jpg" alt="" loading="lazy"><span id="tony-hawk-backlight" data-step="2">Tony Hawk<small>Zoom &amp; light</small></span></button>
+    <button id="jogging" aria-pressed="false"><img src="media/editing/jogging.jpg" alt="" loading="lazy"><span>Jogging<small>IVEBench</small></span></button>
+    <button id="ronaldo" aria-pressed="false"><img src="media/editing/ball.jpg" alt="" loading="lazy"><span id="ronaldo-net" data-step="3">Ronaldo<small>Ball path</small></span></button>
     <button id="dunk" aria-pressed="false"><img src="media/editing/dunk.jpg" alt="" loading="lazy"><span id="dunk-orbit" data-step="0">Dunk<small><span id="dunk-arena" data-step="1">Orbit</span></small></span></button>
     <button id="messi" aria-pressed="false"><img src="media/editing/kick.jpg" alt="" loading="lazy"><span>Messi<small>Orbit</small></span></button>
-    <button id="tony-hawk" aria-pressed="false"><img src="media/editing/spin.jpg" alt="" loading="lazy"><span id="tony-hawk-backlight" data-step="2">Tony Hawk<small>Zoom &amp; light</small></span></button>
-    <button id="jogging" aria-pressed="false"><img src="media/editing/jogging.jpg" alt="" loading="lazy"><span>Jogging<small>IVEBench</small></span></button>
   </div>
   <div class="ed-deck">
     <div class="ed-nav">
@@ -1959,13 +2030,13 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
     <div class="ed-mount"></div>
   </div>
   <figcaption><div class="ed-note"></div><div class="ed-credit"></div></figcaption>
-  <noscript><a href="media/ronaldo-comparison.mp4">Watch Ronaldo’s bicycle kick</a></noscript>
+  <noscript><a href="media/editing/hawk_final.mp4">Watch the Tony Hawk edit</a></noscript>
 </figure>
 
-<h3>Instructional video editing</h3>
-<p>On IVEBench, we raise MiniMax-H3’s score from <strong>0.698 to 0.733</strong> on Short and from <strong>0.703 to 0.756</strong> on Long. Both scores exceed the best results on the <a href="https://ryanchenyn.github.io/projects/IVEBench/#leaderboard">official leaderboard</a> (<a href="#ref-ditto">Ditto</a>).</p>
-<table class="scores editing"><caption>IVEBench scores. Higher is better.</caption><thead><tr><th scope="col">IVEBench</th><th scope="col"><span class="base-name">MiniMax-H3</span></th><th scope="col">Ours (<span class="base-name">MiniMax-H3</span>)</th></tr></thead>
-<tbody><tr><th scope="row">Short</th><td>0.698</td><td>0.733</td></tr><tr><th scope="row">Long</th><td>0.703</td><td>0.756</td></tr></tbody></table>
+<h3 id="ivebench">Instructional video editing</h3>
+<p>On IVEBench, we raise MiniMax-H3’s score from <strong>0.698 to 0.733</strong> on Short and from <strong>0.713 to 0.756</strong> on Long. Both scores exceed the best results on the <a href="https://ryanchenyn.github.io/projects/IVEBench/#leaderboard">official leaderboard</a> (<a href="#ref-ditto">Ditto</a>).</p>
+<table class="scores editing"><caption>IVEBench scores. Higher is better.</caption><thead><tr><th scope="col">IVEBench</th><th scope="col"><span class="keep">MiniMax-H3</span> <small>Agent-selected best of 5</small></th><th scope="col">Ours (LSP + <span class="keep">MiniMax-H3</span>) <small>Up to 5 iterations</small></th></tr></thead>
+<tbody><tr><th scope="row">Short</th><td>0.698</td><td>0.733</td></tr><tr><th scope="row">Long</th><td>0.713</td><td>0.756</td></tr></tbody></table>
 
 <h3 id="egocentric-data" class="article-subsection"><span class="subnumber">5.1</span><span id="title-egocentric-data">Egocentric data augmentation</span></h3>
 
@@ -2069,8 +2140,9 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
   <div class="inside">
     <p>For each protein, Astra started from one ESMFold2 prediction at seed 0. It tried three latent programs per state at that seed and selected one for each before seeing the experimental structures or scores. ESMFold2 generated the final coordinates.</p>
     <p>The video shows <strong>FlgA</strong>. To steer it toward <strong class="cd-open">“Open”</strong> or <strong class="cd-closed">“Closed”</strong>, Astra adjusted the attention bias between pairs of amino acids in the same 12 layers of ESMFold2’s diffusion head. The colored squares show which pairs each program changed.</p>
-    <p>For <strong>CD73</strong>, Astra adjusted attention bias in those 12 layers for <strong class="cd-open">“Open”</strong> and <a href="#skill-pairs-2">changed pair representations</a> in two layers of the folding trunk for <strong class="cd-closed">“Closed”</strong>. We replayed both CD73 programs and verified that the model weights stayed identical.</p>
+    <p>For <strong>CD73</strong>, Astra adjusted attention bias in those 12 layers for <strong class="cd-open">“Open”</strong> and changed pair representations in two layers of the folding trunk for <strong class="cd-closed">“Closed”</strong>. We replayed both CD73 programs and verified that the model weights stayed identical.</p>
     <p>For <strong>βGlyBP</strong>, Astra adjusted attention bias in the same 12 diffusion layers for both states. The <strong class="cd-open">“Open”</strong> program eased that adjustment as the model refined the structure.</p>
+    <p><a href="#skill-pairs">See how Astra edited pair representations for βPGM →</a></p>
   </div>
 </details>
 <details class="extra" id="cd-evaluation">
@@ -2338,6 +2410,28 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
 <p>More fundamentally, <strong>could learned representations themselves serve as a more effective medium for programming?</strong> Programming complex interactions symbolically often requires explicitly modeling intricate dynamics that generative models may already capture implicitly. Expressing these interactions directly in low-level signals such as pixels or spectrograms can also be challenging. Latent spaces may offer a useful level of abstraction, allowing programs to exploit the rich structure already learned by generative models.</p>
 <p>Across tasks and modalities, we could distill the latent programs discovered by frontier LLMs into a library of reusable, composable skills. Such a library could accelerate iteration on new tasks and allow smaller LLMs to draw on strategies discovered by more capable models.</p>
 <p>We’re particularly excited about two complementary directions for scaling this approach: (i)&nbsp;training smaller LLMs specialized in latent programming and (ii)&nbsp;making the latent representations of generative models more amenable to programming.</p>
+<section id="citation" aria-labelledby="citation-heading">
+<h3 id="citation-heading">Citation</h3>
+<p>Please cite this post as</p>
+<div class="citation-box">
+  <div id="citation-text">Shantanu Jaiswal, Anurag Bagchi, Martial Hebert, and Deepak Pathak. “Latent Space Programming.” December 2026. https://latent-space-programming.github.io/</div>
+  <button type="button" aria-label="Copy citation" data-copy="citation-text" hidden>Copy</button>
+</div>
+<p>or in BibTeX</p>
+<div class="citation-box">
+  <pre id="citation-bibtex">@misc{jaiswal2026latentspace,
+  title        = {{Latent Space Programming}},
+  author       = {Jaiswal, Shantanu and Bagchi, Anurag and
+                  Hebert, Martial and Pathak, Deepak},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://latent-space-programming.github.io/}},
+  note         = {Blog post}
+}</pre>
+  <button type="button" aria-label="Copy BibTeX" data-copy="citation-bibtex" hidden>Copy</button>
+</div>
+<span role="status" id="citation-status"></span>
+</section>
 </section>
 <section class="chapter" id="references" aria-labelledby="title-references">
 <h2 id="title-references"><span aria-hidden="true">09</span>References</h2>
@@ -2352,6 +2446,7 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
 <li><span class="paperBy">Ye et al. <time datetime="2025">2025</time></span><span><a href="https://arxiv.org/abs/2505.20275">ImgEdit: A Unified Image Editing Dataset and Benchmark</a></span></li>
 </ul>
 <h3>Models and editing methods</h3><ul class="paperList">
+<li id="ref-wsp" tabindex="-1"><span class="paperBy">Takehi et al. <time datetime="2026">2026</time></span><span><a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights</a></span></li>
 <li><span class="paperBy">NVIDIA <time datetime="2026">2026</time></span><span><a href="https://arxiv.org/abs/2606.02800">Cosmos 3: Omnimodal World Models for Physical AI</a></span></li>
 <li id="ref-ditto" tabindex="-1"><span class="paperBy">Bai et al. <time datetime="2025">2025</time></span><span><a href="https://arxiv.org/abs/2510.15742">Scaling Instruction-Based Video Editing with a High-Quality Synthetic Dataset</a><span class="paperAlias"> (Ditto / Editto)</span></span></li>
 <li><span class="paperBy">Tian et al. <time datetime="2025">2025</time></span><span><a href="https://arxiv.org/abs/2503.10522">AudioX: A Unified Framework for Anything-to-Audio Generation</a><span class="paperAlias"> (AudioX-MAF)</span></span></li>
@@ -2365,6 +2460,42 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
 </section>
 </div></div>
 </main>
+<script>
+(() => {
+  const status = document.getElementById('citation-status');
+  for (const button of document.querySelectorAll('#citation [data-copy]')) {
+    const field = document.getElementById(button.dataset.copy);
+    let reset;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      clearTimeout(reset);
+      status.textContent = '';
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(field.textContent);
+        copied = true;
+      } catch {
+        // Local previews and embedded browsers may restrict Clipboard API access.
+        const selection = window.getSelection();
+        selection.selectAllChildren(field);
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) selection.removeAllRanges();
+      }
+      if (!copied) {
+        status.textContent = 'Text selected. Use your browser’s Copy command.';
+        return;
+      }
+      button.textContent = 'Copied';
+      status.textContent = field.tagName === 'PRE' ? 'BibTeX copied.' : 'Citation copied.';
+      reset = setTimeout(() => {
+        button.textContent = 'Copy';
+        if (status.textContent.endsWith('copied.')) status.textContent = '';
+      }, 1800);
+    });
+  }
+})();
+</script>
+
 
 <template id="physics-marks">
   <div class="physics-marks" role="img" aria-label="The left clip misses the expected behavior. The right clip shows it.">
@@ -2445,7 +2576,7 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
   <section data-demo="cafeteria" data-title="The cafeteria catch" hidden>
     <p>The two apple edits change the coefficient of restitution, which determines how fast the apple bounces away from the tray relative to its approach. In <strong>Apple catch</strong>, it bounces high enough to reach her hand. In <strong>Apple rebound</strong>, it makes a shorter hop.</p>
     <p>In <strong>3 kg bowl</strong>, the bowl’s mass increases from 150 g to 3 kg. It lands off center, tipping the tray.</p>
-    <p class="cue"><strong>Watch the tray at impact.</strong> The guides show the predicted bounce or tilt. The last two edits end with the original and generated clips side by side.</p>
+    <p class="cue"><strong>Watch the tray at impact.</strong> The guides show the predicted bounce or tilt. Apple rebound and 3 kg bowl end with side-by-side comparisons of the original and edited footage.</p>
   </section>
   <section data-demo="braking" data-title="Eddy-current braking" hidden>
     <svg viewBox="0 0 440 168" role="img" aria-label="Viewed from above, the magnetic puck travels a shorter distance down the copper ramp in the same time.">
@@ -2522,8 +2653,8 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
       </div>
     </div>
 </template>
-<script src="diagrams.js?v=1c9495a37c"></script>
-<script src="skills/inline.js?v=9d94a87dee1f"></script>
+<script src="diagrams.js?v=fba054860a"></script>
+<script src="skills/inline.js?v=fcb1b4a4a7b1"></script>
 <script>
 const makeOrbitTarget = (() => {
   const poses = {"dunk":{"limit":20,"angles":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0381,0.1519,0.3407,0.6031,0.9369,1.3397,1.8085,2.3396,2.9289,3.5721,4.2642,5.0,5.7738,6.5798,7.4118,8.2635,9.1284,10.0,10.8716,11.7365,12.5882,13.4202,14.2262,15.0,15.7358,16.4279,17.0711,17.6604,18.1915,18.6603,19.0631,19.3969,19.6593,19.8481,19.9619,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,19.8079,19.2388,18.3147,17.0711,15.5557,13.8268,11.9509,10.0,8.0491,6.1732,4.4443,2.9289,1.6853,0.7612,0.1921,0.0,0.0,0.0]},"messi":{"limit":-10,"angles":[-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0213,-0.0851,-0.1909,-0.3376,-0.5242,-0.7489,-1.0099,-1.305,-1.6315,-1.9868,-2.3678,-2.7713,-3.1938,-3.6317,-4.0813,-4.5387,-5.0,-5.4613,-5.9187,-6.3683,-6.8062,-7.2287,-7.6322,-8.0132,-8.3685,-8.695,-8.9901,-9.2511,-9.4758,-9.6624,-9.8091,-9.9149,-9.9787,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-9.9799,-9.9196,-9.8198,-9.6812,-9.5048,-9.2922,-9.0451,-8.7654,-8.4553,-8.1174,-7.7545,-7.3693,-6.9651,-6.5451,-6.1126,-5.6712,-5.2243,-4.7757,-4.3288,-3.8874,-3.4549,-3.0349,-2.6307,-2.2455,-1.8826,-1.5447,-1.2346,-0.9549,-0.7078,-0.4952,-0.3188,-0.1802,-0.0804,-0.0201,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0]}};
@@ -2743,7 +2874,7 @@ const makeOrbitTarget = (() => {
       });
       robotMode.appendChild(b);
     }
-    const catchMode = part('hcCatch');
+    const catchMode = part('hcCatch'), catchList = $('.case-tree', catchMode);
     const catchCases = data.find(d => d.id === 'cafeteria')?.variants || [];
     // The catch cut already includes the original. The two other cuts begin on
     // the same overhead still (frames 83–94 at 24 fps), before their controls appear.
@@ -2751,7 +2882,8 @@ const makeOrbitTarget = (() => {
     const leadTime = 88 / 24;
     let catchChoice = 0, onOriginal = false;
     catchCases.forEach((clip, j) => {
-      const button = el('button', '', clip.choice);
+      const button = el('button');
+      button.append(el('b', '', clip.choice), el('span', '', clip.description));
       button.type = 'button';
       button.addEventListener('click', () => {
         if (E.id !== 'cafeteria') return;
@@ -2763,7 +2895,7 @@ const makeOrbitTarget = (() => {
         userPaused = false;
         go(i, true, true, clip);
       });
-      catchMode.appendChild(button);
+      catchList.appendChild(button);
     });
     var cookingMode=part('hcCooking'), cookingIndex=data.findIndex(function(d){ return d.id==='cooking'; });
     var cookingRuns=data[cookingIndex]?.scenarios || [];
@@ -2838,7 +2970,7 @@ const makeOrbitTarget = (() => {
        stops), a mouse over the bar or the controls, a tap anywhere on the carousel (3 s), a drag, an arrow-key skip */
     var hero = host, seekT = null, overCtl = false, byTouch = false;
     var rmOpen = false, rmEl = part('hcRateMenu');
-    function seekShow(ms) { clearTimeout(seekT); hero.classList.add('hc-seek'); if (ms) seekT = setTimeout(function () { if (!drag && !overCtl && !rmOpen) hero.classList.remove('hc-seek'); }, ms); }
+    function seekShow(ms) { clearTimeout(seekT); hero.classList.add('hc-seek'); if (ms) seekT = setTimeout(function () { if (!drag && !overCtl && !rmOpen && !choosingVersion()) hero.classList.remove('hc-seek'); }, ms); }
     stage.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') seekShow(2500); });
     stage.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') seekShow(250); });
     hero.addEventListener('pointerdown', function (e) { byTouch = e.pointerType === 'touch'; if (byTouch) seekShow(3000); });
@@ -3203,20 +3335,25 @@ const makeOrbitTarget = (() => {
     const versions = el('div', 'hc-end-choices hc-versions');
     const versionsBtn = el('button', 'hc-version-toggle', 'Versions');
     versions.hidden = versionsBtn.hidden = true;
-    function hasVersions() { return E.id === 'robot' || E.id === 'cafeteria'; }
-    function showVersions(open, timed = false) {
-      versions.hidden = !open;
-      versions.classList.toggle('timed', timed);
-      versionsBtn.setAttribute('aria-expanded', String(open));
+    catchMode.style.setProperty('--choice-time', branchDelay + 'ms');
+    function choosingVersion() { return versions.parentNode === scrub; }
+    function showVersions(mode) {
+      const manual = mode === 'controls';
+      if (manual !== choosingVersion()) {
+        if (manual) versionsBtn.before(versions);
+        else stage.append(versions);
+        seekShow(manual ? 0 : 2500);
+      }
+      versions.hidden = !mode;
+      versions.classList.toggle('timed', mode === 'timed');
+      versionsBtn.setAttribute('aria-expanded', String(manual));
     }
-    if (robotCases.length || catchCases.length) {
+    if (robotCases.length) {
       // Use the same buttons for manual selection and the end-of-clip prompt.
       versions.id = (inline ? host.id + '-' : '') + 'hcVersions';
       versions.style.setProperty('--choice-time', branchDelay + 'ms');
-      for (const mode of [robotMode, catchMode]) {
-        mode.className = '';
-        versions.append(mode);
-      }
+      robotMode.className = '';
+      versions.append(robotMode);
       stage.append(versions);
       versionsBtn.type = 'button';
       versionsBtn.setAttribute('aria-controls', versions.id);
@@ -3224,18 +3361,22 @@ const makeOrbitTarget = (() => {
       durEl.after(versionsBtn);
       versionsBtn.addEventListener('focus', () => seekShow(3000));
       versionsBtn.addEventListener('click', e => {
-        showVersions(versions.hidden);
+        clearTimeout(branchTimer);
+        showVersions(choosingVersion() ? null : 'controls');
         if (!e.detail && !versions.hidden) versions.querySelector('div:not([hidden]) button[aria-pressed=false]').focus();
       });
       stage.addEventListener('keydown', e => {
         if (e.key !== 'Escape' || versions.hidden) return;
         e.stopPropagation();
-        showVersions(false);
+        showVersions();
         versionsBtn.focus({preventScroll:true});
       });
       document.addEventListener('pointerdown', e => {
         if (!versions.hidden && !versions.classList.contains('timed') && !versions.contains(e.target)
-            && !versionsBtn.contains(e.target)) showVersions(false);
+            && !versionsBtn.contains(e.target)) showVersions();
+      });
+      document.addEventListener('focusin', e => {
+        if (choosingVersion() && !versions.contains(e.target) && e.target !== versionsBtn) showVersions();
       });
       versions.addEventListener('click', e => {
         if (e.target.closest('button') && !e.detail) versionsBtn.focus({preventScroll:true});
@@ -3251,14 +3392,17 @@ const makeOrbitTarget = (() => {
     function cancelBranchAdvance() {
       clearTimeout(branchTimer);
       endChoices.hidden = true;
-      showVersions(false);
+      catchMode.classList.remove('timed');
+      showVersions();
     }
     function offerBranches() {
       cancelBranchAdvance();
       if (E.line) {
         setBranches(true);
-      } else if (hasVersions()) {
-        showVersions(true, true);
+      } else if (E.id === 'cafeteria') {
+        catchMode.classList.add('timed');
+      } else if (E.id === 'robot') {
+        showVersions('timed');
       } else {
         // Reuse the active selector so a choice also updates the matching labels and audio.
         endChoices.replaceChildren();
@@ -3281,8 +3425,10 @@ const makeOrbitTarget = (() => {
         go(i + 1, inView && !document.hidden);
       }, branchDelay);
     }
-    v.addEventListener('play', cancelBranchAdvance);
-    v.addEventListener('seeking', cancelBranchAdvance);
+    // The source can switch to the edit while a viewer is choosing a version.
+    function clearEndPrompt() { if (!choosingVersion()) cancelBranchAdvance(); }
+    v.addEventListener('play', clearEndPrompt);
+    v.addEventListener('seeking', clearEndPrompt);
     const movesToggle = $('.chess-toggle', mvEl), movesList = $('.chess-list', mvEl);
     movesToggle.addEventListener('click', function() {
       touch();
@@ -3330,7 +3476,7 @@ const makeOrbitTarget = (() => {
         grid.append(b);
         return b;
       });
-      var paths = el('div','chess-tree');
+      var paths = el('div','chess-tree case-tree');
       treeEl.append(el('h3','','Branches'), el('div','chess-root','1. d4 d5  2. Nf3 Nc6'), paths);
       E.lines.forEach(function(line, j) {
         var b = el('button');
@@ -3539,10 +3685,10 @@ const makeOrbitTarget = (() => {
     function apply() {
       part('hcTag').textContent = E.tag; part('hcTitle').textContent = E.title; part('hcModel').textContent = E.model;
       stage.dataset.demo = E.id;
-      versionsBtn.hidden = !hasVersions();
+      versionsBtn.hidden = E.id !== 'robot';
       catchMode.hidden = E.id !== 'cafeteria';
       if (!catchMode.hidden) {
-        Array.from(catchMode.children).forEach((b, j) => b.setAttribute('aria-pressed', String(j === catchChoice)));
+        Array.from(catchList.children).forEach((b, j) => b.setAttribute('aria-pressed', String(j === catchChoice)));
       }
       walk.hidden = E.id !== 'scene' || !!shOn[E.id];
       robotMode.hidden = E.id !== 'robot';
@@ -3761,7 +3907,7 @@ const makeOrbitTarget = (() => {
     function finishClip() {
       if (inline) {
         pauseArticle();
-        if (hasVersions()) showVersions(true);
+        if (E.id === 'robot' && !choosingVersion()) showVersions('end');
         if (E.spec) {
           E.take=soundIndex()+1;
           seekTo(takeOffset());
@@ -3769,17 +3915,17 @@ const makeOrbitTarget = (() => {
         }
         return;
       }
-      if (E.line || hasVersions() || branchControls[E.id]) {
+      if (E.line || E.id === 'robot' || E.id === 'cafeteria' || branchControls[E.id]) {
         if (!v.ended) return;
         // Show the real recording and first edit together before offering alternatives.
-        if (E.id === 'robot' && E.task === 'recording') {
+        if (E.id === 'robot' && E.task === 'recording' && !choosingVersion()) {
           go(robotIndex, true, false, robotCases[1]);
           return;
         }
         userPaused = true;
         v._play = false;
         draw();
-        offerBranches();
+        if (!choosingVersion()) offerBranches();
         return;
       }
       if (linger || shOn[E.id] || rmOpen) {
@@ -3840,9 +3986,9 @@ const makeOrbitTarget = (() => {
       touch();
       if (!first || v.paused) toggle();
     }
-    var rmWas = false;                                              // a click that only closes the speed list does not also pause
-    stage.addEventListener('pointerdown', function () { rmWas = rmOpen; }, true);
-    stage.addEventListener('click', function (e) { if (rmWas) { rmWas = false; return; } if (!e.target.closest('button, .spec-hit, .hc-tree, .hc-mv, .hc-sheet, .hc-scrub, .hc-versions')) use(); });
+    var dismissingMenu = false; // Clicking away from a picker should not also pause the video.
+    stage.addEventListener('pointerdown', function () { dismissingMenu = rmOpen || choosingVersion(); }, true);
+    stage.addEventListener('click', function (e) { if (dismissingMenu) { dismissingMenu = false; return; } if (!e.target.closest('button, .spec-hit, .hc-tree, .hc-mv, .hc-catch, .hc-sheet, .hc-scrub, .hc-versions')) use(); });
     vdBtn.addEventListener('click', function () { vOff[E.id] = !vOff[E.id]; if (!touch()) apply(); });
     /* the input photos: a grid; one photo large. The video is paused while they are open and goes on where it was. */
     var shOne = -1, shWas = false, shFor = null;
@@ -5189,7 +5335,7 @@ const makeOrbitTarget = (() => {
           select(target.closest('button').id,Number(target.dataset.step));
           root.scrollIntoView({block:'start',behavior:'instant'});
         } else if(Object.hasOwn(edits,id)) select(id);
-        else if(!clip || id==='football') select('ronaldo');
+        else if(!clip || id==='football') select(tabs[0].id);
       };
       fromHash();
       window.addEventListener('hashchange',fromHash);
