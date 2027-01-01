@@ -4,7 +4,7 @@
  const base=new URL('./',document.currentScript.src);
  const version=new URL(document.currentScript.src).search;
  const jobs=new Map(),mounted=new Map(),requested=new Map();
- const existing={"flight":"../media/starship-v12-pair.mp4","guitar":"../media/sound_g1_own.mp4","piano":"../media/sound_g1_lsp.mp4"};
+ const existing={"chess-knight":"../media/revisions/knight.mp4","flight":"../media/starship-v12-pair.mp4","guitar":"../media/sound_g1_own.mp4","piano":"../media/sound_g1_lsp.mp4"};
  const assets=Object.create(null);
  const library=window.LspGuides={assets};
  function load(name){
@@ -64,6 +64,7 @@
      first=false
     },
     close(){row.open=false;summary.focus({preventScroll:true});summary.scrollIntoView({block:'center',behavior:'instant'})},
+    image:name=>new URL('lessons/'+name+version,base).href,
     file:name=>new URL(existing[name]||'lessons/'+name+'.mp4'+(name.startsWith('paint-')?version:''),base).href,
     async plane(i,projection){
      const batch=projection?2:8;
@@ -93,9 +94,9 @@
   if(row.open)expand(row)
  }
  function jump(){
-  const match=/^#(skill-[a-z]+)(?:-([1-5]))?$/.exec(location.hash);
+  const match=/^#(skill-[a-z]+)(?:-([1-6]))?$/.exec(location.hash);
   const found=match&&rows.find(row=>row.id===match[1]);
-  if(!found)return;
+  if(!found||(match[2]==='6'&&found.dataset.family!=='attention'))return;
   requested.set(found,Number(match[2]||1)-1);
   if(found.open)expand(found);else found.open=true;
   requestAnimationFrame(()=>found.scrollIntoView({block:'start',behavior:'instant'}))
