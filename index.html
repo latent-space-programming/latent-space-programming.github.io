@@ -123,6 +123,7 @@ section > .col > h2 { margin-bottom: 20px }
 .meta dd { margin: 0; font: 400 0.95rem/1.4 var(--sans); color: var(--band-ink) }
 .meta a { white-space:nowrap; color: inherit; text-decoration: underline; text-decoration-color: var(--band-line); text-underline-offset: 3px }
 .meta a:hover { text-decoration-color: currentColor }
+.title .meta > div:last-child { flex-basis: 100% }
 .theme-btn { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--band-line); background: none; color: var(--band-ink-2) }
 .theme-btn:hover { color: var(--band-ink); border-color: var(--band-line-2) }
@@ -140,6 +141,7 @@ section > .col > h2 { margin-bottom: 20px }
 @media (max-width: 520px) {
   .title .theme-btn { align-self:start }
   .meta { grid-template-columns:auto auto; justify-content:start }
+  .meta > div:first-child dd { text-wrap:balance }
   .meta > div:nth-child(2) { grid-column:1/-1 }
 }
 .hc-stage { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; cursor: pointer }
@@ -454,6 +456,7 @@ figcaption b, .cap b { color: var(--ink); font-weight: 600 }
   .meta dd {font-size:.88rem}
   .meta {margin-top:16px; gap:12px 24px}
 }
+@media (max-width:360px) { .meta {grid-template-columns:1fr 1fr; column-gap:12px} }
 /* The article shares the carousel's column and theme. */
 :root { --toc: 202px; --read: 720px; }
 .band { border-bottom: 1px solid var(--band-rule) }
@@ -1531,6 +1534,11 @@ html:has(.film-dialog[open]) {overflow:hidden}
 .citation-box { position:relative; padding:16px 108px 16px 20px; border:1px solid var(--rule); border-radius:9px;
   color:var(--ink); background:color-mix(in srgb,var(--sunk) 68%,var(--bg)); overflow-wrap:anywhere;
   font:400 1rem/1.65 var(--sans) }
+html:has(#citation-bibtex:target) { scroll-behavior:auto }
+#article #citation-bibtex { scroll-margin-top:108px }
+@media (min-width:1101px) and (min-height:720px) {
+  #article #citation-bibtex { scroll-margin-top:280px }
+}
 #citation-bibtex { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font:400 .91rem/1.7 var(--mono) }
 .citation-box button { position:absolute; top:10px; right:10px; min-width:70px; min-height:34px;
   padding:6px 11px; font:500 .88rem/1.25 var(--sans); border-radius:6px;
@@ -1647,7 +1655,7 @@ html:has(.film-dialog[open]) {overflow:hidden}
         <div><dt>Authors</dt><dd><a href="https://shantanuj.github.io/" target="_blank" rel="noopener">Shantanu Jaiswal</a>, <a href="https://miccooper9.github.io/" target="_blank" rel="noopener">Anurag Bagchi</a>, <a href="https://www.cs.cmu.edu/~hebert/" target="_blank" rel="noopener">Martial Hebert</a>, <a href="https://deepakpathak.com/" target="_blank" rel="noopener">Deepak Pathak</a></dd></div>
         <div><dt>Affiliation</dt><dd>Carnegie Mellon University</dd></div>
         <div><dt>Published</dt><dd><time datetime="2026-12-29">December 29, 2026</time></dd></div>
-        <div><dt>Full paper</dt><dd>To be released soon</dd></div>
+        <div><dt>Full paper</dt><dd>Coming soon <span aria-hidden="true">·</span> <a href="#citation-bibtex">Cite <span aria-hidden="true">↗</span></a></dd></div>
       </dl>
     </header>
     <div id="screen"><div class="hc" id="hero">
@@ -2414,17 +2422,18 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
 <h3 id="citation-heading">Citation</h3>
 <p>Please cite this post as</p>
 <div class="citation-box">
-  <div id="citation-text">Shantanu Jaiswal, Anurag Bagchi, Martial Hebert, and Deepak Pathak. “Latent Space Programming.” December 2026. https://latent-space-programming.github.io/</div>
+  <div id="citation-text">Shantanu Jaiswal, Anurag Bagchi, Martial Hebert, and Deepak Pathak. “Latent Space Programming.” December 29, 2026. https://latent-space-programming.github.io/</div>
   <button type="button" aria-label="Copy citation" data-copy="citation-text" hidden>Copy</button>
 </div>
 <p>or in BibTeX</p>
 <div class="citation-box">
-  <pre id="citation-bibtex">@misc{jaiswal2026latentspace,
+  <pre id="citation-bibtex" tabindex="-1">@misc{jaiswal2026latentspace,
   title        = {{Latent Space Programming}},
   author       = {Jaiswal, Shantanu and Bagchi, Anurag and
                   Hebert, Martial and Pathak, Deepak},
   year         = {2026},
   month        = dec,
+  date         = {2026-12-29},
   howpublished = {\url{https://latent-space-programming.github.io/}},
   note         = {Blog post}
 }</pre>
