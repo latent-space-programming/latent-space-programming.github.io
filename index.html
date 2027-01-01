@@ -1860,6 +1860,11 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
       <a href="#ronaldo"><img src="media/editing/ball.jpg" alt="" loading="lazy"><span>Redirect a shot <span aria-hidden="true">→</span></span></a>
     </div>
   </details>
+  <details data-family="pairs" id="skill-pairs">
+    <summary><strong>Pair representation editing</strong><span>Change how ESMFold2 represents pairs of amino acids</span></summary>
+    <div class="skill-load" role="status"></div>
+    <div class="skill-diagram"></div>
+  </details>
 </section>
 </section>
 <section class="chapter" id="physics" aria-labelledby="title-physics">
@@ -2064,7 +2069,7 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
   <div class="inside">
     <p>For each protein, Astra started from one ESMFold2 prediction at seed 0. It tried three latent programs per state at that seed and selected one for each before seeing the experimental structures or scores. ESMFold2 generated the final coordinates.</p>
     <p>The video shows <strong>FlgA</strong>. To steer it toward <strong class="cd-open">“Open”</strong> or <strong class="cd-closed">“Closed”</strong>, Astra adjusted the attention bias between pairs of amino acids in the same 12 layers of ESMFold2’s diffusion head. The colored squares show which pairs each program changed.</p>
-    <p>For <strong>CD73</strong>, Astra adjusted attention bias in those 12 layers for <strong class="cd-open">“Open”</strong> and changed pair representations in two layers of the folding trunk for <strong class="cd-closed">“Closed”</strong>. We replayed both CD73 programs and verified that the model weights stayed identical.</p>
+    <p>For <strong>CD73</strong>, Astra adjusted attention bias in those 12 layers for <strong class="cd-open">“Open”</strong> and <a href="#skill-pairs-2">changed pair representations</a> in two layers of the folding trunk for <strong class="cd-closed">“Closed”</strong>. We replayed both CD73 programs and verified that the model weights stayed identical.</p>
     <p>For <strong>βGlyBP</strong>, Astra adjusted attention bias in the same 12 diffusion layers for both states. The <strong class="cd-open">“Open”</strong> program eased that adjustment as the model refined the structure.</p>
   </div>
 </details>
@@ -2517,8 +2522,8 @@ Frontier LLMs such as <strong>Astra</strong> can <strong>program generative mode
       </div>
     </div>
 </template>
-<script src="diagrams.js?v=cec44d8276"></script>
-<script src="skills/inline.js?v=0b69b343b7e4"></script>
+<script src="diagrams.js?v=1c9495a37c"></script>
+<script src="skills/inline.js?v=9d94a87dee1f"></script>
 <script>
 const makeOrbitTarget = (() => {
   const poses = {"dunk":{"limit":20,"angles":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0381,0.1519,0.3407,0.6031,0.9369,1.3397,1.8085,2.3396,2.9289,3.5721,4.2642,5.0,5.7738,6.5798,7.4118,8.2635,9.1284,10.0,10.8716,11.7365,12.5882,13.4202,14.2262,15.0,15.7358,16.4279,17.0711,17.6604,18.1915,18.6603,19.0631,19.3969,19.6593,19.8481,19.9619,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,20.0,19.8079,19.2388,18.3147,17.0711,15.5557,13.8268,11.9509,10.0,8.0491,6.1732,4.4443,2.9289,1.6853,0.7612,0.1921,0.0,0.0,0.0]},"messi":{"limit":-10,"angles":[-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0213,-0.0851,-0.1909,-0.3376,-0.5242,-0.7489,-1.0099,-1.305,-1.6315,-1.9868,-2.3678,-2.7713,-3.1938,-3.6317,-4.0813,-4.5387,-5.0,-5.4613,-5.9187,-6.3683,-6.8062,-7.2287,-7.6322,-8.0132,-8.3685,-8.695,-8.9901,-9.2511,-9.4758,-9.6624,-9.8091,-9.9149,-9.9787,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-10.0,-9.9799,-9.9196,-9.8198,-9.6812,-9.5048,-9.2922,-9.0451,-8.7654,-8.4553,-8.1174,-7.7545,-7.3693,-6.9651,-6.5451,-6.1126,-5.6712,-5.2243,-4.7757,-4.3288,-3.8874,-3.4549,-3.0349,-2.6307,-2.2455,-1.8826,-1.5447,-1.2346,-0.9549,-0.7078,-0.4952,-0.3188,-0.1802,-0.0804,-0.0201,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0]}};

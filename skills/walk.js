@@ -1678,7 +1678,7 @@ function render(keepFocus=false){
  const lesson=lessons[active],parts=lesson.steps;
  const last=parts.length-1;
  const labels=last===4?phases:['Input',...Array(last-2).fill('Program'),'Render','Review'];
- const stages=last===4?stageNames:labels.map((name,i)=>name==='Program'?'Latent program · '+i+' of '+(last-2):name==='Render'?'Result':name);
+ const stages=lesson.stages || (last===4?stageNames:labels.map((name,i)=>name==='Program'?'Latent program · '+i+' of '+(last-2):name==='Render'?'Result':name));
  const [symbol,label,title,body,code,comment]=parts[step];
  if(active!==$('#lesson').dataset.skill){order=0;swapCount=1}
  $('#lesson').dataset.skill=active;
@@ -1713,7 +1713,8 @@ function render(keepFocus=false){
  focusLayer=1;variant=step<3?0:active==='transport'?4:1;
  targetOn=active==='planning'&&(step===2||step===4);
  onFrame=()=>{};
- setFilm();showTools();refresh()
+ if(renderGuide)renderGuide(step);
+ else {setFilm();showTools();refresh()}
  if(keepFocus)$('#steps button[aria-current]').focus({preventScroll:true});
  if(embedded){embedded.align(keepFocus);return}
  if(window.scrollY>35)$('#lesson').scrollIntoView({block:'start',behavior:'instant'})
@@ -1746,7 +1747,14 @@ scope.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goStep(step+(e.key==='ArrowRight'?1:-1))}
  else if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}
 });
+// Static-data lessons share the walkthrough navigation without starting a video.
+let renderGuide;
 if(embedded){
+ if(pack.lesson){
+  lessons[embedded.key]=pack.lesson;
+  Object.assign(art,pack.art);
+  renderGuide=pack.mount(scope,embedded);
+ }
  active=embedded.key;step=embedded.initial<lessons[active].steps.length?embedded.initial:0;render();
  embedded.go=goStep;
  embedded.pause=()=>video?.pause();
