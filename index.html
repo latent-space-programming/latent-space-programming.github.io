@@ -110,7 +110,7 @@ section > .col > h2 { margin-bottom: 20px }
 .band { background: var(--band); color: var(--band-ink); padding: 0 20px 26px }
 .band-in { max-width: 1120px; margin: 0 auto }
 .title {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:16px; padding:46px 0 22px}
-.title .meta {grid-column:1/-1}
+.title .meta {grid-column:1/-1; container-type:inline-size}
 .title .kicker { grid-column: 1 / -1; color: var(--band-ink-2) }
 .title .kicker b { color: var(--amber) }
 .title h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); line-height: 1; letter-spacing: -0.035em; color: var(--band-ink) }
@@ -123,17 +123,16 @@ section > .col > h2 { margin-bottom: 20px }
 .meta dd { margin: 0; font: 400 0.95rem/1.4 var(--sans); color: var(--band-ink) }
 .meta a { white-space:nowrap; color: inherit; text-decoration: underline; text-decoration-color: var(--band-line); text-underline-offset: 3px }
 .meta a:hover { text-decoration-color: currentColor }
-.title .meta > div:last-child { flex-basis: 100% }
 .theme-btn { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--band-line); background: none; color: var(--band-ink-2) }
 .theme-btn:hover { color: var(--band-ink); border-color: var(--band-line-2) }
 .theme-btn svg { width: 15px; height: 15px }
 .theme-btn .sun, .theme-btn.is-dark .moon { display: none }
 .theme-btn.is-dark .sun { display: block }
-@media (min-width: 761px) and (max-width: 959px) {
-  .meta dd { font-size: min(.95rem, 1.6vw) }
+@media (min-width: 920px) {
+  .meta dd { font-size: clamp(.8rem, 1.46cqw, .95rem) }
 }
-@media (max-width: 760px) {
+@media (max-width: 919px) {
   .meta { display:grid; grid-template-columns:repeat(3,auto) }
   .meta > div:first-child { grid-column:1/-1 }
   .byline { text-align:left; white-space:normal }
@@ -1654,7 +1653,7 @@ html:has(#citation-bibtex:target) { scroll-behavior:auto }
       <dl class="meta">
         <div><dt>Authors</dt><dd><a href="https://shantanuj.github.io/" target="_blank" rel="noopener">Shantanu Jaiswal</a>, <a href="https://miccooper9.github.io/" target="_blank" rel="noopener">Anurag Bagchi</a>, <a href="https://www.cs.cmu.edu/~hebert/" target="_blank" rel="noopener">Martial Hebert</a>, <a href="https://deepakpathak.com/" target="_blank" rel="noopener">Deepak Pathak</a></dd></div>
         <div><dt>Affiliation</dt><dd>Carnegie Mellon University</dd></div>
-        <div><dt>Published</dt><dd><time datetime="2026-12-29">December 29, 2026</time></dd></div>
+        <div><dt>Published</dt><dd><time datetime="2026-12-29">Dec 29, 2026</time></dd></div>
         <div><dt>Full paper</dt><dd>Coming soon <span aria-hidden="true">·</span> <a href="#citation-bibtex">Cite <span aria-hidden="true">↗</span></a></dd></div>
       </dl>
     </header>
